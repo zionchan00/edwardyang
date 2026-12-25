@@ -11,11 +11,18 @@ Usage after `git clone`:
     python3 pipeline/serve_edition.py   # or: python3 start_offline.py (zero-dep stdlib server)
 """
 import json
+import os
 import subprocess
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageOps
+
+if __package__:
+    from . import archive_access as access
+else:
+    import archive_access as access
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "archive_data"
@@ -43,17 +50,41 @@ def hydrate_ocr_records() -> list[dict]:
     return pages
 
 
-def ensure_master_page_webps():
-    existing = len(list(PAGES_2800_DIR.glob("*.webp"))) if PAGES_2800_DIR.is_dir() else 0
-    if existing >= 1005:
-        print(f"[2/4] Found all {existing} upright 2800px page scans in work/pages_2800/ (skipping HEIC decode).")
+def _render_missing(frame: dict):
+    # Reuse the renderer only. The inventory and preparation CLIs rewrite
+    # committed metadata, which an offline bootstrap should never do.
+    if __package__:
+        from . import step2_prepare_pages as prep
+    else:
+        import step2_prepare_pages as prep
+
+    if access.excluded(frame["image_id"]):
         return
-    triage_thumbs = WORK_DIR / "triage_thumbs"
-    if not triage_thumbs.is_dir() or len(list(triage_thumbs.glob("*.jpg"))) < 900:
-        print("[2a/4] Rendering 1024px triage thumbnails from Downloads/Oct 14, 2026/*.HEIC...")
-        subprocess.run([sys.executable, str(REPO_ROOT / "pipeline" / "step1_local_prep.py")], check=True)
-    print("[2b/4] Rendering all 1,005 upright 2800px single-page & 2400px spread WebPs...")
-    subprocess.run([sys.executable, str(REPO_ROOT / "pipeline" / "step2_prepare_pages.py"), "--all"], check=True)
+    thumb = REPO_ROOT / frame["triage_jpg"]
+    if not thumb.is_file():
+        prep.pillow_heif.register_heif_opener()
+        with Image.open(prep.RAW_DIR / frame["filename"]) as src:
+            image = ImageOps.exif_transpose(src)
+            image.thumbnail((1024, 1024), Image.Resampling.LANCZOS)
+            image.save(thumb, format="JPEG", quality=82, optimize=True)
+    if frame["is_primary_take"]:
+        prep._render_frame_pages(frame)
+
+
+def ensure_master_page_webps(pages: list[dict]):
+    catalog = access.public_catalog(json.loads((DATA_DIR / "catalog_933.json").read_text(encoding="utf-8")))
+    missing = {
+        p["source_image_id"] for p in pages
+        if not (REPO_ROOT / p["page_webp"]).is_file() or not (REPO_ROOT / p["full_scan_webp"]).is_file()
+    }
+    jobs = [f for f in catalog["frames"] if f["image_id"] in missing or not (REPO_ROOT / f["triage_jpg"]).is_file()]
+    print(f"[2/4] Rendering missing thumbnails, pages and spreads for {len(jobs)} frames.")
+    if not jobs:
+        return
+    for directory in (PAGES_2800_DIR, WORK_DIR / "spreads_2400", WORK_DIR / "triage_1024"):
+        directory.mkdir(parents=True, exist_ok=True)
+    with ProcessPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
+        list(pool.map(_render_missing, jobs))
 
 
 def ensure_cropped_plates(pages: list[dict]):
@@ -101,7 +132,7 @@ def build_shards_and_fts():
 
 def main():
     pages = hydrate_ocr_records()
-    ensure_master_page_webps()
+    ensure_master_page_webps(pages)
     ensure_cropped_plates(pages)
     build_shards_and_fts()
     print("\nBootstrap complete! Start the server with:")

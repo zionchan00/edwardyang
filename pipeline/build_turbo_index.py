@@ -18,7 +18,11 @@ import sqlite3
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from PIL import Image
+
+if __package__:
+    from . import archive_access as access
+else:
+    import archive_access as access
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "archive_data"
@@ -32,6 +36,8 @@ DB_PATH = WORK_DIR / "edward_yang_turbo.db"
 
 
 def _resize_one(job: tuple[str, str, int, int, int]) -> tuple[str, int, int]:
+    from PIL import Image
+
     src_s, dst_s, max_w, max_h, qual = job
     dst = Path(dst_s)
     if dst.exists():
@@ -82,6 +88,7 @@ def build_image_pyramid() -> dict[str, tuple[int, int]]:
     for src in sorted((WORK_DIR / "plates_cropped").glob("*.webp")):
         jobs.append((str(src), str(PLATES_FAST_DIR / src.name), 920, 920, 82))
 
+    jobs = [job for job in jobs if not access.excluded(Path(job[0]).name)]
     print(f"Building progressive fast-tier WebP pyramid across {len(jobs)} images...", flush=True)
     dims_by_rel: dict[str, tuple[int, int]] = {}
     workers = max(2, os.cpu_count() or 4)
@@ -116,6 +123,8 @@ def build_shards_and_sqlite(dims_by_rel: dict[str, tuple[int, int]]):
     ed = json.loads((DATA_DIR / "all_digital_edition.json").read_text(encoding="utf-8"))
     ocr = json.loads((DATA_DIR / "all_ocr_double_keyed.json").read_text(encoding="utf-8"))
     cat = json.loads((DATA_DIR / "catalog_933.json").read_text(encoding="utf-8"))
+    cat = access.public_catalog(cat)
+    edits = access.read_edits(DATA_DIR / "human_edits.jsonl")
     gold = json.loads((DATA_DIR / "gold_cer_report.json").read_text(encoding="utf-8")) if (DATA_DIR / "gold_cer_report.json").exists() else {}
 
     # Map (page_id, block_index) -> bbox_1000 [ymin, xmin, ymax, xmax]
@@ -164,7 +173,7 @@ def build_shards_and_sqlite(dims_by_rel: dict[str, tuple[int, int]]):
                     bbox = bbox_by_page_block.get((pid, bidx)) if pid else None
                     if bbox:
                         pr["bbox_1000"] = bbox
-                    if pid:
+                    if pid and u["role"] != "archive_hiatus":
                         units_by_page.setdefault(pid, []).append({
                             "book_id": book_id,
                             "work_id": wid,
@@ -197,7 +206,8 @@ def build_shards_and_sqlite(dims_by_rel: dict[str, tuple[int, int]]):
                             "en_text": u.get("en_text", ""),
                             "review_tier": u.get("review_tier"),
                             "translation_status": u.get("translation_status"),
-                            "provenance": u["provenance"][:2],
+                            "provenance": u["provenance"],
+                            "lang": u.get("lang"),
                         },
                     })
 
@@ -349,6 +359,7 @@ def build_shards_and_sqlite(dims_by_rel: dict[str, tuple[int, int]]):
             for idx, u in enumerate(w.get("units", [])):
                 if u.get("role") == "archive_hiatus":
                     continue
+                u = access.overlay_unit(u, edits)
                 prov = (u.get("provenance") or [{}])[0]
                 uid = u["unit_id"]
                 zh = u.get("zh_text") or u.get("text") or ""
@@ -362,22 +373,10 @@ def build_shards_and_sqlite(dims_by_rel: dict[str, tuple[int, int]]):
     con.executemany("INSERT OR REPLACE INTO units VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", unit_rows)
     con.executemany("INSERT INTO units_fts VALUES (?,?,?,?,?)", fts_rows)
 
-    # Seed existing human_edits.jsonl if present
-    edits_file = DATA_DIR / "human_edits.jsonl"
-    if edits_file.exists():
-        for ln in edits_file.read_text(encoding="utf-8").splitlines():
-            ln = ln.strip()
-            if not ln:
-                continue
-            try:
-                obj = json.loads(ln)
-                if "target_key" in obj:
-                    con.execute(
-                        "INSERT OR REPLACE INTO human_edits VALUES (?,?,?)",
-                        (obj["target_key"], json.dumps(obj, ensure_ascii=False), obj.get("timestamp", "")),
-                    )
-            except Exception:
-                continue
+    con.executemany(
+        "INSERT OR REPLACE INTO human_edits VALUES (?,?,?)",
+        [(key, json.dumps(obj, ensure_ascii=False), obj.get("timestamp", "")) for key, obj in edits.items()],
+    )
 
     con.commit()
     con.execute("PRAGMA optimize")

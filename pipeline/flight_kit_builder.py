@@ -17,6 +17,11 @@ import threading
 import time
 from pathlib import Path
 
+if __package__:
+    from . import archive_access as access
+else:
+    import archive_access as access
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 README_FLIGHT_TEXT = """======================================================================
@@ -84,6 +89,7 @@ def iter_flight_tar_stream(tier: str = "fast"):
                 # 2. Zero-dependency launchers
                 for fname, mode in [
                     ("start_offline.py", 0o755),
+                    ("pipeline/archive_access.py", 0o644),
                     ("Start_Edward_Yang_Offline.command", 0o755),
                     ("Start_Edward_Yang_Offline.bat", 0o644),
                 ]:
@@ -97,15 +103,30 @@ def iter_flight_tar_stream(tier: str = "fast"):
                         tf.addfile(info, io.BytesIO(data))
 
                 def add_disk_file(src: Path, arc_rel: str, mode: int = 0o644):
-                    if not src.is_file():
+                    if not src.is_file() or access.excluded(src.name):
                         return
                     st = src.stat()
                     info = tarfile.TarInfo(name=f"{prefix}/{arc_rel}")
                     info.size = st.st_size
                     info.mode = mode
                     info.mtime = int(st.st_mtime)
-                    with open(src, "rb") as fp:
-                        tf.addfile(info, fp)
+                    # Filter legacy catalogs and shards in memory, never mutate
+                    # the original edition or the append-only edits file.
+                    if src.name in ("catalog_933.json", "init.json", "human_edits.jsonl"):
+                        if src.name == "human_edits.jsonl":
+                            data = access.edit_log_bytes(src)
+                        else:
+                            obj = json.loads(src.read_text(encoding="utf-8"))
+                            if src.name == "catalog_933.json":
+                                obj = access.public_catalog(obj)
+                            else:
+                                obj["catalog"] = access.public_catalog(obj.get("catalog", {}))
+                            data = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+                        info.size = len(data)
+                        tf.addfile(info, io.BytesIO(data))
+                    else:
+                        with open(src, "rb") as fp:
+                            tf.addfile(info, fp)
 
                 # 3. Web frontend
                 for wf in sorted((REPO_ROOT / "web").rglob("*")):
@@ -122,8 +143,8 @@ def iter_flight_tar_stream(tier: str = "fast"):
                     if sf.is_file():
                         add_disk_file(sf, sf.relative_to(REPO_ROOT).as_posix())
 
-                # 6. Progressive fast-tier scans (always included: 1,005 pages + 933 spreads + 732 plates + triage thumbs)
-                img_dirs = ["pages_1150", "spreads_1200", "plates_900", "triage_thumbs"]
+                # 6. Progressive fast-tier scans and catalog thumbnails
+                img_dirs = ["pages_1150", "spreads_1200", "plates_900", "triage_1024"]
                 if tier == "full":
                     img_dirs.extend(["pages_2800", "spreads_2400", "plates_cropped"])
 

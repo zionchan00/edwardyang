@@ -1,0 +1,63 @@
+[
+  {
+    "id": "writing",
+    "img": 1922,
+    "page": "51",
+    "rotate": 90,
+    "box": [
+      79,
+      26.8,
+      8,
+      51.6
+    ],
+    "title": "新的書寫方式",
+    "titleEn": "The New Way of Writing",
+    "speaker": "Edward Yang",
+    "role": "Director",
+    "book": "Selected Writings of Edward Yang",
+    "zh": "電影從許多層面上來說都是一種書寫的創作。我從不認為電影是被人「發明」的：人類發明的只不過是一些技術，讓我們能呈現動態、有聲的影像，而實際運用這些技術，就促成了電影。",
+    "en": "In many respects, making a film is an act of writing. I have never thought that anyone “invented” cinema. All we invented were a few technologies that let us present moving images with sound. Putting those technologies to use brought cinema into being.",
+    "topics": [
+      "Writing",
+      "Technology",
+      "Sound"
+    ],
+    "films": [],
+    "note": "This printing uses 一些技術, plural. The exhibition booklet uses 一種技術 in the same sentence. Each translation follows its own source."
+  },
+  {
+    "id": "exhibition",
+    "img": 1742,
+    "page": "12",
+    "rotate": 0,
+    "box": [
+      16,
+      34.4,
+      63,
+      5.4
+    ],
+    "title": "新的書寫方式",
+    "titleEn": "A New Form of Writing",
+    "speaker": "Edward Yang",
+    "role": "Director",
+    "book": "Special Exhibition · booklet fragment",
+    "zh": "電影從許多層面上來說都是一種書寫的創作。我從不認為電影是被人『發明』的：人類發明的只不過是一種技術，讓我們能呈現動態、有聲的影像。而實際運用這些技術，就促成了電影。",
+    "en": "In many respects, making a film is an act of writing. I have never thought that anyone “invented” cinema. All we invented was a technology that lets us present moving images with sound. Putting those technologies to use brought cinema into being.",
+    "topics": [
+      "Writing",
+      "Technology",
+      "Sound"
+    ],
+    "films": [],
+    "note": "The booklet credits Le Monde, 22 April 1994. Its Chinese shifts from the singular 一種技術 to 這些技術 in the next sentence. Keep that change visible.",
+    "published": "Cinema can be considered a form of creative writing. I have never regarded cinema as something that was ‘invented’ by humans. What humans invented was merely a technology that enables us to present moving, audiovisual images. It is the application of these technologies that give birth to cinema.",
+    "pubImg": 1742,
+    "pubPage": "12",
+    "pubBox": [
+      16.7,
+      45.7,
+      63,
+      5.3
+    ]
+  }
+]

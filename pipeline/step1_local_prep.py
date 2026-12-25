@@ -18,6 +18,11 @@ import numpy as np
 import pillow_heif
 from PIL import Image, ImageOps
 
+if __package__:
+    from . import archive_access as access
+else:
+    import archive_access as access
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = REPO_ROOT / "Downloads" / "Oct 14, 2026"
 TRIAGE_DIR = REPO_ROOT / "work" / "triage_1024"
@@ -42,7 +47,7 @@ def _process_single_heic(fname: str) -> dict:
     im_thumb = im.copy()
     im_thumb.thumbnail((1024, 1024), Image.Resampling.LANCZOS)
     out_jpg = TRIAGE_DIR / f"{fname[:-5]}.jpg"
-    if not out_jpg.exists():
+    if not access.excluded(fname) and not out_jpg.exists():
         im_thumb.save(out_jpg, format="JPEG", quality=82, optimize=True)
 
     # Sharpness & glare metrics on central 80% crop
@@ -82,6 +87,8 @@ def compute_orb_retakes(records: list[dict]) -> list[dict]:
     des_cache: dict[int, tuple] = {}
 
     def get_kp_des(idx: int):
+        if access.excluded(records[idx]["image_id"]):
+            return [], None
         if idx not in des_cache:
             p = REPO_ROOT / records[idx]["triage_jpg"]
             gray = cv2.imread(str(p), cv2.IMREAD_GRAYSCALE)

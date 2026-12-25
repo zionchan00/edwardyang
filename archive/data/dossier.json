@@ -1,0 +1,29 @@
+[
+  {
+    "id":"script","img":2664,"page":"33","rotate":0,"box":[76,50.8,20,9.4],
+    "book":"Cinedossier: Edward Yang","speaker":"Yen Hung-ya","role":"Screenwriter","kind":"Crew essay",
+    "title":"精練、凝聚、神來之筆","titleEn":"Economy, Concentration, a Stroke of Inspiration",
+    "zh":"這才發現「電影故事」的特色原來如此——畫面、剪輯可以簡潔交付的複雜細節，換作語言文字陳述竟如此吃力，更由於楊導電影的每一細節都是精心挑選的環扣，口述一時省略的，到後來仍須一一補回才得往下發展。",
+    "en":"Only then did I discover what makes a film story distinctive. Complex details that images and editing convey so economically take such effort to put into words. In Director Yang’s films especially, every detail is a carefully chosen link in a chain. Whatever I skipped in the telling, I had to put back, one thing at a time, before I could go on.",
+    "films":["A Brighter Summer Day"],"topics":["Editing","Writing"],
+    "note":"The screenwriter had offered to retell the story in ten minutes. 環扣 turns each detail into a link that holds the rest together."
+  },
+  {
+    "id":"differences","img":2668,"page":"40","rotate":0,"box":[28,60.2,23,10],
+    "book":"Cinedossier: Edward Yang","speaker":"Yang Zhao","role":"Critic","kind":"Criticism",
+    "title":"殺人者與被殺者一般無辜？","titleEn":"Are the Killer and the Victim Equally Innocent?",
+    "zh":"同質的錯覺讓我們根本上忽略臺灣社會強烈的異質性格。我們不關心、也不尊重異於自己生活經驗的不同成長背景，每個人拿自己的經驗樹建一套評斷的標準，然後對於不符標準的人，就以「非我族類，其心必異」的態度予以漠視，甚或仇視。",
+    "en":"The illusion of sameness blinds us to how deeply diverse Taiwanese society is. We take little interest in, and show little respect for, upbringings unlike our own. Each of us builds a standard of judgment out of our own experience. Anyone who fails to fit it is ignored or even met with hostility, on the assumption that outsiders must think differently.",
+    "films":["A Brighter Summer Day"],"topics":["Society","History"],
+    "note":"非我族類，其心必異 is a quoted saying about mistrusting outsiders. The draft paraphrases the saying. The critic is considering reactions to the film in Taiwan."
+  },
+  {
+    "id":"motives","img":2670,"page":"45","rotate":0,"box":[53,36.3,22.7,8.6],
+    "book":"Cinedossier: Edward Yang","speaker":"Liu Da-ren","role":"Roundtable participant","kind":"Roundtable","date":"15 July 1991",
+    "title":"天真與權力的寓言","titleEn":"A Fable of Innocence and Power",
+    "zh":"如果從一個創作者的角度來看這個問題，純粹循著人與人之間的關係來發展故事情節，探討問題始末，恐怕無法找到答案，至少這部電影沒有說服我，讓我相信小四有足夠的感情動力導致後來的暴力行為。",
+    "en":"If I approach this as a writer, I doubt I can find an answer simply by following the plot through the characters’ relationships and tracing the problem back to its beginnings. At any rate, the film didn’t convince me that Xiao Si had a strong enough emotional motive for his later violence.",
+    "films":["A Brighter Summer Day"],"topics":["Writing","Society","History"],
+    "note":"The roundtable date on the facing page is 民國八十年七月十五日. The phrase 至少 limits the speaker’s claim to his own reaction."
+  }
+]

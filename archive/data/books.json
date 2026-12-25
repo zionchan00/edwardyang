@@ -1,0 +1,51 @@
+[
+  {
+    "id": "writings",
+    "name": "Selected Writings of Edward Yang",
+    "zh": "楊德昌文稿選輯",
+    "cover": 1972,
+    "corpus": "book1b_selected_writings"
+  },
+  {
+    "id": "time",
+    "name": "In His Time: the Films of Edward Yang",
+    "zh": "杨德昌回顾影展",
+    "cover": 1974,
+    "corpus": "book2_singapore_yellow_2011"
+  },
+  {
+    "id": "retro",
+    "name": "A One & A Two: Edward Yang Retrospective",
+    "zh": "一一重構 楊德昌",
+    "cover": 1749,
+    "corpus": "book1a_retrospective_2023"
+  },
+  {
+    "id": "only",
+    "name": "The One and Only Edward Yang",
+    "zh": "一一重現 楊德昌",
+    "cover": 2167,
+    "corpus": "book3_hkiff_one_and_only"
+  },
+  {
+    "id": "revisited",
+    "name": "Edward Yang Revisited",
+    "zh": "再見楊德昌",
+    "cover": 2248,
+    "corpus": "book4_revisited_red"
+  },
+  {
+    "id": "dossier",
+    "name": "Cinedossier: Edward Yang",
+    "zh": "電影檔案：楊德昌",
+    "cover": 2648,
+    "corpus": "book5_cinedossier"
+  },
+  {
+    "id": "exhibition",
+    "name": "Special Exhibition · Brochure and Sketches",
+    "zh": "特展",
+    "cover": 1742,
+    "corpus": "tfai_brochure_or_sketch"
+  }
+]

@@ -1,0 +1,213 @@
+[
+  {
+    "id": "voice-1",
+    "img": 1993,
+    "rotate": 0,
+    "box": [
+      14,
+      34.6,
+      47.5,
+      6.8
+    ],
+    "page": "38",
+    "book": "In His Time: the Films of Edward Yang",
+    "title": "杜笃之访谈",
+    "titleEn": "Interview with Du Tuu-chih",
+    "speaker": "Du Tuu-chih",
+    "role": "Sound recordist",
+    "zh": "跟杨导长时间合作下来，默契都很够，有时候闭眼睛在录音，我都知道他会不会让这个镜头过，光听声音我就可以知道。",
+    "en": "After all those years working with Director Yang, we had a kind of unspoken understanding. Sometimes I’d be recording with my eyes closed and I’d know whether he’d let that take pass. I could tell by the sound alone.",
+    "films": [],
+    "topics": [
+      "Sound",
+      "Collaboration"
+    ],
+    "note": "Here 镜头 means the take being judged on set. The printed English, credited to Tan Di Ya Lydia on p. 35, calls it a scene.",
+    "published": "Over time, Yang and I built up such strong rapport and understanding that I knew just by monitoring the sounds with my eyes closed whether or not he would approve a scene. I could tell, just by listening.",
+    "pubImg": 1989,
+    "pubPage": "34",
+    "pubBox": [
+      18,
+      20,
+      49,
+      10.5
+    ],
+    "translator": "Tan Di Ya Lydia"
+  },
+  {
+    "id": "voice-2",
+    "img": 2013,
+    "rotate": 0,
+    "box": [
+      26,
+      8.3,
+      56.4,
+      6.8
+    ],
+    "page": "55",
+    "book": "In His Time: the Films of Edward Yang",
+    "title": "陈博文访谈",
+    "titleEn": "Interview with Chen Po-wen",
+    "speaker": "Chen Po-wen",
+    "role": "Film editor",
+    "zh": "就用吴念真他们去约会的时候说的所有的话，去对应她女儿做的动作，呼应到两边的动作都是一样的，牵手啦、约会，那种感觉都一样。",
+    "en": "We took everything Wu Nien-jen and his date said and matched it to what the daughter was doing. The gestures echoed each other on both sides, holding hands, going on a date. Even the feeling was the same.",
+    "films": [
+      "Yi Yi"
+    ],
+    "topics": [
+      "Editing",
+      "Family"
+    ],
+    "note": "The Chinese prints 她女儿 here, though the preceding line describes a father and daughter. The English account condenses the handholding and other echoes into a family resemblance.",
+    "published": "However, I thought a montage sequence would make the narrative time seem more compact, while establishing a link between the two generations, and imply the idea of “like father, like daughter.”",
+    "pubImg": 2002,
+    "pubPage": "45",
+    "pubBox": [
+      24,
+      72.5,
+      56,
+      9.2
+    ]
+  },
+  {
+    "id": "voice-3",
+    "img": 2031,
+    "rotate": 0,
+    "box": [
+      25,
+      31.7,
+      56.5,
+      6.3
+    ],
+    "page": "69",
+    "book": "In His Time: the Films of Edward Yang",
+    "title": "王耿瑜访谈",
+    "titleEn": "Interview with Angelika Wang",
+    "speaker": "Angelika Wang",
+    "role": "Stills photographer and assistant director",
+    "zh": "举个例子，有一场戏，他想用手电筒的灯光来打灯，所以他锲而不舍地实验如何只用一粒灯泡来照亮场景。",
+    "en": "In one scene, for instance, he wanted to light the set with a flashlight. He kept at it, trying one thing after another to see how he could light the whole scene with a single bulb.",
+    "films": [],
+    "topics": [
+      "Light",
+      "Seeing"
+    ],
+    "note": "The Chinese page credits translator 张英豪. Wang worked on A Brighter Summer Day, though she doesn’t name the film in this answer. The English uses the British word “torches” for flashlights.",
+    "published": "For example, in one scene, he wanted to illuminate the set with just the light of torches, so he experimented persistently with how to light a scene with just one bulb.",
+    "pubImg": 2027,
+    "pubPage": "65",
+    "pubBox": [
+      27,
+      10.3,
+      50,
+      8.6
+    ]
+  },
+  {
+    "id": "voice-4",
+    "img": 2040,
+    "rotate": 0,
+    "box": [
+      11.4,
+      72.2,
+      53.7,
+      8.3
+    ],
+    "page": "78",
+    "book": "In His Time: the Films of Edward Yang",
+    "title": "魏德圣访谈",
+    "titleEn": "Interview with Wei Te-sheng",
+    "speaker": "Wei Te-sheng",
+    "role": "Assistant director",
+    "zh": "他比较喜欢采用中景或是全景,不是因为它们更加的客观或是抽离,而是因为他想让观众看到更多。他希望其它的角色、场景与道具可以与电影里的主要人物有交互作用,好让我们更加的了解他们。",
+    "en": "He preferred medium or full shots because he wanted the audience to see more, not because they were more objective or detached. He wanted the other characters, the setting and the props to interact with the main characters so we could understand them better.",
+    "films": [],
+    "topics": [
+      "Seeing",
+      "Space"
+    ],
+    "note": "The Chinese text credits translator 卓诗妮 on p. 79. Its 不是因为 rules out one explanation more firmly than the English “not necessarily because.”",
+    "published": "He favoured medium or full shots, not necessarily because they conveyed greater objectivity or detachment, but for the purpose of showing more to the audience. He wanted to let other characters, sets and props interact with, and shed light on the protagonists.",
+    "pubImg": 2036,
+    "pubPage": "74",
+    "pubBox": [
+      14.5,
+      39.7,
+      54.5,
+      10.8
+    ]
+  },
+  {
+    "id": "voice-5",
+    "img": 2062,
+    "rotate": 0,
+    "box": [
+      13,
+      75.8,
+      56.6,
+      6.8
+    ],
+    "page": "100",
+    "book": "In His Time: the Films of Edward Yang",
+    "title": "姜秀琼访谈",
+    "titleEn": "Interview with Chiang Hsiu-chiung",
+    "speaker": "Chiang Hsiu-chiung",
+    "role": "Acting coach and script supervisor",
+    "zh": "如果你有研究杨导的电影人物，你会在他们每个人身上，甚至在洋洋这个角色中，看见杨导的身影，好像他通过这个小男生在说话。",
+    "en": "If you study the characters in Director Yang’s films, you catch a glimpse of him in every one of them, even in Yang Yang. It’s as though he were speaking through that little boy.",
+    "films": [
+      "Yi Yi"
+    ],
+    "topics": [
+      "Seeing",
+      "Performance"
+    ],
+    "note": "The Chinese text credits translator 张英豪 on p. 101. 身影 gives Yang an almost visible presence where the English singles out his personality.",
+    "published": "If you studied Yang’s characters, you see him in each of them. Even in the role of Yang Yang, you can see traces of Yang’s personality, as if he was talking through the boy.",
+    "pubImg": 2058,
+    "pubPage": "96",
+    "pubBox": [
+      13,
+      61,
+      58,
+      9.9
+    ]
+  },
+  {
+    "id": "voice-6",
+    "img": 2012,
+    "rotate": 0,
+    "box": [
+      15,
+      24.8,
+      53,
+      11.1
+    ],
+    "page": "54",
+    "book": "In His Time: the Films of Edward Yang",
+    "title": "陈博文访谈",
+    "titleEn": "Interview with Chen Po-wen",
+    "speaker": "Chen Po-wen",
+    "role": "Film editor",
+    "zh": "所谓的环境音乐就是譬如我们现在在聊天，背景收音机放个音乐之类，这种音乐就可以当作一个衬底，他反而不是找人来配乐。或是像演唱会在唱歌，歌本身就可以当作一个背景音乐，他很常这样利用音乐。像《一一》也一样，那个提琴有时候也变成一个背景音乐。",
+    "en": "Here’s what I mean by music in the surroundings. Say we’re chatting right now and there’s music playing on a radio behind us. He can use that under our conversation instead of hiring someone to score it. Or at a concert the song itself can be the background music. He did that a lot. It’s the same in Yi Yi. Sometimes that string instrument becomes the background music too.",
+    "films": [
+      "Yi Yi"
+    ],
+    "topics": [
+      "Sound",
+      "Editing"
+    ],
+    "note": "提琴 leaves the specific bowed instrument open. The English names a violin and leaves out the examples of a radio and a concert.",
+    "published": "Yang often did away with composed music because he preferred to use naturalistic or ambient sound to express or enhance the drama. For example in Yi Yi, he used the actual sound of the violin in the scene as the music.",
+    "pubImg": 2001,
+    "pubPage": "44",
+    "pubBox": [
+      13,
+      72,
+      55,
+      11.5
+    ]
+  }
+]

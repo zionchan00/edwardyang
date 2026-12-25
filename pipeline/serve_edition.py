@@ -9,7 +9,6 @@ High-Performance Async Archival Edition & Collaborative Verification Server (Fas
   - Instant write-through human overlay (/api/edits -> RAM + SQLite + archive_data/human_edits.jsonl)
   - Tiered progressive WebP serving (/media/work/pages_1150/* -> /media/work/pages_2800/* with ETag/304)
 """
-import copy
 import hashlib
 import json
 import mimetypes
@@ -25,7 +24,9 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "pipeline"))
+import archive_access as access  # noqa: E402
 from flight_kit_builder import build_standalone_reader_html, iter_flight_tar_stream  # noqa: E402
 WEB_DIR = REPO_ROOT / "web"
 DATA_DIR = REPO_ROOT / "archive_data"
@@ -78,19 +79,7 @@ _STATE = {
 def _ensure_edits_loaded():
     if _STATE["edits_loaded"]:
         return
-    edits: dict[str, dict] = {}
-    if EDITS_FILE.exists():
-        for line in EDITS_FILE.read_text(encoding="utf-8").splitlines():
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                obj = json.loads(line)
-                if "target_key" in obj:
-                    edits[obj["target_key"]] = obj
-            except Exception:
-                continue
-    _STATE["edits_map"] = edits
+    _STATE["edits_map"] = access.read_edits(EDITS_FILE)
     _STATE["edits_loaded"] = True
 
 
@@ -114,39 +103,9 @@ def _get_catalog_full() -> dict:
     mt = cat_file.stat().st_mtime
     if _STATE["catalog_full"] is None or mt != _STATE["catalog_mtime"]:
         with _LOCK:
-            _STATE["catalog_full"] = json.loads(cat_file.read_text(encoding="utf-8"))
+            _STATE["catalog_full"] = access.public_catalog(json.loads(cat_file.read_text(encoding="utf-8")))
             _STATE["catalog_mtime"] = mt
     return _STATE["catalog_full"]
-
-
-def _overlay_unit(u: dict, edits: dict[str, dict]) -> dict:
-    uid = u["unit_id"]
-    changed = False
-    out = u
-    for pr in u.get("provenance", []):
-        bkey = f"block:{pr.get('page_id')}:{pr.get('block_index')}"
-        if bkey in edits and "edited_text" in edits[bkey]:
-            if not changed:
-                out = copy.copy(u)
-                changed = True
-            out["text"] = edits[bkey]["edited_text"]
-            if out.get("lang") in ("zh_trad", "zh_simp", "mixed"):
-                out["zh_text"] = edits[bkey]["edited_text"]
-            out["review_tier"] = "human_verified"
-    tkey = f"trans:{uid}"
-    if tkey in edits:
-        if not changed:
-            out = copy.copy(u)
-            changed = True
-        te = edits[tkey]
-        if te.get("zh_text"):
-            out["zh_text"] = te["zh_text"]
-            out["text"] = te["zh_text"]
-        if "en_text" in te and te["en_text"] != "":
-            out["en_text"] = te["en_text"]
-        out["review_tier"] = "human_verified"
-        out["translation_status"] = "human_verified"
-    return out
 
 
 def _check_etag(request: Request, etag: str) -> Response | None:
@@ -191,7 +150,7 @@ def get_init(request: Request):
         "verified_pages_count": verified_n,
         "seams_count": len(base.get("seams_index", [])),
         "books": slim_books_boot,
-        "catalog": base.get("catalog", {}),
+        "catalog": access.public_catalog(base.get("catalog", {})),
         "gold_cer": base.get("gold_cer", {}),
         "human_edits": edits,
         "edits_version": _STATE["edits_version"],
@@ -212,7 +171,7 @@ def get_review_index(request: Request):
     base = _STATE["init_data"]
     edits = _STATE["edits_map"]
     seams = [
-        {**s, "unit": _overlay_unit(s["unit"], edits)}
+        {**s, "unit": access.overlay_unit(s["unit"], edits)}
         for s in base.get("seams_index", [])
     ]
     aligned_by_book = {
@@ -249,7 +208,7 @@ def get_work(work_id: str, request: Request):
     if not edits:
         return JSONResponse(raw_w, headers={"ETag": etag, "Cache-Control": "no-cache"})
 
-    overlaid_units = [_overlay_unit(u, edits) for u in raw_w.get("units", [])]
+    overlaid_units = [access.overlay_unit(u, edits) for u in raw_w.get("units", [])]
     return JSONResponse(
         {**raw_w, "units": overlaid_units},
         headers={"ETag": etag, "Cache-Control": "no-cache"},
@@ -274,7 +233,7 @@ def get_rapid_page(page_id: str, request: Request):
     raw_p = _STATE["rapid_cache"][safe_id]
     edits = _STATE["edits_map"]
     matched = [
-        {**m, "unit": _overlay_unit({**m["unit"], "provenance": [{"page_id": safe_id, "block_index": m.get("block_index", 0)}]}, edits)}
+        {**m, "unit": access.overlay_unit({**m["unit"], "provenance": [{"page_id": safe_id, "block_index": m.get("block_index", 0)}]}, edits)}
         for m in raw_p.get("matched_units", [])
     ]
     return JSONResponse(
@@ -437,7 +396,7 @@ async def save_edits(request: Request):
     entries = body.get("entries")
     if isinstance(entries, list):
         for ent in entries:
-            if isinstance(ent, dict) and "target_key" in ent:
+            if access.valid_entry(ent):
                 new_objs.append({"timestamp": ts, **ent})
     else:
         if body.get("page_id") is not None and body.get("block_index") is not None and "edited_zh" in body:
@@ -460,45 +419,16 @@ async def save_edits(request: Request):
                 "verified": True,
             })
 
-    if new_objs:
-        with _LOCK:
-            with open(EDITS_FILE, "a", encoding="utf-8") as fp:
-                for obj in new_objs:
-                    _STATE["edits_map"][obj["target_key"]] = obj
-                    fp.write(json.dumps(obj, ensure_ascii=False) + "\n")
-            _STATE["edits_version"] += 1
-
-            # Also write through to SQLite FTS DB so live text edits become immediately searchable
-            if DB_PATH.exists():
-                try:
-                    con = sqlite3.connect(str(DB_PATH))
-                    for obj in new_objs:
-                        tk = obj["target_key"]
-                        con.execute(
-                            "INSERT OR REPLACE INTO human_edits VALUES (?,?,?)",
-                            (tk, json.dumps(obj, ensure_ascii=False), ts),
-                        )
-                        if tk.startswith("trans:"):
-                            uid = tk.split("trans:", 1)[1]
-                            row = con.execute("SELECT work_title, zh_text, en_text, folio, page_id, source_image_id FROM units WHERE unit_id = ?", (uid,)).fetchone()
-                            if row:
-                                n_zh = obj.get("zh_text") or row[1]
-                                n_en = obj.get("en_text") if obj.get("en_text") != "" else row[2]
-                                con.execute("UPDATE units SET zh_text = ?, en_text = ? WHERE unit_id = ?", (n_zh, n_en, uid))
-                                con.execute("DELETE FROM units_fts WHERE unit_id = ?", (uid,))
-                                con.execute("INSERT INTO units_fts VALUES (?,?,?,?,?)", (uid, row[0], n_zh, n_en, f"{row[3]} {row[4]} {row[5]}"))
-                    con.commit()
-                    con.close()
-                except Exception:
-                    pass
-
+    new_objs = [obj for obj in new_objs if access.valid_entry(obj)]
+    with _LOCK:
+        access.append_edits(EDITS_FILE, DB_PATH, _STATE, new_objs)
     return {"ok": True, "saved_entries": len(new_objs), "edits_version": _STATE["edits_version"]}
 
 
 @app.get("/api/export_edits")
 def export_edits():
     _ensure_edits_loaded()
-    raw = EDITS_FILE.read_bytes() if EDITS_FILE.is_file() else b""
+    raw = access.edit_log_bytes(EDITS_FILE)
     return Response(
         content=raw,
         media_type="application/x-ndjson; charset=utf-8",
@@ -510,7 +440,6 @@ def export_edits():
 async def import_edits(request: Request):
     _ensure_edits_loaded()
     raw = await request.body()
-    ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     imported: list[dict] = []
     for ln in raw.decode("utf-8", errors="replace").splitlines():
         ln = ln.strip()
@@ -518,27 +447,12 @@ async def import_edits(request: Request):
             continue
         try:
             obj = json.loads(ln)
-            if isinstance(obj, dict) and "target_key" in obj:
+            if access.valid_entry(obj):
                 imported.append(obj)
         except Exception:
             continue
-    if imported:
-        with _LOCK:
-            with open(EDITS_FILE, "a", encoding="utf-8") as fp:
-                for obj in imported:
-                    _STATE["edits_map"][obj["target_key"]] = obj
-                    fp.write(json.dumps(obj, ensure_ascii=False) + "\n")
-            _STATE["edits_version"] += 1
-            if DB_PATH.exists():
-                try:
-                    con = sqlite3.connect(str(DB_PATH))
-                    for obj in imported:
-                        tk = obj["target_key"]
-                        con.execute("INSERT OR REPLACE INTO human_edits VALUES (?,?,?)", (tk, json.dumps(obj, ensure_ascii=False), ts))
-                    con.commit()
-                    con.close()
-                except Exception:
-                    pass
+    with _LOCK:
+        access.append_edits(EDITS_FILE, DB_PATH, _STATE, imported)
     return {"ok": True, "imported_entries": len(imported), "edits_version": _STATE["edits_version"]}
 
 
@@ -575,7 +489,7 @@ def download_flight_kit(tier: str = Query("fast")):
 @app.get("/media/{rel_path:path}")
 def serve_media(rel_path: str):
     target = (REPO_ROOT / rel_path.lstrip("/")).resolve()
-    if not str(target).startswith(str(WORK_DIR.resolve())) or not target.is_file():
+    if not access.is_public_media(target, WORK_DIR):
         raise HTTPException(status_code=404, detail="Media not found")
     mime = mimetypes.guess_type(str(target))[0] or "image/webp"
     return FileResponse(
@@ -585,15 +499,63 @@ def serve_media(rel_path: str):
     )
 
 
+# Use the same interface and inventory as the no-dependency launcher.
+from archive import library as reader, server as workshop
+
+
+@app.get("/reviews")
+def review_list():
+    with workshop.db() as c:
+        return [dict(r) for r in c.execute("SELECT * FROM proposals ORDER BY id")]
+
+
+@app.post("/reviews")
+async def review_add(request: Request):
+    if request.headers.get("X-Archive") != "edit":
+        raise HTTPException(status_code=403)
+    try:
+        payload = await request.json()
+        if not isinstance(payload,dict):
+            raise ValueError("Expected a suggestion.")
+        with workshop.db() as c:
+            workshop.propose(c,payload)
+    except ValueError as exc:
+        return JSONResponse({"error": str(exc)},status_code=400)
+    return {"ok":True}
+
+
+@app.get("/scan/{image}")
+@app.get("/thumb/{image}")
+def scan_source(image:int,request: Request):
+    if image not in reader.SHELF:
+        raise HTTPException(status_code=404)
+    render=reader.thumbnail if request.url.path.startswith("/thumb/") else reader.scan
+    return FileResponse(render(image),media_type="image/jpeg")
+
+
+@app.get("/quick/{pid}")
+@app.get("/leaf/{pid}")
+def page_source(pid:str,request: Request):
+    if pid not in reader.PAPER:
+        raise HTTPException(status_code=404)
+    fast=request.url.path.startswith("/quick/")
+    return FileResponse(reader.leaf(pid,fast),media_type="image/webp" if fast else "image/jpeg")
+
+
 @app.get("/")
 def serve_index():
+    return Response(reader.build(),media_type="text/html",headers={"Cache-Control":"no-cache"})
+
+
+@app.get("/classic")
+def serve_classic():
     return FileResponse(WEB_DIR / "index.html", media_type="text/html; charset=utf-8", headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/{static_path:path}")
 def serve_static(static_path: str):
     target = (WEB_DIR / static_path.lstrip("/")).resolve()
-    if not str(target).startswith(str(WEB_DIR.resolve())) or not target.is_file():
+    if not target.is_relative_to(WEB_DIR.resolve()) or not target.is_file():
         raise HTTPException(status_code=404, detail="Not Found")
     mime = mimetypes.guess_type(str(target))[0] or "text/plain"
     ctype = f"{mime}; charset=utf-8" if mime.startswith("text/") or "javascript" in mime else mime
@@ -603,7 +565,7 @@ def serve_static(static_path: str):
 def main():
     _ensure_shards_loaded()
     print("Serving Turbo Edward Yang Digital Edition (FastAPI + uvicorn + GZip + SQLite FTS5) on http://localhost:8420", flush=True)
-    uvicorn.run(app, host="0.0.0.0", port=8420, log_level="warning", timeout_keep_alive=30)
+    uvicorn.run(app, host="127.0.0.1", port=8420, log_level="warning", timeout_keep_alive=30)
 
 
 if __name__ == "__main__":

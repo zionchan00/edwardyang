@@ -1,0 +1,306 @@
+[
+  {
+    "id": "city",
+    "img": 2137,
+    "page": "195",
+    "box": [
+      13.5,
+      30.5,
+      55,
+      7.2
+    ],
+    "zh": "都市是那个充满着谎言的炼狱，巨大、粗糙与危机四伏，室内的居住空间则破碎、短暂也不完整，难以安身与久居。",
+    "en": "The city is a purgatory of lies, vast, coarse and full of hidden dangers. Inside, living spaces are fractured, temporary and incomplete. It is hard to settle in them or stay for long.",
+    "films": [
+      "The Terrorizers"
+    ],
+    "topics": [
+      "The city",
+      "Home"
+    ],
+    "note": "炼狱 can mean purgatory. The published “hellhole” makes the register much harsher. Which fits the passage’s earlier reference to Milton?",
+    "pubImg": 2132,
+    "pubPage": "190",
+    "pubBox": [
+      27,
+      21,
+      56,
+      12.5
+    ],
+    "published": "Throughout the film, the city is presented as a smouldering hellhole consumed with its own lies, a lumbering behemoth crude and fraught with danger.",
+    "book": "In His Time: the Films of Edward Yang",
+    "title": "人人都是恐怖份子？",
+    "titleEn": "Is Everyone a Terrorizer?",
+    "speaker": "Roan Ching-yue",
+    "role": "Critic",
+    "translator": "Vel Ng",
+    "rotate": 0
+  },
+  {
+    "id": "family",
+    "img": 2137,
+    "page": "195",
+    "box": [
+      13.4,
+      48,
+      56,
+      7.3
+    ],
+    "zh": "多线发展的NJ一家三代的故事，人人都是迷途者，仿佛生命本就是一连串无可脱逃的错置与误读。",
+    "en": "In the interwoven stories of three generations of NJ’s family, everyone has lost their way, as if life itself were an inescapable series of displacements and misreadings.",
+    "films": [
+      "Yi Yi"
+    ],
+    "topics": [
+      "Family",
+      "Home",
+      "Seeing"
+    ],
+    "note": "误读 is literally a misreading. The printed translation shifts the emphasis to being misunderstood.",
+    "pubImg": 2132,
+    "pubPage": "190",
+    "pubBox": [
+      28,
+      58,
+      56,
+      13
+    ],
+    "published": "In the three generations that constitute NJ’s (Wu Nien-jen) family, everyone has somehow lost sight of their own direction in life.",
+    "book": "In His Time: the Films of Edward Yang",
+    "title": "人人都是恐怖份子？",
+    "titleEn": "Is Everyone a Terrorizer?",
+    "speaker": "Roan Ching-yue",
+    "role": "Critic",
+    "translator": "Vel Ng",
+    "rotate": 0
+  },
+  {
+    "id": "distance",
+    "img": 2137,
+    "page": "195",
+    "box": [
+      12.8,
+      78.4,
+      57.7,
+      9.8
+    ],
+    "zh": "于是，在《一一》里的空间建构，我们看到更多对都市从高处的浏览与眺看，有着菩萨低眉对苍生的悠悠怜悯，心情是近乎不动情的接纳与包容。",
+    "en": "In the way Yi Yi constructs space, we find ourselves looking out over the city more often, taking it in from above. There is the quiet compassion of a bodhisattva looking down on all living beings, an acceptance so complete it almost seems impassive.",
+    "films": [
+      "Yi Yi"
+    ],
+    "topics": [
+      "Distance",
+      "The city",
+      "Seeing"
+    ],
+    "note": "不动情 could suggest detachment or a refusal to show emotion. Does “impassive” preserve the compassion in the same sentence?",
+    "pubImg": 2133,
+    "pubPage": "191",
+    "pubBox": [
+      13.5,
+      36.3,
+      53,
+      10
+    ],
+    "published": "Thus in Yi Yi’s spatial landscape, there are a proliferation of views from a higher vantage point comparable to that of the transcendental dispassion exhibited by the down-casted gaze of Bodhisattva on the suffering of mankind.",
+    "book": "In His Time: the Films of Edward Yang",
+    "title": "人人都是恐怖份子？",
+    "titleEn": "Is Everyone a Terrorizer?",
+    "speaker": "Roan Ching-yue",
+    "role": "Critic",
+    "translator": "Vel Ng",
+    "rotate": 0
+  },
+  {
+    "id": "sympathy",
+    "img": 2137,
+    "page": "195",
+    "box": [
+      12,
+      83,
+      59,
+      12
+    ],
+    "zh": "但，这并非虚无，因为可以不动情，杨德昌才可以自在地逼近多线并走的众多角色，让我们细细睨看每一个生命的残缺与不完整，此时的同情已然多于批判。",
+    "en": "But this is no void. Precisely because he can remain unmoved, Edward Yang can draw close at will to the many characters whose stories run in parallel. We can study the flaws and incompleteness of each life. Here sympathy outweighs criticism.",
+    "films": [
+      "Yi Yi"
+    ],
+    "topics": [
+      "Distance",
+      "Seeing",
+      "Family"
+    ],
+    "note": "同情已然多于批判 describes a balance. The published version makes the comparison explicitly historical.",
+    "pubImg": 2133,
+    "pubPage": "191",
+    "pubBox": [
+      14,
+      48,
+      54,
+      12
+    ],
+    "published": "Yang’s new affinity toward an unselfish sympathy has surpassed his older critique of society.",
+    "book": "In His Time: the Films of Edward Yang",
+    "title": "人人都是恐怖份子？",
+    "titleEn": "Is Everyone a Terrorizer?",
+    "speaker": "Roan Ching-yue",
+    "role": "Critic",
+    "translator": "Vel Ng",
+    "rotate": 0
+  },
+  {
+    "id": "windows",
+    "img": 2138,
+    "page": "196",
+    "box": [
+      29,
+      3.5,
+      59,
+      8.1
+    ],
+    "zh": "而当不可解的困局与争端出现时，则以隔着玻璃窗、框景或透过物件反射的距离拉远开，仿佛挣扎对抗的意图已经荡然远逝，多元多义与花自开落的生命观，悠然地隐约浮现。",
+    "en": "When a predicament defies resolution or an argument breaks out, the view draws back behind glass, into a frame or into a reflection. The urge to struggle seems to recede. Slowly a vision of life comes into view, open to many meanings, in which flowers bloom and fall of their own accord.",
+    "films": [
+      "Yi Yi"
+    ],
+    "topics": [
+      "Distance",
+      "Seeing",
+      "Windows"
+    ],
+    "note": "花自开落 gives the sentence a concrete image. The printed English renders the thought more broadly as nature giving and taking life.",
+    "pubImg": 2133,
+    "pubPage": "191",
+    "pubBox": [
+      14,
+      70,
+      56,
+      14
+    ],
+    "published": "When an irreconcilable conflict or argument ensues, we see the scene outside windows, through frames or from the reflections of objects.",
+    "book": "In His Time: the Films of Edward Yang",
+    "title": "人人都是恐怖份子？",
+    "titleEn": "Is Everyone a Terrorizer?",
+    "speaker": "Roan Ching-yue",
+    "role": "Critic",
+    "translator": "Vel Ng",
+    "rotate": 0
+  },
+  {
+    "id": "camera",
+    "img": 2138,
+    "page": "196",
+    "box": [
+      29.3,
+      8.1,
+      58,
+      7.8
+    ],
+    "zh": "这样一种“隔”的观视态度，也可在洋洋的“背后”照片摄影里，得到生命本无可全然透视与了解，这样有如哲思般的隐喻。",
+    "en": "This way of looking through a separation also finds expression in Yang-Yang’s photographs of people from behind. The images carry a philosophical suggestion that we can never see all the way into a life or understand it completely.",
+    "films": [
+      "Yi Yi"
+    ],
+    "topics": [
+      "Distance",
+      "Photography",
+      "Seeing"
+    ],
+    "note": "The quotation marks draw attention to 隔. Does “separation” capture an intervening surface as well as a distance?",
+    "pubImg": 2133,
+    "pubPage": "191",
+    "pubBox": [
+      15,
+      82.4,
+      56,
+      10
+    ],
+    "published": "Such “fractured” views can also be found in Yang Yang’s photographs of the backs of people.",
+    "book": "In His Time: the Films of Edward Yang",
+    "title": "人人都是恐怖份子？",
+    "titleEn": "Is Everyone a Terrorizer?",
+    "speaker": "Roan Ching-yue",
+    "role": "Critic",
+    "translator": "Vel Ng",
+    "rotate": 0
+  },
+  {
+    "id": "photographers",
+    "img": 2138,
+    "page": "196",
+    "box": [
+      29.5,
+      12.1,
+      58,
+      9.9
+    ],
+    "zh": "若将之比诸《恐怖份子》里，小强赖以证明己身存有的照相机（或淑安介入世界的匿名电话），洋洋这样无现实目的的摄影，反而有着形而上的悠然与自在，没有小强与淑安那样，近乎逼迫自我地、想揭露什么真相的冲动及愤怒。",
+    "en": "Think of the camera Hsiao-kiang relies on to prove he exists in The Terrorizers, or the anonymous calls Shu-an makes to intervene in the world. By comparison, Yang-Yang’s photography, with no practical end in view, has a metaphysical ease and freedom. He lacks their anger, their almost compulsive impulse to expose some truth.",
+    "films": [
+      "The Terrorizers",
+      "Yi Yi"
+    ],
+    "topics": [
+      "Seeing",
+      "Photography",
+      "Distance"
+    ],
+    "note": "The printed version reverses the order of the comparison. The archive draft follows the Chinese sequence.",
+    "pubImg": 2134,
+    "pubPage": "192",
+    "pubBox": [
+      22,
+      7,
+      62,
+      17.6
+    ],
+    "published": "Yang Yang’s apparent aimless dabbling in photo-taking achieves an almost metaphysically unbridled freedom.",
+    "book": "In His Time: the Films of Edward Yang",
+    "title": "人人都是恐怖份子？",
+    "titleEn": "Is Everyone a Terrorizer?",
+    "speaker": "Roan Ching-yue",
+    "role": "Critic",
+    "translator": "Vel Ng",
+    "rotate": 0
+  },
+  {
+    "id": "change",
+    "img": 2138,
+    "page": "196",
+    "box": [
+      29.5,
+      22,
+      58,
+      10.5
+    ],
+    "zh": "从1986年的《恐怖份子》到2000年的《一一》，杨德昌有着巨大的转折，其中细微的原因我并不清楚。但作为任何有价值的艺术创作，其个体的私己性，有意或无意地，往往都可以同时见到与外在的时代性遥遥呼应。",
+    "en": "Between The Terrorizers in 1986 and Yi Yi in 2000, Edward Yang took a remarkable turn. I do not know the subtler reasons for it. But in any work of art worth our attention, we can often hear the most private part of an individual echoing its time, intentionally or otherwise.",
+    "films": [
+      "The Terrorizers",
+      "Yi Yi"
+    ],
+    "topics": [
+      "History",
+      "The city"
+    ],
+    "note": "我并不清楚 is an important qualification. Roan proposes a way of reading the films and makes no claim to know Yang’s intentions.",
+    "pubImg": 2134,
+    "pubPage": "192",
+    "pubBox": [
+      22,
+      26,
+      63,
+      10.3
+    ],
+    "published": "From The Terrorizers in 1986 to Yi Yi in 2000, Yang underwent a great change, of which specific details I am unaware.",
+    "book": "In His Time: the Films of Edward Yang",
+    "title": "人人都是恐怖份子？",
+    "titleEn": "Is Everyone a Terrorizer?",
+    "speaker": "Roan Ching-yue",
+    "role": "Critic",
+    "translator": "Vel Ng",
+    "rotate": 0
+  }
+]

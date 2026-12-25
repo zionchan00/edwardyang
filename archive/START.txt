@@ -1,0 +1,49 @@
+Edward Yang Archive · 楊德昌
+
+1. Extract the whole ZIP.
+2. Open the top-level index.html in a recent desktop browser.
+3. Keep index.html, edition, quick, thumbs and pages together.
+   The offline reader needs no installation, sign-in or internet connection.
+
+Start with Selected readings → Film & Architecture, and Others → Read
+in context. Pick Parallel to compare the imported English and Chinese.
+Choose Detail to zoom into the highlighted area, or Text only for
+uninterrupted reading. In Books, Contents links to full texts, Scans
+opens a visual index and Selections returns to the short readings with
+editorial notes.
+
+Search with / or Ctrl/Cmd+K. Use a name, phrase, folio or IMG number.
+Connections includes curated reading paths and a separate list of search
+matches. Try the map in Films → Yi Yi.
+
+In the scan viewer, use left/right to turn, D for two scans on desktop,
+W for width, +/- for zoom, R for rotation, B to bookmark, T to hide the
+thumbnails and F for fullscreen when available. Choose 文 / EN to see
+texts on the scan. Scan numbers count photographs, including spreads.
+
+Review and backups
+------------------
+Choose Review beside a passage to check the wording. English and Mandarin
+approvals are independent. Drag the divider to resize. Fit shows the
+surrounding page. Adjust crop corrects a highlight. OCR, translations,
+page alignment and credits need checking against the photographs.
+
+The direct reader stores your work in the browser when allowed. Use
+Review → History & export → Export review log to save your changes as
+JSONL. Suggestions on the 27 curated readings export separately as JSON.
+Export before moving the folder, clearing storage or switching browsers.
+If storage is blocked, export before closing the tab.
+
+Optional local workshop
+-----------------------
+For persistent files, or if the browser blocks local scripts, open a
+terminal in workshop and run one of these commands with Python 3.10+
+with SQLite FTS5. No extra packages are needed.
+
+    Windows        py -3 server.py
+    macOS / Linux  python3 server.py
+
+Open http://127.0.0.1:3000/ after the index builds. Press Ctrl+C to stop.
+If the port is busy, append --port 3001 and use that port. Browser and
+workshop edits are separate. See workshop/archive/README.md for imports,
+backup locations, and moderation. Keep the photographed books private.

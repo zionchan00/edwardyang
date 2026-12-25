@@ -1,0 +1,208 @@
+[
+  {
+    "id": "yang-1",
+    "img": 1943,
+    "rotate": 90,
+    "box": [
+      57,
+      27.6,
+      5.5,
+      19.7
+    ],
+    "page": "30",
+    "book": "Selected Writings of Edward Yang",
+    "title": "電影與建築及其他",
+    "titleEn": "Film & Architecture, and Others",
+    "speaker": "Edward Yang",
+    "role": "Director",
+    "zh": "建築：大家的生活空間的安排。電影：大家的生活內容的安排。",
+    "en": "Architecture arranges the spaces we live in. Cinema arranges what fills our lives.",
+    "films": [],
+    "topics": [
+      "The city",
+      "Design"
+    ],
+    "note": "Yang repeats 安排, “arrangement,” changing only 空間, “space,” to 內容, “content.” The title was supplied by the curators."
+  },
+  {
+    "id": "yang-2",
+    "img": 1923,
+    "rotate": 90,
+    "box": [
+      34.5,
+      25.3,
+      7.3,
+      56.4
+    ],
+    "page": "50",
+    "book": "Selected Writings of Edward Yang",
+    "title": "新的書寫方式",
+    "titleEn": "The New Way of Writing",
+    "speaker": "Edward Yang",
+    "role": "Director",
+    "zh": "我很怕一旦電腦輸入法成為主流，書法藝術將會永遠消失。我不知道，現在我手中的那些手寫家書承載著的深厚情誼，將來是否仍會保存下來。",
+    "en": "I was afraid that once typing Chinese on a computer became the norm, the art of calligraphy would vanish forever. I wondered whether the deep affection carried in the handwritten letters from home I held in my hands would survive.",
+    "films": [],
+    "topics": [
+      "Memory",
+      "Technology"
+    ],
+    "note": "In 1994 Yang recalled developing a way to enter Chinese on a computer. 家書 means letters from home."
+  },
+  {
+    "id": "yang-3",
+    "img": 1925,
+    "rotate": 90,
+    "box": [
+      19.9,
+      22.8,
+      3,
+      44.3
+    ],
+    "page": "48",
+    "book": "Selected Writings of Edward Yang",
+    "title": "電影、導演與演員",
+    "titleEn": "Films, Directors and Actors",
+    "speaker": "Edward Yang",
+    "role": "Director",
+    "zh": "導演和演員唯一真正共通的地方在於，兩者都試圖以虛構的手段創造真實。",
+    "en": "The one thing directors and actors truly have in common is that both try to create reality by means of fiction.",
+    "films": [],
+    "topics": [
+      "Acting",
+      "Directing"
+    ],
+    "note": "Yang places 虛構, “fiction,” and 真實, “reality,” at opposite ends of a single act of making."
+  },
+  {
+    "id": "yang-4",
+    "img": 1924,
+    "rotate": 90,
+    "box": [
+      24.2,
+      27.8,
+      5.3,
+      52.2
+    ],
+    "page": "49",
+    "book": "Selected Writings of Edward Yang",
+    "title": "電影、導演與演員",
+    "titleEn": "Films, Directors and Actors",
+    "speaker": "Edward Yang",
+    "role": "Director",
+    "zh": "她了解到：真實可以透過「表演」來證明。有了這個信念，演員可以飛翔。",
+    "en": "She came to understand that you can show something to be true through “acting.” With that conviction, an actor can fly.",
+    "films": [
+      "A Confucian Confusion"
+    ],
+    "topics": [
+      "Acting",
+      "Trust"
+    ],
+    "note": "Yang is writing about 倪淑君, an actor in A Confucian Confusion. His quotation marks draw attention to the word 表演, “acting.”"
+  },
+  {
+    "id": "yang-5",
+    "img": 1938,
+    "rotate": 90,
+    "box": [
+      53,
+      28.3,
+      7.6,
+      53.1
+    ],
+    "page": "35",
+    "book": "Selected Writings of Edward Yang",
+    "title": "「如果」：演出雜感",
+    "titleEn": "Thoughts on Likely Consequence",
+    "speaker": "Edward Yang",
+    "role": "Director",
+    "zh": "為什麼要有創作？為什麼要有電影？為什麼要有戲劇？就是因為它們不斷地能增長我們之間共通共識的經驗，增長我們之間可貴的互信與同情。",
+    "en": "Why create? Why have cinema? Why have theatre? Because they keep enlarging the store of experiences we share and understand together, deepening the precious trust and sympathy we feel for one another.",
+    "films": [],
+    "topics": [
+      "Trust",
+      "Theatre"
+    ],
+    "note": "In these 1992 reflections on a stage production, Yang repeats 增長, “to grow,” first for shared experience and then for trust and sympathy."
+  },
+  {
+    "id": "yang-6",
+    "img": 1929,
+    "rotate": 90,
+    "box": [
+      57.1,
+      26.3,
+      8.4,
+      54.7
+    ],
+    "page": "44",
+    "book": "Selected Writings of Edward Yang",
+    "title": "寫在「獨立時代」開拍之前",
+    "titleEn": "Written Before the Shooting of A Confucian Confusion",
+    "speaker": "Edward Yang",
+    "role": "Director",
+    "zh": "「獨立時代」除了有它應有的動人內容及耐久的震撼條件之外，它的主題也直接向這種混淆的社會價值觀及潛意識做正面的挑戰。",
+    "en": "A Confucian Confusion has what it takes to move people and leave a lasting impression. Its theme also directly challenges these muddled social values and the unconscious attitudes behind them.",
+    "films": [
+      "A Confucian Confusion"
+    ],
+    "topics": [
+      "Society",
+      "Directing"
+    ],
+    "note": "In the preceding paragraph Yang objects to the way a concern for people’s lives can get a film dismissed as “art” and therefore a box-office risk."
+  },
+  {
+    "id": "yang-7",
+    "img": 1961,
+    "rotate": 90,
+    "box": [
+      53,
+      26,
+      8.5,
+      54.7
+    ],
+    "page": "12",
+    "book": "Selected Writings of Edward Yang",
+    "title": "綠光——洪麥閃亮而又純樸的魔力",
+    "titleEn": "The Green Ray — The Dazzling and Pure Magic of Éric Rohmer",
+    "speaker": "Edward Yang",
+    "role": "Director",
+    "zh": "電影也是如此，一般的電影技術和電影的敘事方法是能在電影學校的課程中學到的，學不到的，是當你學會這些技巧之後要用它來說什麼。",
+    "en": "It’s the same with cinema. Film school can teach you the basic techniques of filmmaking and how to tell a story on screen. What it can’t teach you is what to say with those skills once you’ve learned them.",
+    "films": [
+      "The Green Ray"
+    ],
+    "topics": [
+      "Directing",
+      "Seeing"
+    ],
+    "note": "Here Yang is writing about Éric Rohmer’s film. He has just pictured a painter looking at a blank canvas and seeing only colors and shapes."
+  },
+  {
+    "id": "yang-8",
+    "img": 1950,
+    "rotate": 90,
+    "box": [
+      22.2,
+      28,
+      9.7,
+      55.5
+    ],
+    "page": "23",
+    "book": "Selected Writings of Edward Yang",
+    "title": "顏色藥水和一樣藥",
+    "titleEn": "Color Elixir and Identical Potion",
+    "speaker": "Edward Yang",
+    "role": "Director",
+    "zh": "當時，我相信我們兩各自心中的那虛構世界是共通的，我的腦門有一條祕密通道，直接能進入他那比我靈活成熟的心靈想像世界裡，那是一種以後再也沒有類似如此感受的可靠默契。",
+    "en": "Back then I believed the imaginary worlds inside each of us were one and the same. A secret passage in my forehead led straight into his imagination, so much nimbler and more mature than mine. It was a wordless understanding I could count on, and I’ve never felt anything quite like it since.",
+    "films": [],
+    "topics": [
+      "Memory",
+      "Childhood"
+    ],
+    "note": "Yang is remembering his older brother’s homemade comic. 腦門, “forehead,” gives the secret passage an actual point of entry."
+  }
+]

@@ -7,7 +7,6 @@ Edward Yang Archival Digital Edition — 100% Offline Airplane-Mode Laptop Serve
   - Saves every checkmark approval & text edit locally to archive_data/human_edits.jsonl (+ SQLite FTS5).
   - Automatically opens http://127.0.0.1:8420 in your default browser.
 """
-import copy
 import gzip
 import json
 import mimetypes
@@ -20,6 +19,8 @@ import urllib.parse
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+from pipeline import archive_access as access
 
 REPO_ROOT = Path(__file__).resolve().parent
 WEB_DIR = REPO_ROOT / "web"
@@ -49,19 +50,7 @@ def _ensure_edits_loaded():
     if _STATE["edits_loaded"]:
         return
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    edits = {}
-    if EDITS_FILE.exists():
-        for line in EDITS_FILE.read_text(encoding="utf-8").splitlines():
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                obj = json.loads(line)
-                if "target_key" in obj:
-                    edits[obj["target_key"]] = obj
-            except Exception:
-                continue
-    _STATE["edits_map"] = edits
+    _STATE["edits_map"] = access.read_edits(EDITS_FILE)
     _STATE["edits_loaded"] = True
 
 
@@ -80,36 +69,6 @@ def _ensure_shards_loaded():
                 _STATE["rapid_cache"].clear()
 
 
-def _overlay_unit(u: dict, edits: dict) -> dict:
-    uid = u["unit_id"]
-    changed = False
-    out = u
-    for pr in u.get("provenance", []):
-        bkey = f"block:{pr.get('page_id')}:{pr.get('block_index')}"
-        if bkey in edits and "edited_text" in edits[bkey]:
-            if not changed:
-                out = copy.copy(u)
-                changed = True
-            out["text"] = edits[bkey]["edited_text"]
-            if out.get("lang") in ("zh_trad", "zh_simp", "mixed"):
-                out["zh_text"] = edits[bkey]["edited_text"]
-            out["review_tier"] = "human_verified"
-    tkey = f"trans:{uid}"
-    if tkey in edits:
-        if not changed:
-            out = copy.copy(u)
-            changed = True
-        te = edits[tkey]
-        if te.get("zh_text"):
-            out["zh_text"] = te["zh_text"]
-            out["text"] = te["zh_text"]
-        if "en_text" in te and te["en_text"] != "":
-            out["en_text"] = te["en_text"]
-        out["review_tier"] = "human_verified"
-        out["translation_status"] = "human_verified"
-    return out
-
-
 def _make_snippet(text: str, q: str, radius: int = 64) -> str:
     if not text:
         return ""
@@ -122,45 +81,9 @@ def _make_snippet(text: str, q: str, radius: int = 64) -> str:
     return ("…" if start > 0 else "") + text[start:end] + ("…" if end < len(text) else "")
 
 
-def _persist_edit_objects(new_objs: list[dict], ts: str):
-    if not new_objs:
-        return
+def _persist_edit_objects(new_objs: list[dict]):
     with _LOCK:
-        DATA_DIR.mkdir(parents=True, exist_ok=True)
-        with open(EDITS_FILE, "a", encoding="utf-8") as fp:
-            for obj in new_objs:
-                _STATE["edits_map"][obj["target_key"]] = obj
-                fp.write(json.dumps(obj, ensure_ascii=False) + "\n")
-        _STATE["edits_version"] += 1
-
-        if DB_PATH.exists():
-            try:
-                con = sqlite3.connect(str(DB_PATH))
-                for obj in new_objs:
-                    tk = obj["target_key"]
-                    con.execute(
-                        "INSERT OR REPLACE INTO human_edits VALUES (?,?,?)",
-                        (tk, json.dumps(obj, ensure_ascii=False), ts),
-                    )
-                    if tk.startswith("trans:"):
-                        uid = tk.split("trans:", 1)[1]
-                        row = con.execute(
-                            "SELECT work_title, zh_text, en_text, folio, page_id, source_image_id FROM units WHERE unit_id = ?",
-                            (uid,),
-                        ).fetchone()
-                        if row:
-                            n_zh = obj.get("zh_text") or row[1]
-                            n_en = obj.get("en_text") if obj.get("en_text", "") != "" else row[2]
-                            con.execute("UPDATE units SET zh_text = ?, en_text = ? WHERE unit_id = ?", (n_zh, n_en, uid))
-                            try:
-                                con.execute("DELETE FROM units_fts WHERE unit_id = ?", (uid,))
-                                con.execute("INSERT INTO units_fts VALUES (?,?,?,?,?)", (uid, row[0], n_zh, n_en, f"{row[3]} {row[4]} {row[5]}"))
-                            except Exception:
-                                pass
-                con.commit()
-                con.close()
-            except Exception:
-                pass
+        access.append_edits(EDITS_FILE, DB_PATH, _STATE, new_objs)
 
 
 class OfflineArchiveHandler(BaseHTTPRequestHandler):
@@ -219,7 +142,7 @@ class OfflineArchiveHandler(BaseHTTPRequestHandler):
                 "verified_pages_count": verified_n,
                 "seams_count": len(base.get("seams_index", [])),
                 "books": slim_books,
-                "catalog": base.get("catalog", {}),
+                "catalog": access.public_catalog(base.get("catalog", {})),
                 "gold_cer": base.get("gold_cer", {}),
                 "human_edits": edits,
                 "edits_version": _STATE["edits_version"],
@@ -229,7 +152,7 @@ class OfflineArchiveHandler(BaseHTTPRequestHandler):
             _ensure_shards_loaded()
             base = _STATE["init_data"] or {}
             edits = _STATE["edits_map"]
-            seams = [{**s, "unit": _overlay_unit(s["unit"], edits)} for s in base.get("seams_index", [])]
+            seams = [{**s, "unit": access.overlay_unit(s["unit"], edits)} for s in base.get("seams_index", [])]
             aligned_by_book = {b["book_id"]: b.get("aligned_pages_summary", []) for b in base.get("books", [])}
             return self._send_json({"ocr_meta": base.get("ocr_meta", {}), "seams_index": seams, "aligned_by_book": aligned_by_book}, head_only=head_only)
 
@@ -243,7 +166,7 @@ class OfflineArchiveHandler(BaseHTTPRequestHandler):
                 _STATE["works_cache"][wid] = json.loads(wf.read_text(encoding="utf-8"))
             raw_w = _STATE["works_cache"][wid]
             edits = _STATE["edits_map"]
-            units = [_overlay_unit(u, edits) for u in raw_w.get("units", [])] if edits else raw_w.get("units", [])
+            units = [access.overlay_unit(u, edits) for u in raw_w.get("units", [])] if edits else raw_w.get("units", [])
             return self._send_json({**raw_w, "units": units}, head_only=head_only)
 
         if path.startswith("/api/rapid_page/"):
@@ -257,7 +180,7 @@ class OfflineArchiveHandler(BaseHTTPRequestHandler):
             raw_p = _STATE["rapid_cache"][pid]
             edits = _STATE["edits_map"]
             matched = [
-                {**m, "unit": _overlay_unit({**m["unit"], "provenance": [{"page_id": pid, "block_index": m.get("block_index", 0)}]}, edits)}
+                {**m, "unit": access.overlay_unit({**m["unit"], "provenance": [{"page_id": pid, "block_index": m.get("block_index", 0)}]}, edits)}
                 for m in raw_p.get("matched_units", [])
             ]
             return self._send_json({**raw_p, "matched_units": matched}, head_only=head_only)
@@ -330,7 +253,7 @@ class OfflineArchiveHandler(BaseHTTPRequestHandler):
             if not cat_file.is_file():
                 return self._send_json({"book_id": bf, "count": 0, "frames": []}, head_only=head_only)
             if _STATE["catalog_full"] is None:
-                _STATE["catalog_full"] = json.loads(cat_file.read_text(encoding="utf-8"))
+                _STATE["catalog_full"] = access.public_catalog(json.loads(cat_file.read_text(encoding="utf-8")))
             edits_map = _STATE["edits_map"]
             frames = _STATE["catalog_full"].get("frames", [])
             if bf != "all":
@@ -353,7 +276,7 @@ class OfflineArchiveHandler(BaseHTTPRequestHandler):
 
         if path == "/api/export_edits":
             _ensure_edits_loaded()
-            raw_bytes = EDITS_FILE.read_bytes() if EDITS_FILE.is_file() else b""
+            raw_bytes = access.edit_log_bytes(EDITS_FILE)
             return self._send_bytes(
                 raw_bytes,
                 "application/x-ndjson; charset=utf-8",
@@ -372,7 +295,7 @@ class OfflineArchiveHandler(BaseHTTPRequestHandler):
                     .replace("plates_cropped/", "plates_900/")
                 )
                 target = (REPO_ROOT / fallback_rel).resolve()
-            if not str(target).startswith(str(WORK_DIR.resolve())) or not target.is_file():
+            if not access.is_public_media(target, WORK_DIR):
                 return self._send_json({"error": "Media not found"}, status=404, head_only=head_only)
             mime = mimetypes.guess_type(str(target))[0] or "image/webp"
             return self._send_bytes(target.read_bytes(), mime, extra_headers={"Cache-Control": "public, max-age=86400"}, head_only=head_only)
@@ -382,7 +305,7 @@ class OfflineArchiveHandler(BaseHTTPRequestHandler):
             target = WEB_DIR / "index.html"
         else:
             target = (WEB_DIR / path.lstrip("/")).resolve()
-        if not str(target).startswith(str(WEB_DIR.resolve())) or not target.is_file():
+        if not target.is_relative_to(WEB_DIR.resolve()) or not target.is_file():
             return self._send_json({"error": "Not found"}, status=404, head_only=head_only)
         mime = mimetypes.guess_type(str(target))[0] or "text/plain"
         ctype = f"{mime}; charset=utf-8" if mime.startswith("text/") or "javascript" in mime else mime
@@ -402,7 +325,7 @@ class OfflineArchiveHandler(BaseHTTPRequestHandler):
             entries = body.get("entries")
             if isinstance(entries, list):
                 for ent in entries:
-                    if isinstance(ent, dict) and "target_key" in ent:
+                    if access.valid_entry(ent):
                         new_objs.append({"timestamp": ts, **ent})
             else:
                 if body.get("page_id") is not None and body.get("block_index") is not None and "edited_zh" in body:
@@ -411,12 +334,12 @@ class OfflineArchiveHandler(BaseHTTPRequestHandler):
                     new_objs.append({"timestamp": ts, "target_key": f"trans:{body['unit_id']}", "zh_text": body.get("edited_zh", ""), "en_text": body.get("edited_en", "")})
                 if body.get("verify_page_id"):
                     new_objs.append({"timestamp": ts, "target_key": f"page_verified:{body['verify_page_id']}", "verified": True})
-            _persist_edit_objects(new_objs, ts)
+            new_objs = [obj for obj in new_objs if access.valid_entry(obj)]
+            _persist_edit_objects(new_objs)
             return self._send_json({"ok": True, "saved_entries": len(new_objs), "edits_version": _STATE["edits_version"]})
 
         if path == "/api/import_edits":
             _ensure_edits_loaded()
-            ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
             lines = raw_body.decode("utf-8", errors="replace").splitlines()
             imported = []
             for ln in lines:
@@ -425,11 +348,11 @@ class OfflineArchiveHandler(BaseHTTPRequestHandler):
                     continue
                 try:
                     obj = json.loads(ln)
-                    if isinstance(obj, dict) and "target_key" in obj:
+                    if access.valid_entry(obj):
                         imported.append(obj)
                 except Exception:
                     continue
-            _persist_edit_objects(imported, ts)
+            _persist_edit_objects(imported)
             return self._send_json({"ok": True, "imported_entries": len(imported), "edits_version": _STATE["edits_version"]})
 
         return self._send_json({"error": "Unknown POST endpoint"}, status=404)
@@ -437,6 +360,11 @@ class OfflineArchiveHandler(BaseHTTPRequestHandler):
 
 def main():
     port = int(os.environ.get("PORT", "8420"))
+    # Older flight kits still use the original bundled frontend.
+    if (REPO_ROOT / "archive/server.py").exists() and "--classic" not in sys.argv:
+        from archive.server import serve
+        serve(port=port, open_browser="--no-browser" not in sys.argv)
+        return
     _ensure_shards_loaded()
     url = f"http://127.0.0.1:{port}"
     server = ThreadingHTTPServer(("127.0.0.1", port), OfflineArchiveHandler)

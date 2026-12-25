@@ -1,0 +1,25 @@
+# Edward Yang Archive
+
+This reader uses the repository’s seven-volume digital edition. It retains the original bilingual passages, photographs, source IDs and human edit history. The volume contents link to 174 imported records, including headings, partial works and one image-only entry. The 920 primary photographs yield 1,005 logical pages. Of 5,377 units, 64 indicate possible gaps and 5,313 contain searchable text. The book and page counts describe the available material. Some printed pages are missing and folios can repeat.
+
+## Read locally
+
+Extract the full ZIP and open the top-level `index.html`. Keep the adjacent folders in place. On desktop, use **Books → Selected Writings → Contents** to read a text, **Scans** for the visual index, or **Selections** for translated excerpts with notes. Choose **Parallel** for both languages or **Text only** for uninterrupted reading. The 27 curated excerpts are independent drafts, each linked back to its place in the imported edition. Fifteen corresponding printings are paired at work level. Texts, boundaries, credits and crops can contain errors. Check the photographed pages before citing.
+
+The optional workshop in the ZIP uses standard Python 3.10+ with SQLite FTS5. From the extracted `workshop` folder, run `python3 server.py` (Windows `py -3 server.py`) and open `http://127.0.0.1:3000/`. The first start builds the text index locally. Use `--port 3001` to choose another port. The HTML inside the archive source folder is a template.
+
+## Run from the source checkout
+
+From the repository root, run `python3 start_offline.py`. Use `--no-browser` to skip automatic launch. The local URL defaults to `http://127.0.0.1:8420/`. In addition to Python with SQLite FTS5, decoding HEIC requires ImageMagick 7 with HEIC support or Pillow and pillow-heif. The reader creates stripped JPEGs, thumbnails and WebP previews under `archive/.local/` on demand. The large, optional original WebP pipeline remains available for the prior interface at `/classic` after bootstrap. Neither workflow needs metered OCR or translation services.
+
+## Keep changes
+
+- **Review** checks the imported text. Select English, Mandarin or both. Approve one language at a time, use **Show approved** to undo, and select **Adjust crop** to replace a misplaced highlight. **Fit** always offers the surrounding scan. Transcriptions preserve the printed scripts. Readability breaks are display-only.
+- **Direct reader** keeps a local journal when available. Use **Review → History & export → Export review log** before moving files or closing a tab without storage. Import the JSONL into a running workshop through its local API with `curl --data-binary @yang-proofreading.jsonl http://127.0.0.1:3000/api/import_edits`. Import only your own trusted file. Import appends all entries, including approvals. Later changes to the same field take precedence.
+- **Workshop** saves edits to `archive_data/human_edits.jsonl`. Back up this append-only file. Proof edits are independent of the 27 curated drafts. The workshop has no authentication. Keep it on loopback and check publication rights before sharing the books.
+- **Selected readings** use **Suggest an edit** to submit wording with a reason. Export those suggestions separately with **Export suggestions**. In the workshop or repository root run `python3 archive/server.py --import-edits yang-translation-edits.json`. Use `python3 archive/server.py --accept 12` or `--decline 12` with the actual suggestion number. Back up `archive/.local/reviews.sqlite`. Stale proposals must be revised against the current text. Bookmarks and reading position are browser-local.
+
+## Maintenance
+
+- `archive_data/` holds the original edition. The sharder joins OCR bounding boxes and the source blocks. `data/titles.json` adds display titles and editorial credits. `data/crosswalk.json` maps each selection to the first relevant text unit. `data/highlights.json` corrects one photographed page using upright coordinates. The journal’s `crop:{page_id}:{block_index}` records override these coordinates, with a null box to restore the default. Frame rotations apply in the scan viewer.
+- `python3 -m unittest -v archive.test_archive` checks the corpus, packaging, links and edits. From the source checkout, `python3 archive/server.py --portable ../Yang-Archive-Full.zip` creates a fresh full package including the current book proofing log. Use a new filename. No local suggestion database or private frames are included. The smaller `--standalone ../Selections.html` contains only the curated drafts and selected scans.

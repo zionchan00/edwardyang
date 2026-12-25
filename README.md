@@ -7,6 +7,14 @@ Bilingual scholarly digital edition, full-archive search engine, and primary-sca
 
 ---
 
+## Read the integrated edition
+
+Run `python3 start_offline.py` from the repository root with Python 3.10+ and SQLite FTS5. For HEIC decoding install either ImageMagick 7 with HEIC support or Pillow and pillow-heif. This builds the search index locally on first launch and renders images as needed. The reader opens at `http://127.0.0.1:8420/`. The original interface remains at `/classic` after the optional image bootstrap below.
+
+**Books** opens full contents and scans. **Reader** switches between English, Chinese and parallel text. **Connections** combines curated readings with full-text matches. **Review** supports separate language approvals and adjustable source crops. The index contains 5,313 text units and 64 possible gap markers. Machine transcriptions, credits, translations and highlights need verification against the photographs.
+
+See [the integrated reader guide](archive/README.md) for building the double-click ZIP, reviewing changes and keeping backups.
+
 ## Corpus Summary (`1,005 / 1,005` Pages Complete)
 
 | Volume ID | Title & Imprint | Pages | Works | Bilingual Units | Plates |
@@ -22,7 +30,7 @@ Bilingual scholarly digital edition, full-archive search engine, and primary-sca
 
 ---
 
-## Quickstart (100% Offline, `$0.00` API Cost)
+## Optional image pipeline and FastAPI server
 
 All OCR transcripts, block bounding boxes (`bbox_1000`), sequence alignments, and English translations are already committed in [`archive_data/`](archive_data/). To reconstruct the gitignored `work/` WebP pyramid (`pages_2800`, `pages_1150`, `spreads_2400`, `spreads_1200`, `plates_cropped`, `plates_900`), pre-sharded static API JSONs (`work/static_api/*`), and SQLite FTS5 search index (`work/edward_yang_turbo.db`) from the raw `.HEIC` files:
 
