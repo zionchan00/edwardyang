@@ -1,0 +1,14 @@
+# Heavy image derivatives & local caches (keep out of git; serve via R2/CDN in prod)
+work/
+derivatives/
+web/public/scans/
+web/public/plates/
+node_modules/
+web/node_modules/
+web/dist/
+web/.next/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*

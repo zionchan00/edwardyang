@@ -1,0 +1,120 @@
+{
+  "printed_gold_pages": 4,
+  "printed_gold_substantive_chars": 2629,
+  "printed_gemini_4_neon_cer_pct": 0.038,
+  "printed_claude_sonnet_5_5_cer_pct": 0.038,
+  "printed_reconciled_double_key_cer_pct": 0.0,
+  "pages": [
+    {
+      "page_id": "IMG_2650_R",
+      "stratum": "printed_cjk",
+      "gold_substantive_chars": 298,
+      "gemini_4_neon": {
+        "errors": 0,
+        "cer_pct": 0.0,
+        "diffs": []
+      },
+      "claude_sonnet_5_5": {
+        "errors": 0,
+        "cer_pct": 0.0,
+        "diffs": []
+      },
+      "reconciled_canonical": {
+        "errors": 0,
+        "cer_pct": 0.0,
+        "diffs": []
+      }
+    },
+    {
+      "page_id": "IMG_2592_R",
+      "stratum": "printed_cjk",
+      "gold_substantive_chars": 684,
+      "gemini_4_neon": {
+        "errors": 1,
+        "cer_pct": 0.146,
+        "diffs": [
+          "replace: gold='點1故事大綱[作]' vs pred='[乍]'"
+        ]
+      },
+      "claude_sonnet_5_5": {
+        "errors": 0,
+        "cer_pct": 0.0,
+        "diffs": []
+      },
+      "reconciled_canonical": {
+        "errors": 0,
+        "cer_pct": 0.0,
+        "diffs": []
+      }
+    },
+    {
+      "page_id": "IMG_1967_S",
+      "stratum": "printed_cjk",
+      "gold_substantive_chars": 746,
+      "gemini_4_neon": {
+        "errors": 0,
+        "cer_pct": 0.0,
+        "diffs": []
+      },
+      "claude_sonnet_5_5": {
+        "errors": 1,
+        "cer_pct": 0.134,
+        "diffs": [
+          "replace: gold='難以做到於是[遁]入某個縱容他' vs pred='[進]'"
+        ]
+      },
+      "reconciled_canonical": {
+        "errors": 0,
+        "cer_pct": 0.0,
+        "diffs": []
+      }
+    },
+    {
+      "page_id": "IMG_2188_S",
+      "stratum": "printed_cjk_multicolumn",
+      "gold_substantive_chars": 901,
+      "gemini_4_neon": {
+        "errors": 0,
+        "cer_pct": 0.0,
+        "diffs": []
+      },
+      "claude_sonnet_5_5": {
+        "errors": 0,
+        "cer_pct": 0.0,
+        "diffs": []
+      },
+      "reconciled_canonical": {
+        "errors": 0,
+        "cer_pct": 0.0,
+        "diffs": []
+      }
+    },
+    {
+      "page_id": "IMG_1904_S",
+      "stratum": "facsimile_with_cursive_notes",
+      "gold_substantive_chars": 1271,
+      "gemini_4_neon": {
+        "errors": 0,
+        "cer_pct": 0.0,
+        "diffs": []
+      },
+      "claude_sonnet_5_5": {
+        "errors": 14,
+        "cer_pct": 1.101,
+        "diffs": [
+          "replace: gold='1[f]ormat8' vs pred='[F]'",
+          "replace: gold='112Ref[erence]ofPear' vs pred='[s]'",
+          "insert: gold='Harbor[]THEASS' vs pred='[circled]'"
+        ]
+      },
+      "reconciled_canonical": {
+        "errors": 7,
+        "cer_pct": 0.551,
+        "diffs": [
+          "replace: gold='1[f]ormat8' vs pred='[F]'",
+          "replace: gold='112Ref[erence]ofPear' vs pred='[s]'"
+        ]
+      }
+    }
+  ]
+}

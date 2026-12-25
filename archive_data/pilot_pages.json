@@ -1,0 +1,2698 @@
+[
+  {
+    "page_id": "IMG_2648_S",
+    "source_image_id": "IMG_2648",
+    "spread_side": "SINGLE",
+    "crop_box_on_upright": [
+      0,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      2100,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2648_S.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2648.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "front_cover",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "vertical_cjk",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2649_L",
+    "source_image_id": "IMG_2649",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1709,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1187,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2649_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2649.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "toc",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "vertical_cjk",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2649_R",
+    "source_image_id": "IMG_2649",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1497,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1060,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2649_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2649.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "toc",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "vertical_cjk",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2650_L",
+    "source_image_id": "IMG_2650",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      2335,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1145,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2650_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2650.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "6",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "handwritten_manuscript"
+    ]
+  },
+  {
+    "page_id": "IMG_2650_R",
+    "source_image_id": "IMG_2650",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      2035,
+      0,
+      4284,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1102,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2650_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2650.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "7",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "handwritten_manuscript"
+    ]
+  },
+  {
+    "page_id": "IMG_2651_L",
+    "source_image_id": "IMG_2651",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1618,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1124,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2651_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2651.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "6",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2651_R",
+    "source_image_id": "IMG_2651",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1406,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1124,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2651_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2651.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2652_L",
+    "source_image_id": "IMG_2652",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      2326,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1140,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2652_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2652.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "6",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still",
+      "illustration_or_map"
+    ]
+  },
+  {
+    "page_id": "IMG_2652_R",
+    "source_image_id": "IMG_2652",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      2026,
+      0,
+      4284,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1107,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2652_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2652.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "7",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still",
+      "illustration_or_map"
+    ]
+  },
+  {
+    "page_id": "IMG_2653_L",
+    "source_image_id": "IMG_2653",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1618,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1124,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2653_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2653.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "42",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2653_R",
+    "source_image_id": "IMG_2653",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1406,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1124,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2653_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2653.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "43",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2654_L",
+    "source_image_id": "IMG_2654",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      2249,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1102,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2654_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2654.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2654_R",
+    "source_image_id": "IMG_2654",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1949,
+      0,
+      4284,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1145,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2654_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2654.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2655_L",
+    "source_image_id": "IMG_2655",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1648,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1144,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2655_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2655.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "6",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still",
+      "illustration_or_map"
+    ]
+  },
+  {
+    "page_id": "IMG_2655_R",
+    "source_image_id": "IMG_2655",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1436,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1103,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2655_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2655.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "7",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still",
+      "illustration_or_map"
+    ]
+  },
+  {
+    "page_id": "IMG_2656_L",
+    "source_image_id": "IMG_2656",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1678,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1165,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2656_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2656.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "section_divider",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad"
+    ]
+  },
+  {
+    "page_id": "IMG_2656_R",
+    "source_image_id": "IMG_2656",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1467,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1081,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2656_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2656.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "section_divider",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad"
+    ]
+  },
+  {
+    "page_id": "IMG_2657_L",
+    "source_image_id": "IMG_2657",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1799,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1249,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2657_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2657.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "6",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2657_R",
+    "source_image_id": "IMG_2657",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1588,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      997,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2657_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2657.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2658_L",
+    "source_image_id": "IMG_2658",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      2463,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1207,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2658_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2658.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2658_R",
+    "source_image_id": "IMG_2658",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      2163,
+      0,
+      4284,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1040,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2658_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2658.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2659_L",
+    "source_image_id": "IMG_2659",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1739,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1208,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2659_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2659.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2659_R",
+    "source_image_id": "IMG_2659",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1527,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1040,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2659_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2659.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2660_L",
+    "source_image_id": "IMG_2660",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      2463,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1207,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2660_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2660.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "42",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2660_R",
+    "source_image_id": "IMG_2660",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      2163,
+      0,
+      4284,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1040,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2660_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2660.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2661_L",
+    "source_image_id": "IMG_2661",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      2292,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1124,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2661_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2661.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "66",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2661_R",
+    "source_image_id": "IMG_2661",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1992,
+      0,
+      4284,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1124,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2661_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2661.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "67",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2662_L",
+    "source_image_id": "IMG_2662",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      2249,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1102,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2662_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2662.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "section_divider",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "vertical_cjk"
+    ]
+  },
+  {
+    "page_id": "IMG_2662_R",
+    "source_image_id": "IMG_2662",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1949,
+      0,
+      4284,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1145,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2662_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2662.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "section_divider",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "vertical_cjk"
+    ]
+  },
+  {
+    "page_id": "IMG_2663_L",
+    "source_image_id": "IMG_2663",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1678,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1165,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2663_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2663.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "6",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2663_R",
+    "source_image_id": "IMG_2663",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1467,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1081,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2663_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2663.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "7",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2664_L",
+    "source_image_id": "IMG_2664",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1648,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1144,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2664_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2664.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "62",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2664_R",
+    "source_image_id": "IMG_2664",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1436,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1103,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2664_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2664.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "63",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2665_L",
+    "source_image_id": "IMG_2665",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1657,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1151,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2665_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2665.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "64",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2665_R",
+    "source_image_id": "IMG_2665",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1445,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1097,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2665_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2665.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "65",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2666_L",
+    "source_image_id": "IMG_2666",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1739,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1208,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2666_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2666.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "42",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2666_R",
+    "source_image_id": "IMG_2666",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1527,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1040,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2666_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2666.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "43",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2667_L",
+    "source_image_id": "IMG_2667",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      2206,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1081,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2667_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2667.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "section_divider",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "vertical_cjk"
+    ]
+  },
+  {
+    "page_id": "IMG_2667_R",
+    "source_image_id": "IMG_2667",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1906,
+      0,
+      4284,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1166,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2667_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2667.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "section_divider",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "vertical_cjk"
+    ]
+  },
+  {
+    "page_id": "IMG_2668_L",
+    "source_image_id": "IMG_2668",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1657,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1151,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2668_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2668.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "64",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2668_R",
+    "source_image_id": "IMG_2668",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1445,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1097,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2668_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2668.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "65",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2669_L",
+    "source_image_id": "IMG_2669",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      2378,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1166,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2669_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2669.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2669_R",
+    "source_image_id": "IMG_2669",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      2078,
+      0,
+      4284,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1081,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2669_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2669.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2670_L",
+    "source_image_id": "IMG_2670",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      2335,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1145,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2670_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2670.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "68",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2670_R",
+    "source_image_id": "IMG_2670",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      2035,
+      0,
+      4284,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1102,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2670_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2670.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "69",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2671_L",
+    "source_image_id": "IMG_2671",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      2369,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1161,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2671_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2671.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "42",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2671_R",
+    "source_image_id": "IMG_2671",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      2069,
+      0,
+      4284,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1086,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2671_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2671.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "43",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2672_L",
+    "source_image_id": "IMG_2672",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1709,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1187,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2672_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2672.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "42",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2672_R",
+    "source_image_id": "IMG_2672",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1497,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1060,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2672_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2672.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "41",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2673_L",
+    "source_image_id": "IMG_2673",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1618,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1124,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2673_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2673.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "66",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2673_R",
+    "source_image_id": "IMG_2673",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1406,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1124,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2673_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2673.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "67",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2674_L",
+    "source_image_id": "IMG_2674",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1678,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1165,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2674_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2674.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "60",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2674_R",
+    "source_image_id": "IMG_2674",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1467,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1081,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2674_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2674.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "61",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2675_L",
+    "source_image_id": "IMG_2675",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1709,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1187,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2675_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2675.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "42",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2675_R",
+    "source_image_id": "IMG_2675",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1497,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1060,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2675_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2675.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "43",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2676_L",
+    "source_image_id": "IMG_2676",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1739,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1208,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2676_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2676.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "42",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2676_R",
+    "source_image_id": "IMG_2676",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1527,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1040,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2676_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2676.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "43",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2677_L",
+    "source_image_id": "IMG_2677",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      2378,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1166,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2677_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2677.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "42",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2677_R",
+    "source_image_id": "IMG_2677",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      2078,
+      0,
+      4284,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1081,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2677_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2677.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "43",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2678_L",
+    "source_image_id": "IMG_2678",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1739,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1208,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2678_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2678.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "42",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2678_R",
+    "source_image_id": "IMG_2678",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1527,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1040,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2678_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2678.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "43",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2679_L",
+    "source_image_id": "IMG_2679",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1672,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1161,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2679_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2679.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "60",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2679_R",
+    "source_image_id": "IMG_2679",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1461,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1085,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2679_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2679.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "61",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2680_L",
+    "source_image_id": "IMG_2680",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      2378,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1166,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2680_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2680.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "66",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2680_R",
+    "source_image_id": "IMG_2680",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      2078,
+      0,
+      4284,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1081,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2680_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2680.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "67",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2681_L",
+    "source_image_id": "IMG_2681",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1799,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1249,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2681_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2681.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": "66",
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad"
+    ]
+  },
+  {
+    "page_id": "IMG_2681_R",
+    "source_image_id": "IMG_2681",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1588,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      997,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2681_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2681.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad"
+    ]
+  },
+  {
+    "page_id": "IMG_2682_S",
+    "source_image_id": "IMG_2682",
+    "spread_side": "SINGLE",
+    "crop_box_on_upright": [
+      0,
+      0,
+      4284,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      2100,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2682_S.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2682.webp",
+    "assigned_book": "book5_cinedossier",
+    "page_role": "back_cover",
+    "triage_folio_hint": null,
+    "pilot_stratum": "book5_complete",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en"
+    ]
+  },
+  {
+    "page_id": "IMG_1742_S",
+    "source_image_id": "IMG_1742",
+    "spread_side": "SINGLE",
+    "crop_box_on_upright": [
+      0,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      2100,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_1742_S.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_1742.webp",
+    "assigned_book": "tfai_brochure_or_sketch",
+    "page_role": "content",
+    "triage_folio_hint": "12",
+    "pilot_stratum": "stratum_handwritten_manuscript",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "vertical_cjk",
+      "handwritten_manuscript"
+    ]
+  },
+  {
+    "page_id": "IMG_1796_S",
+    "source_image_id": "IMG_1796",
+    "spread_side": "SINGLE",
+    "crop_box_on_upright": [
+      0,
+      0,
+      5712,
+      4284
+    ],
+    "upright_full_size": [
+      5712,
+      4284
+    ],
+    "page_image_size": [
+      2200,
+      1650
+    ],
+    "page_webp": "work/pages_2800/IMG_1796_S.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_1796.webp",
+    "assigned_book": "book1a_retrospective_2023",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "stratum_handwritten_manuscript",
+    "content_tags": [
+      "handwritten_manuscript"
+    ]
+  },
+  {
+    "page_id": "IMG_1854_S",
+    "source_image_id": "IMG_1854",
+    "spread_side": "SINGLE",
+    "crop_box_on_upright": [
+      0,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      2100,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_1854_S.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_1854.webp",
+    "assigned_book": "book1a_retrospective_2023",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "stratum_handwritten_manuscript",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "handwritten_manuscript",
+      "illustration_or_map"
+    ]
+  },
+  {
+    "page_id": "IMG_1904_S",
+    "source_image_id": "IMG_1904",
+    "spread_side": "SINGLE",
+    "crop_box_on_upright": [
+      0,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      2100,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_1904_S.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_1904.webp",
+    "assigned_book": "book1a_retrospective_2023",
+    "page_role": "content",
+    "triage_folio_hint": "322",
+    "pilot_stratum": "stratum_handwritten_manuscript",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "handwritten_manuscript",
+      "typed_facsimile"
+    ]
+  },
+  {
+    "page_id": "IMG_1965_S",
+    "source_image_id": "IMG_1965",
+    "spread_side": "SINGLE",
+    "crop_box_on_upright": [
+      0,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      2100,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_1965_S.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_1965.webp",
+    "assigned_book": "book1b_selected_writings",
+    "page_role": "content",
+    "triage_folio_hint": "8",
+    "pilot_stratum": "stratum_book1b_diary_and_toc",
+    "content_tags": [
+      "printed_zh_trad",
+      "vertical_cjk",
+      "typed_facsimile"
+    ]
+  },
+  {
+    "page_id": "IMG_1967_S",
+    "source_image_id": "IMG_1967",
+    "spread_side": "SINGLE",
+    "crop_box_on_upright": [
+      0,
+      0,
+      5712,
+      4284
+    ],
+    "upright_full_size": [
+      5712,
+      4284
+    ],
+    "page_image_size": [
+      2200,
+      1650
+    ],
+    "page_webp": "work/pages_2800/IMG_1967_S.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_1967.webp",
+    "assigned_book": "book1b_selected_writings",
+    "page_role": "content",
+    "triage_folio_hint": "9",
+    "pilot_stratum": "stratum_book1b_diary_and_toc",
+    "content_tags": [
+      "printed_zh_trad"
+    ]
+  },
+  {
+    "page_id": "IMG_1970_S",
+    "source_image_id": "IMG_1970",
+    "spread_side": "SINGLE",
+    "crop_box_on_upright": [
+      0,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      2100,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_1970_S.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_1970.webp",
+    "assigned_book": "book1b_selected_writings",
+    "page_role": "content",
+    "triage_folio_hint": "6",
+    "pilot_stratum": "stratum_book1b_diary_and_toc",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "vertical_cjk",
+      "typed_facsimile"
+    ]
+  },
+  {
+    "page_id": "IMG_1971_S",
+    "source_image_id": "IMG_1971",
+    "spread_side": "SINGLE",
+    "crop_box_on_upright": [
+      0,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      2100,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_1971_S.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_1971.webp",
+    "assigned_book": "book1b_selected_writings",
+    "page_role": "toc",
+    "triage_folio_hint": null,
+    "pilot_stratum": "stratum_book1b_diary_and_toc",
+    "content_tags": [
+      "printed_en"
+    ]
+  },
+  {
+    "page_id": "IMG_1998_S",
+    "source_image_id": "IMG_1998",
+    "spread_side": "SINGLE",
+    "crop_box_on_upright": [
+      0,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      2100,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_1998_S.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_1998.webp",
+    "assigned_book": "book2_singapore_yellow_2011",
+    "page_role": "content",
+    "triage_folio_hint": "43",
+    "pilot_stratum": "stratum_book2_singapore_bilingual",
+    "content_tags": [
+      "printed_en"
+    ]
+  },
+  {
+    "page_id": "IMG_1999_S",
+    "source_image_id": "IMG_1999",
+    "spread_side": "SINGLE",
+    "crop_box_on_upright": [
+      0,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      2100,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_1999_S.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_1999.webp",
+    "assigned_book": "book2_singapore_yellow_2011",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "stratum_book2_singapore_bilingual",
+    "content_tags": [
+      "printed_en"
+    ]
+  },
+  {
+    "page_id": "IMG_2001_S",
+    "source_image_id": "IMG_2001",
+    "spread_side": "SINGLE",
+    "crop_box_on_upright": [
+      0,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      2100,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2001_S.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2001.webp",
+    "assigned_book": "book2_singapore_yellow_2011",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "stratum_book2_singapore_bilingual",
+    "content_tags": [
+      "printed_en"
+    ]
+  },
+  {
+    "page_id": "IMG_2002_S",
+    "source_image_id": "IMG_2002",
+    "spread_side": "SINGLE",
+    "crop_box_on_upright": [
+      0,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      2100,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2002_S.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2002.webp",
+    "assigned_book": "book2_singapore_yellow_2011",
+    "page_role": "content",
+    "triage_folio_hint": "45",
+    "pilot_stratum": "stratum_book2_singapore_bilingual",
+    "content_tags": [
+      "printed_en"
+    ]
+  },
+  {
+    "page_id": "IMG_2187_S",
+    "source_image_id": "IMG_2187",
+    "spread_side": "SINGLE",
+    "crop_box_on_upright": [
+      0,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      2100,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2187_S.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2187.webp",
+    "assigned_book": "book3_hkiff_one_and_only",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "stratum_book3_hkiff_bilingual",
+    "content_tags": [
+      "printed_zh_trad",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2188_S",
+    "source_image_id": "IMG_2188",
+    "spread_side": "SINGLE",
+    "crop_box_on_upright": [
+      0,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      2100,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2188_S.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2188.webp",
+    "assigned_book": "book3_hkiff_one_and_only",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "stratum_book3_hkiff_bilingual",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2189_S",
+    "source_image_id": "IMG_2189",
+    "spread_side": "SINGLE",
+    "crop_box_on_upright": [
+      0,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      2100,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2189_S.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2189.webp",
+    "assigned_book": "book3_hkiff_one_and_only",
+    "page_role": "content",
+    "triage_folio_hint": "21",
+    "pilot_stratum": "stratum_book3_hkiff_bilingual",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en"
+    ]
+  },
+  {
+    "page_id": "IMG_2190_S",
+    "source_image_id": "IMG_2190",
+    "spread_side": "SINGLE",
+    "crop_box_on_upright": [
+      0,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      2100,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2190_S.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2190.webp",
+    "assigned_book": "book3_hkiff_one_and_only",
+    "page_role": "content",
+    "triage_folio_hint": "22",
+    "pilot_stratum": "stratum_book3_hkiff_bilingual",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2592_L",
+    "source_image_id": "IMG_2592",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1678,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1165,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2592_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2592.webp",
+    "assigned_book": "book4_revisited_red",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "stratum_book4_oral_history_spread",
+    "content_tags": [
+      "printed_zh_trad"
+    ]
+  },
+  {
+    "page_id": "IMG_2592_R",
+    "source_image_id": "IMG_2592",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1467,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1081,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2592_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2592.webp",
+    "assigned_book": "book4_revisited_red",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "stratum_book4_oral_history_spread",
+    "content_tags": [
+      "printed_zh_trad"
+    ]
+  },
+  {
+    "page_id": "IMG_2606_L",
+    "source_image_id": "IMG_2606",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      2313,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1134,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2606_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2606.webp",
+    "assigned_book": "book4_revisited_red",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "stratum_book4_oral_history_spread",
+    "content_tags": [
+      "printed_zh_trad",
+      "vertical_cjk",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2606_R",
+    "source_image_id": "IMG_2606",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      2013,
+      0,
+      4284,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1113,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2606_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2606.webp",
+    "assigned_book": "book4_revisited_red",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "stratum_book4_oral_history_spread",
+    "content_tags": [
+      "printed_zh_trad",
+      "vertical_cjk",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2619_L",
+    "source_image_id": "IMG_2619",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      1739,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1208,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2619_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2619.webp",
+    "assigned_book": "book4_revisited_red",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "stratum_book4_oral_history_spread",
+    "content_tags": [
+      "printed_zh_trad",
+      "vertical_cjk",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2619_R",
+    "source_image_id": "IMG_2619",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      1527,
+      0,
+      3024,
+      4032
+    ],
+    "upright_full_size": [
+      3024,
+      4032
+    ],
+    "page_image_size": [
+      1040,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2619_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2619.webp",
+    "assigned_book": "book4_revisited_red",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "stratum_book4_oral_history_spread",
+    "content_tags": [
+      "printed_zh_trad",
+      "vertical_cjk",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2632_L",
+    "source_image_id": "IMG_2632",
+    "spread_side": "L",
+    "crop_box_on_upright": [
+      0,
+      0,
+      2549,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      1250,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2632_L.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2632.webp",
+    "assigned_book": "book4_revisited_red",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "stratum_book4_oral_history_spread",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "photo_or_still"
+    ]
+  },
+  {
+    "page_id": "IMG_2632_R",
+    "source_image_id": "IMG_2632",
+    "spread_side": "R",
+    "crop_box_on_upright": [
+      2249,
+      0,
+      4284,
+      5712
+    ],
+    "upright_full_size": [
+      4284,
+      5712
+    ],
+    "page_image_size": [
+      998,
+      2800
+    ],
+    "page_webp": "work/pages_2800/IMG_2632_R.webp",
+    "full_scan_webp": "work/spreads_2400/IMG_2632.webp",
+    "assigned_book": "book4_revisited_red",
+    "page_role": "content",
+    "triage_folio_hint": null,
+    "pilot_stratum": "stratum_book4_oral_history_spread",
+    "content_tags": [
+      "printed_zh_trad",
+      "printed_en",
+      "photo_or_still"
+    ]
+  }
+]

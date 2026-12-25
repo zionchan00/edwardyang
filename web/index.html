@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>楊德昌文獻數位典藏 | Edward Yang Archival Digital Edition</title>
+  <meta name="description" content="Bilingual scholarly archival edition and primary-scan verification workbench for rare Taiwanese cinema volumes on filmmaker Edward Yang (楊德昌)." />
+  <link rel="stylesheet" href="/styles.css?v=5" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+</head>
+<body>
+  <header class="masthead" id="top-masthead">
+    <div class="brand-group">
+      <div class="brand-mark"><span>印</span>楊德昌文獻典藏 · Edward Yang Archive</div>
+      <div class="brand-sub" id="edition-status-label">Scholarly Edition &amp; Verification Workbench</div>
+    </div>
+
+    <div class="masthead-controls">
+      <button class="search-trigger-btn" id="btn-open-flight" title="Download 100% Offline Laptop Flight Kit or sync offline flight review edits">
+        <span>✈ Flight Kit</span>
+      </button>
+
+      <button class="search-trigger-btn" id="btn-open-search" title="Search across all 7 books, 174 essays, Mandarin &amp; English text, and page folios (⌘K or /)">
+        <span>⌕ Search Archive</span>
+        <kbd>⌘K</kbd>
+      </button>
+
+      <select id="book-selector" class="book-select" aria-label="Select Archival Volume"></select>
+
+      <div class="segmented-group" role="group" aria-label="Language Mode">
+        <button class="seg-btn" id="lang-zh" data-lang="zh">原文 As Printed</button>
+        <button class="seg-btn" id="lang-en" data-lang="en">English</button>
+        <button class="seg-btn active" id="lang-parallel" data-lang="parallel">Parallel 對照</button>
+      </div>
+
+      <div class="segmented-group" role="group" aria-label="Workspace View">
+        <button class="seg-btn active" id="view-reader" data-view="reader">Reading Room</button>
+        <button class="seg-btn" id="view-rapid" data-view="rapid">⚡ Rapid Review</button>
+        <button class="seg-btn" id="view-disputes" data-view="disputes">Proofing &amp; CER</button>
+        <button class="seg-btn" id="view-catalog" data-view="catalog">933-Frame Sorter</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace" id="main-workspace">
+    <aside class="toc-rail" id="left-toc-rail">
+      <div id="book-coverage-card" class="book-meta-box"></div>
+      <h2 class="rail-section-label">Contents &amp; Sections</h2>
+      <div id="toc-items-container" class="toc-list"></div>
+    </aside>
+
+    <main class="reading-stage" id="center-stage">
+      <div id="stage-content">
+        <p style="font-family: var(--font-mono); color: var(--ink-muted);">Loading archival edition…</p>
+      </div>
+    </main>
+
+    <aside class="scan-drawer" id="right-scan-drawer" hidden>
+      <div class="drawer-header">
+        <span class="drawer-title" id="drawer-scan-title">Original Archival Scan</span>
+        <div style="display: flex; gap: 0.35rem; align-items: center;">
+          <span id="drawer-tier-pill" style="font-family:var(--font-mono); font-size:0.65rem; color:var(--ink-muted);"></span>
+          <button class="icon-btn" id="btn-toggle-full-spread" title="Switch between single page crop and full camera spread">Full Spread</button>
+          <button class="icon-btn" id="btn-zoom-out" title="Zoom Out">−</button>
+          <button class="icon-btn" id="btn-zoom-reset" title="Reset Zoom">100%</button>
+          <button class="icon-btn" id="btn-zoom-in" title="Zoom In">+</button>
+          <button class="icon-btn" id="btn-close-drawer" title="Close Scan Drawer">✕</button>
+        </div>
+      </div>
+      <div class="scan-viewport" id="scan-image-viewport">
+        <img id="drawer-scan-img" alt="Original archival camera photograph" />
+      </div>
+      <div class="drawer-inspector" id="drawer-inspector-body"></div>
+    </aside>
+  </div>
+
+  <div class="search-backdrop" id="search-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search Edward Yang Archive">
+      <div class="search-bar-row">
+        <span class="search-icon">⌕</span>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Search Mandarin, English, titles, collaborators, or folio (e.g. 牯嶺街, Rohmer, 小野, 234)…"
+          autocomplete="off"
+        />
+        <select id="search-book-filter" class="book-select search-book-filter" aria-label="Filter search by volume">
+          <option value="all">All 7 Volumes</option>
+        </select>
+        <button class="icon-btn" id="btn-close-search" title="Close Search (Esc)">✕</button>
+      </div>
+      <div class="search-meta-bar" id="search-meta-bar">
+        <span>SQLite FTS5 Trigram Index · 5,377 bilingual units across 7 volumes</span>
+        <span>↑↓ Navigate · Enter Jump · Esc Close</span>
+      </div>
+      <div class="search-results-list" id="search-results-list"></div>
+    </div>
+  </div>
+
+  <div class="search-backdrop" id="flight-modal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Offline Flight Kit &amp; Edits Sync" style="max-width:680px;">
+      <div class="search-bar-row" style="justify-content:space-between;">
+        <strong style="font-family:var(--font-mono); font-size:0.86rem;">✈ 100% Offline Laptop Flight Kit &amp; Edits Sync</strong>
+        <button class="icon-btn" id="btn-close-flight" title="Close (Esc)">✕</button>
+      </div>
+      <div style="padding:1rem 1.2rem 1.35rem; overflow-y:auto; font-size:0.9rem; line-height:1.6;">
+        <div class="book-meta-box" style="margin-bottom:0.85rem;">
+          <div style="font-weight:700; margin-bottom:0.25rem;">Option A (Recommended) — Full Interactive Workbench + All 1,005 Scans (~230 MB)</div>
+          <div style="font-size:0.83rem; color:var(--ink-secondary); margin-bottom:0.6rem;">
+            Includes the entire web app, all 7 volumes, 1,005 page scans, side-by-side image excerpts, <code>⌘K</code> SQLite search, and a <strong>zero-dependency</strong> Python launcher (no internet and no <code>pip install</code> required).<br/>
+            1. Extract <code>edward_yang_flight/</code> on your laptop<br/>
+            2. Open Terminal in that folder and run: <code>python3 start_offline.py</code>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="primary-btn" data-flight-dl="/api/flight_kit.tar?tier=fast" data-flight-name="Edward_Yang_Flight_Workbench_Fast.tar" data-flight-mb="230">
+              ⬇ Download Fast Flight Kit (.tar · ~230 MB)
+            </button>
+            <button type="button" class="icon-btn" data-flight-dl="/api/flight_kit.tar?tier=full" data-flight-name="Edward_Yang_Flight_Workbench_Full2800px.tar" data-flight-mb="890" style="padding:0.4rem 0.75rem;">
+              ⬇ Full 2800px Master Kit (.tar · ~890 MB)
+            </button>
+          </div>
+        </div>
+
+        <div class="book-meta-box" style="margin-bottom:0.85rem;">
+          <div style="font-weight:700; margin-bottom:0.25rem;">Option B — Zero-Terminal Single-File Book Reader (4.6 MB .html)</div>
+          <div style="font-size:0.83rem; color:var(--ink-secondary); margin-bottom:0.6rem;">
+            One standalone <code>.html</code> file containing all 7 books, 174 essays, and 5,377 bilingual paragraphs—just double-click in Safari/Chrome on any laptop or AirDrop to an iPad (includes Cabin Dark Mode, search, <code>✓ Approve EN</code>, and <code>.jsonl</code> export).
+          </div>
+          <button type="button" class="icon-btn" data-flight-dl="/api/offline_reader.html" data-flight-name="Edward_Yang_7_Volumes_Offline_Reader.html" data-flight-mb="4.6" style="padding:0.4rem 0.8rem; border-color:var(--accent-vermilion); color:var(--accent-vermilion);">
+            ⬇ Download Standalone 7-Volume Reader (.html · 4.6 MB)
+          </button>
+        </div>
+
+        <div id="flight-dl-progress-box" class="book-meta-box" style="margin-bottom:0.85rem; background:var(--bg-paper-recessed);" hidden>
+          <div id="flight-dl-status-text" style="font-family:var(--font-mono); font-size:0.76rem; margin-bottom:0.35rem;">Preparing download…</div>
+          <div style="height:7px; background:hsla(24,15%,18%,0.14); border-radius:4px; overflow:hidden;">
+            <div id="flight-dl-bar" style="height:100%; width:0%; background:var(--accent-vermilion); transition:width 0.15s ease;"></div>
+          </div>
+        </div>
+
+        <div class="book-meta-box" style="margin-bottom:0;">
+          <div style="font-weight:700; margin-bottom:0.25rem;">Sync Your Flight Approvals &amp; Edits After Landing</div>
+          <div style="font-size:0.83rem; color:var(--ink-secondary); margin-bottom:0.6rem;">
+            Every checkmark and edit you make offline saves to <code>archive_data/human_edits.jsonl</code>. After your flight, upload that file here to merge all of your approvals in 1 click:
+          </div>
+          <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+            <button type="button" class="icon-btn" data-flight-dl="/api/export_edits" data-flight-name="edward_yang_flight_edits.jsonl" data-flight-mb="0.1" style="padding:0.36rem 0.7rem;">
+              ⬇ Export Current Edits (.jsonl)
+            </button>
+            <label class="approve-check-btn" style="cursor:pointer;">
+              ⬆ Import Flight Edits (.jsonl)
+              <input type="file" id="flight-import-input" accept=".jsonl,.txt,application/json" hidden />
+            </label>
+            <span id="flight-import-status" style="font-family:var(--font-mono); font-size:0.74rem; color:var(--tier-green);"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js?v=6"></script>
+</body>
+</html>

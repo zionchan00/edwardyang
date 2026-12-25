@@ -1,0 +1,19 @@
+{
+  "state": "completed",
+  "target_total_pages": 1005,
+  "ocr_completed_pages": 1005,
+  "published_pages": 1005,
+  "published_books": [
+    "book5_cinedossier",
+    "tfai_brochure_or_sketch",
+    "book1b_selected_writings",
+    "book3_hkiff_one_and_only",
+    "book1a_retrospective_2023",
+    "book2_singapore_yellow_2011",
+    "book4_revisited_red"
+  ],
+  "pending_translation_chunks": 0,
+  "current_book": null,
+  "phase": "done",
+  "updated_at": "2026-12-08T01:26:01Z"
+}
