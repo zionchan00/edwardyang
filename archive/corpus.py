@@ -51,11 +51,11 @@ def contents():
     return info
 
 
-def portable_shards(z, prefix):
+def portable_shards(write_text):
     """Classic scripts load under file:// without fetch, a service worker or a local server."""
     def write(key, obj):
         js = 'archiveShard(' + json.dumps(key) + ',' + json.dumps(obj, ensure_ascii=False, separators=(',', ':')) + ');'
-        z.writestr(prefix + 'edition/' + key + '.js', js)
+        write_text('edition/' + key + '.js', js)
 
     init = manifest()
     write('review_index', {'ocr_meta':init['ocr_meta'],

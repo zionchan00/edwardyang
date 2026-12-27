@@ -12,6 +12,20 @@ The optional workshop in the ZIP uses standard Python 3.10+ with SQLite FTS5. Fr
 
 From the repository root, run `python3 start_offline.py`. Use `--no-browser` to skip automatic launch. The local URL defaults to `http://127.0.0.1:8420/`. In addition to Python with SQLite FTS5, decoding HEIC requires ImageMagick 7 with HEIC support or Pillow and pillow-heif. The reader creates stripped JPEGs, thumbnails and WebP previews under `archive/.local/` on demand. The large, optional original WebP pipeline remains available for the prior interface at `/classic` after bootstrap. Neither workflow needs metered OCR or translation services.
 
+## Publish the static reader
+
+The [website](https://zionchan00.github.io/edwardyang/) and [reader download](https://github.com/zionchan00/edwardyang/archive/refs/heads/gh-pages.zip) use the root of the `gh-pages` branch. This edition works as a static website or as a folder opened locally. The Python workshop is only included in the separate local package built with `--portable`.
+
+Build from a clean source checkout after reviewing the current corrections in `archive_data/human_edits.jsonl`. The site includes the corrected text, approval states, crops and rotations. It omits the edit log, reviewer metadata, local databases and raw camera files.
+
+```sh
+python3 -m unittest -v archive.test_archive test_launcher
+python3 archive/server.py --site ../yang-site
+python3 -m http.server 3000 --bind 127.0.0.1 --directory ../yang-site
+```
+
+Use a new output directory each time. Check `http://127.0.0.1:3000/` for search, parallel text, review and scans. When ready, sync only the contents of the generated directory into a separate clean checkout of `gh-pages`, including `.nojekyll`. Review the diff for stale or unrelated files, commit and push that branch. GitHub Pages deploys on pushes to `gh-pages`. Changes on `main` require a new site build. Never serve the root of the development checkout or expose the unauthenticated workshop as the public site.
+
 ## Keep changes
 
 - **Review** checks the imported text. Select English, Mandarin or both. Approve one language at a time, use **Show approved** to undo, and select **Adjust crop** to replace a misplaced highlight. **Fit** always offers the surrounding scan. Transcriptions preserve the printed scripts. Readability breaks are display-only.

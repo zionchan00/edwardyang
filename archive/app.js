@@ -1,6 +1,8 @@
 'use strict'
 const $ = selector => document.querySelector(selector)
 const {rows,books,pictures,offline,portable,landmarks,links,titles,deltas,corrections,baseAngles,crosswalk,highlights} = JSON.parse($('#config').textContent)
+const hosted = portable && ['https:', 'http:'].includes(location.protocol)
+const scanError = hosted ? 'The scan could not load. Check your connection and try again.' : 'Extract the entire ZIP and keep the pages folder beside index.html.'
 const dbKey = 'yang-archive-reviews-1'
 const main = $('main'), dialog = $('dialog')
 const byId = Object.assign(Object.create(null),Object.fromEntries(rows.map(r=>[r.id,r])))
@@ -38,7 +40,7 @@ const passage = (id,s,c)=>link('read/'+id,s,c)
 const cite = r=>`${r.speaker}, “${r.titleEn}”, ${r.book}, p. ${r.page} (${imgName(r.img)})`
 const codeMark = (r,f) => latest(r,f)?'<span class="status ok">Edited</span>':`<span class="status">${f==='zh'?'Transcribed':'Draft'}</span>`
 const readable = r=>esc(txt(r,'zh')).replace('建築：大家的生活空間的安排。電影：','建築：大家的生活空間的安排。<br>電影：')
-const countText = `<span>${offline&&!portable?rows.length+' selected readings':'174 works · 1,005 source pages'} · ${portable?'Offline archive':offline?'Offline selection':'Workshop edition'}</span>`
+const countText = `<span>${offline&&!portable?rows.length+' selected readings':'174 works · 1,005 source pages'} · ${hosted?'Web edition':portable?'Offline archive':offline?'Offline selection':'Workshop edition'}</span>`
 
 function notify(message){
   clearTimeout(timer)
@@ -164,7 +166,7 @@ function layout(){
 }
 function reflow(){
   if($('.scan img')){
-    if(portable)$('.scan img').onerror=()=>{ $('.plate').textContent='Extract the entire ZIP and keep the pages folder beside index.html to see this scan.' }
+    if(portable)$('.scan img').onerror=()=>{ $('.plate').textContent=scanError }
     $('.scan img').onload=layout
     layout()
   }
@@ -343,7 +345,7 @@ function about(){
     <p>Chinese is transcribed as printed, including simplified and traditional characters. Some interviews credit Chinese translators. The language on a page need not be the language in which an interview was conducted.</p>
     <p>The selected drafts and the imported edition are separate AI-assisted readings. Check them independently. Printed English excerpts are independent evidence. Corrections change the archive reading while retaining the source photograph and history.</p>
     <p>The links, topic labels and paths are editorial suggestions. A critic’s interpretation or an interviewee’s recollection should be attributed to its speaker.</p>
-    <p class="fine">${portable?'This offline edition opens the scans from the pages folder. Export your suggestions from Review before moving it.':offline?'This self-contained edition includes selected scans. Local suggestions can be exported.':'This is a trusted workshop server. Names are self-reported and edits are visible to everyone with access.'}</p>`)
+    <p class="fine">${hosted?'Bookmarks and edits stay in your browser. To share your changes, use History &amp; export in Review.':portable?'This offline edition opens the scans from the pages folder. Export your suggestions from Review before moving it.':offline?'This self-contained edition includes selected scans. Local suggestions can be exported.':'This is a trusted workshop server. Names are self-reported and edits are visible to everyone with access.'}</p>`)
 }
 function go(route){
   if(location.hash==='#'+route)render()

@@ -19,7 +19,7 @@ function localShard(key){
     const script=document.createElement('script')
     script.src='edition/'+key+'.js'
     script.onload=()=>{script.remove();resolve(shardValues.get(key))}
-    script.onerror=()=>{script.remove();shardPromises.delete(key);reject(Error('Extract the entire ZIP, including the edition folder.'))}
+    script.onerror=()=>{script.remove();shardPromises.delete(key);reject(Error(hosted?'This text could not load. Check your connection and try again.':'Extract the entire ZIP, including the edition folder.'))}
     document.head.append(script)
   }))
   return shardPromises.get(key)
@@ -427,7 +427,7 @@ function reviewBanner(){
   }).join('')
   return `<section class="reviewBanner">
     <div><h3>Page review · ${esc(b.name)}</h3>
-      <p>Check English or Mandarin independently against each scan. ${portable?'Edits stay in this browser. Export them before moving this folder.':'Changes append to the local review log.'}</p></div>
+      <p>Check English or Mandarin independently against each scan. ${portable?'Edits stay in this browser. Export a copy to keep or share them.':'Changes append to the local review log.'}</p></div>
     <div class="flex">${link('proof/'+b.id,'Review pages '+icon('right'),'btn primary')}
     ${button('log',icon('download')+'Export review log','btn')}</div></section>
     ${recent?`<details><summary>${portable?'Recent changes on this device':'Recent proofing records'}</summary>${recent}</details>`:''}`

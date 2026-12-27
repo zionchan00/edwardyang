@@ -146,7 +146,7 @@ def leaf(pid, fast=False):
     return dest
 
 
-def build(standalone=False, *, portable=False):
+def build(standalone=False, *, portable=False, public=False):
     pictures = {}
     if portable:
         pictures = {i:f'pages/{i}.jpg' for i in SHELF}
@@ -160,8 +160,14 @@ def build(standalone=False, *, portable=False):
         books = [dict(b,works=[],pages=[]) for b in books]
     titles = DATA / 'titles.json'
     from pipeline.archive_access import read_edits
+    corrections = read_edits(corpus.DATA/'human_edits.jsonl') if portable else {}
+    if public:
+        # Include the current readings, never reviewer or history metadata.
+        fields = {'zh_text','en_text','edited_text','verified','rotation_cw','bbox_1000'}
+        corrections = {k: {f:v for f,v in entry.items() if f in fields}
+                       for k,entry in corrections.items()}
     config = dict(rows=ROWS, titles=corpus.read(titles) if titles.exists() else {},
-                  corrections=read_edits(corpus.DATA/'human_edits.jsonl') if portable else {},
+                  corrections=corrections,
                   deltas=DELTAS, baseAngles={i:v%360 for i,v in ROTATE.items() if i in SHELF},
                   highlights=corpus.read(DATA/'highlights.json'), crosswalk=corpus.read(DATA/'crosswalk.json'),books=books,pictures=pictures,offline=standalone or portable,
                   portable=portable, landmarks=INDEX['landmarks'], links=INDEX['links'])
@@ -175,6 +181,42 @@ def build(standalone=False, *, portable=False):
         '/*CONFIG*/',data).replace('/*CODE*/',code)
 
 
+def reader_images():
+    """Only return derivatives of primary book photographs."""
+    for i in sorted(SHELF):
+        yield f'pages/{i}.jpg', scan(i)
+        yield f'thumbs/{i}.jpg', thumbnail(i)
+    for pid in PAPER:
+        yield f'quick/{pid}.webp', leaf(pid, True)
+        if not pid.endswith('_S'):
+            yield f'pages/{pid}.jpg', leaf(pid)
+
+
+def write_site(destination):
+    """Build a fresh static site with no workshop, local journal or raw captures."""
+    from pipeline.archive_access import excluded
+    destination = destination.resolve()
+    destination.mkdir()
+
+    def output(name):
+        path = (destination / name).resolve()
+        if not path.is_relative_to(destination) or excluded(name):
+            raise ValueError(f'Unexpected output path {name}')
+        path.parent.mkdir(parents=True, exist_ok=True)
+        return path
+
+    def write_text(name, text):
+        if excluded(text):
+            raise ValueError(f'Excluded capture referenced in {name}')
+        output(name).write_text(text, encoding='utf-8')
+
+    write_text('.nojekyll', '')
+    write_text('index.html', build(portable=True, public=True))
+    corpus.portable_shards(write_text)
+    for name, source in reader_images():
+        shutil.copyfile(source, output(name))
+
+
 def write_portable(destination):
     """Supply both a double-click edition and the standard-library, append-only workshop."""
     from pipeline.archive_access import edit_log_bytes, public_catalog
@@ -183,7 +225,7 @@ def write_portable(destination):
     with zipfile.ZipFile(destination, 'x', compression=zipfile.ZIP_DEFLATED) as z:
         z.writestr(prefix+'index.html', build(portable=True))
         z.write(ROOT/'START.txt', prefix+'START.txt')
-        corpus.portable_shards(z, prefix)
+        corpus.portable_shards(lambda name, text: z.writestr(prefix + name, text))
         z.writestr(workshop+'archive/portable.json', json.dumps(sorted(SHELF)))
         z.writestr(workshop+'server.py', 'import runpy\nrunpy.run_module("archive.server", run_name="__main__")\n')
         for src in sorted(ROOT.iterdir()):
@@ -197,10 +239,5 @@ def write_portable(destination):
         catalog = public_catalog(corpus.read(corpus.DATA/'catalog_933.json'))
         z.writestr(workshop+'archive_data/catalog_933.json',json.dumps(catalog,ensure_ascii=False))
         z.writestr(workshop+'archive_data/human_edits.jsonl',edit_log_bytes(corpus.DATA/'human_edits.jsonl'))
-        for i in sorted(SHELF):
-            z.write(scan(i), prefix+f'pages/{i}.jpg', compress_type=zipfile.ZIP_STORED)
-            z.write(thumbnail(i), prefix+f'thumbs/{i}.jpg', compress_type=zipfile.ZIP_STORED)
-        for pid in PAPER:
-            z.write(leaf(pid,True), prefix+f'quick/{pid}.webp', compress_type=zipfile.ZIP_STORED)
-            if not pid.endswith('_S'):
-                z.write(leaf(pid), prefix+f'pages/{pid}.jpg', compress_type=zipfile.ZIP_STORED)
+        for name, source in reader_images():
+            z.write(source, prefix+name, compress_type=zipfile.ZIP_STORED)

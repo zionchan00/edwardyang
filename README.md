@@ -1,15 +1,37 @@
 # 楊德昌文獻數位典藏 · Edward Yang Archival Digital Edition
 
-Bilingual scholarly digital edition, full-archive search engine, and primary-scan verification workbench for **7 archival Taiwanese, Hong Kong, and Singapore cinema publications (`1,005` logical pages, `174` essays & interviews, `5,377` bilingual Mandarin/English text units, `732` visual plates)** on filmmaker **Edward Yang (`楊德昌`, 1947–2007)** photographed at the Taiwan Film and Audiovisual Institute (`TFAI`).
+**[Open the Edward Yang Archive](https://zionchan00.github.io/edwardyang/)** · [Download the offline reader](https://github.com/zionchan00/edwardyang/archive/refs/heads/gh-pages.zip)
+
+Explore seven cinema publications from Taiwan, Hong Kong and Singapore about **Edward Yang (楊德昌, 1947–2007)**. Compare Chinese and English against the photographed pages, follow a film through interviews and criticism, or search across 174 works. The photographs were taken at the Taiwan Film and Audiovisual Institute (TFAI).
+
+## Start reading
+
+- **On the web** open the [bookshelf](https://zionchan00.github.io/edwardyang/#books). Start with [a selected passage](https://zionchan00.github.io/edwardyang/#read/yang-1) or [connections around *Yi Yi*](https://zionchan00.github.io/edwardyang/#connections/film/Yi%20Yi).
+- **Offline** use the download above (about 500 MB). Extract the full folder, open `edwardyang-gh-pages/index.html` and keep the adjacent folders in place. This edition needs no installer, Git or Python. GitHub generates the download from the `gh-pages` branch. The default `main` branch contains the development project.
+- **Checking translations** use **Parallel** to read both languages. Select **Review** beside a passage to compare it with the scan. Edits stay in the current browser. Use **Review → History & export → Export review log** to back up or share them. Export suggestions on the selected readings separately. The website, downloaded copy and local workshop each keep their own data.
+
+For a local Mac copy you can refresh with Git, run these commands once in Terminal. For later updates, run `git -C "Yang Archive" pull --ff-only` from the same parent folder, then reopen the reader.
+
+```sh
+git clone --branch gh-pages --single-branch --depth 1 https://github.com/zionchan00/edwardyang.git "Yang Archive"
+open "Yang Archive/index.html"
+```
 
 > **Picking up UI / frontend work with Codex or another coding agent?**
 > Start with **[`AGENTS.md`](AGENTS.md)** (complete API & JSON contracts, `$0.00` zero-API invariants, 1-command local image/DB bootstrap, and user-tested UX requirements) and **[`docs/PROJECT_HANDOFF_AND_LEARNINGS.md`](docs/PROJECT_HANDOFF_AND_LEARNINGS.md)**.
 
 ---
 
-## Read the integrated edition
+## Run the local workshop from main
 
 Run `python3 start_offline.py` from the repository root with Python 3.10+ and SQLite FTS5. For HEIC decoding install either ImageMagick 7 with HEIC support or Pillow and pillow-heif. This builds the search index locally on first launch and renders images as needed. The reader opens at `http://127.0.0.1:8420/`. The original interface remains at `/classic` after the optional image bootstrap below.
+
+| Open the workshop | macOS | Windows |
+| --- | --- | --- |
+| Work offline | `Start_Edward_Yang_Offline.command` | `Start_Edward_Yang_Offline.bat` |
+| Check GitHub first | `Check and Open.command` | `Check and Open.bat` |
+
+Double-click a launcher in the project folder. The update launcher (`python3 launcher.py` on Linux) checks a Git clone on `main`. Press **Y** to allow a fast-forward update or **Enter** to keep the current version. It skips updates when offline, when the incoming version changes the review log, or when your checkout has staged changes or other tracked edits. It never uploads local work. Keep the terminal open while reading and press **Ctrl+C** to stop the workshop.
 
 **Books** opens full contents and scans. **Reader** switches between English, Chinese and parallel text. **Connections** combines curated readings with full-text matches. **Review** supports separate language approvals and adjustable source crops. The index contains 5,313 text units and 64 possible gap markers. Machine transcriptions, credits, translations and highlights need verification against the photographs.
 
@@ -62,5 +84,6 @@ python3 start_offline.py
 - [`docs/ORIGINAL_IMPLEMENTATION_PLAN.md`](docs/ORIGINAL_IMPLEMENTATION_PLAN.md) — Original v3 Pilot-First architectural plan and milestone ledger.
 - [`archive_data/`](archive_data/) — Committed canonical JSON datasets (`all_digital_edition.json`, `all_ocr_double_keyed.json`, `catalog_933.json`, `triage_933.json`, `glossary.json`, `gold_cer_report.json`) + append-only [`human_edits.jsonl`](archive_data/human_edits.jsonl).
 - [`pipeline/`](pipeline/) — Offline bootstrapper (`bootstrap_from_git.py`), sharder & FTS5 indexer (`build_turbo_index.py`), OpenCV block localizer (`localize_block_excerpts.py`), spaced-diff cleaner (`fix_readability_and_diffs.py`), FastAPI server (`serve_edition.py`), and Postgres cloud schema (`schema_neon_postgres.sql`).
-- [`web/`](web/) — Current vanilla HTML/CSS/JS frontend (`index.html`, `styles.css`, `app.js`) ready for inspection or replacement by Codex.
+- [`archive/`](archive/) — Integrated reader, review tools, local server and static site builder. See [publishing instructions](archive/README.md#publish-the-static-reader).
+- [`web/`](web/) — Original interface at `/classic`.
 - `Downloads/Oct 14, 2026/` — Immutable raw TFAI `.HEIC` camera captures.

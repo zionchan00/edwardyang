@@ -184,7 +184,7 @@ function pageViewer(i,magnify=false,turn=false){
     else arrangePages(.5,0)
   }
   for(const img of ids){
-    img.onerror=()=>{canvas.textContent=portable?'Extract the entire ZIP and keep the pages folder beside index.html.':'This scan is unavailable. Check the original photograph.'}
+    img.onerror=()=>{canvas.textContent=portable?scanError:'This scan is unavailable. Check the original photograph.'}
     img.onload=show
   }
   show()

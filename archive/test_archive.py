@@ -117,6 +117,26 @@ class ArchiveTest(unittest.TestCase):
                 self.assertIn('function pageViewer(', page)
                 self.assertNotIn('/*BOOKS*/', page)
 
+    def test_public_site(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / 'sample.jpg'
+            src.write_bytes(b'image')
+            dest = Path(tmp) / 'site'
+            edits = {'trans:unit': {'timestamp':'private', 'author':'reviewer', 'en_text':'Updated'}}
+            with patch('pipeline.archive_access.read_edits', return_value=edits), \
+                    patch.object(library, 'reader_images', return_value=[('pages/1943.jpg', src)]):
+                library.write_site(dest)
+            page = (dest/'index.html').read_text(encoding='utf-8')
+            config = json.loads(page.split('type="application/json">')[1].split('</script>')[0])
+            self.assertTrue(config['portable'] and config['offline'])
+            self.assertEqual(config['corrections'], {'trans:unit': {'en_text':'Updated'}})
+            self.assertEqual({p.name for p in dest.iterdir()}, {'.nojekyll','index.html','edition','pages'})
+            self.assertEqual((dest/'pages/1943.jpg').read_bytes(), b'image')
+            self.assertEqual(len(list((dest/'edition/work').glob('*.js'))), 174)
+            self.assertEqual(len(list((dest/'edition/rapid_page').glob('*.js'))), 1005)
+            with self.assertRaises(FileExistsError):
+                library.write_site(dest)
+
     def test_corpus(self):
         corpus=library.corpus
         titles=corpus.read(library.DATA/'titles.json')

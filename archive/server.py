@@ -7,9 +7,9 @@ from http.server import ThreadingHTTPServer
 from urllib.parse import urlparse
 from pathlib import Path
 if __package__:
-    from .library import LOCAL, BY_ID, build, scan, thumbnail, write_portable, leaf
+    from .library import LOCAL, BY_ID, build, scan, thumbnail, write_portable, write_site, leaf
 else:
-    from library import LOCAL, BY_ID, build, scan, thumbnail, write_portable, leaf
+    from library import LOCAL, BY_ID, build, scan, thumbnail, write_portable, write_site, leaf
 from start_offline import OfflineArchiveHandler
 
 
@@ -174,11 +174,14 @@ if __name__=='__main__':
     commands=parser.add_mutually_exclusive_group()
     commands.add_argument('--standalone',type=Path)
     commands.add_argument('--portable',type=Path,help='Create a new full offline ZIP with browser-ready scans')
+    commands.add_argument('--site',type=Path,help='Build a static reader in a new directory without the workshop')
     commands.add_argument('--import-edits',type=Path)
     commands.add_argument('--accept',type=int)
     commands.add_argument('--decline',type=int)
     args=parser.parse_args()
-    if args.portable:
+    if args.site:
+        write_site(args.site)
+    elif args.portable:
         write_portable(args.portable)
     elif args.standalone:
         args.standalone.write_text(build(True), encoding='utf-8')
