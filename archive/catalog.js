@@ -238,6 +238,8 @@ const catalog=(()=>{
           }
         }
       }
+      if(!onPages&&!state.type&&!state.book&&(q||state.film||state.subject))
+        results.insertAdjacentHTML('afterbegin',research.searchLinks(state))
       if(modal&&q&&!filter&&!onPages)results.insertAdjacentHTML('beforeend',`<details class="catExtra"><summary>Book links, scans &amp; selected passages</summary>${selectedMatches(q,state.book)}</details>`)
       if(y){dialog.querySelector('.dialogBody').scrollTop=y;y=0}
     }

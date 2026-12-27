@@ -235,6 +235,7 @@ function unitCard(w,u,previous,original){
       ${formattedProse(u,'en',original)}${formattedProse(u,'zh',original)}
       <div class="unitEnd${matches.length?' related':''}">${link(routeProof(w,p.page_id,u.unit_id),icon('pen',14)+' Review')}
       ${button('scan:'+frameOf(p.page_id),icon('expand',14)+' Scan','inline')}
+      ${research.pinButton(u.unit_id)}${research.atPassage(u)}
       ${matches.length?button('matches:'+crosswalk[matches[0]][1],matches.length>1?'Compare '+matches.length+' selections':'Compare selected draft','inline'):''}</div>
     </section>`
 }
@@ -377,6 +378,7 @@ async function readFull(node,summary,target,scan){
         <div class="passages"></div>
         ${!units.length?'<p class="spaced">This section contains images only.</p>':''}
         ${w.figures.length?`<details class="figures" ${units.length?'':'open'}><summary>${w.figures.length} illustration${w.figures.length>1?'s':''} · Open original scans</summary><div>${w.figures.map(cropFigure).join('')}</div></details>`:''}
+        ${research.forWork(w)}
         ${catalog.related(w)}
         ${workConnections(w)}
         <div class="rule spaced">${next?workLink(next,null,'Next · '+workTitle(next.work_id)):link('books/'+b.id,'Back to contents')}</div>
@@ -417,6 +419,8 @@ async function readFull(node,summary,target,scan){
     oldCard?.classList.add('chosen')
     if(oldCard){
       oldCard.querySelector('.unitEnd a').href='#'+proof
+      const pair=oldCard.querySelector('[data-action^="pair:"]')
+      if(pair&&pair.dataset.action!=='pair:'+uid)pair.outerHTML=research.pinButton(uid)
       oldCard.querySelector('.unitEnd button[data-action^="scan:"]').dataset.action='scan:'+i
     }
     const box=p.bbox_1000

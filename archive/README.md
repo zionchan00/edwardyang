@@ -12,6 +12,18 @@ When a work has separate printings, open it from the contents in your preferred 
 
 The reading view removes uncertainty marks and deleted text, incorporates insertions and reflows prose for the screen. Paragraphs and some word spacing are editorial. To see the source line endings, title variants and crossed-out text, enable **Aa → Show transcription marks**. Use **Review** to check the actual transcriptions against the photographed pages.
 
+## Explore connections
+
+[Connections](https://zionchan00.github.io/edwardyang/#connections) starts with 29 editorial studies. Many fit more than one category. Filter by film or subject, or search the study titles, notes, contributors, film names and subject terms. **Films, people & topics** opens the earlier index and editorial paths. **Search** and **Books** still search the entire text.
+
+- **Scenes** finds a particular moment, such as [the flashlight in the billiard parlor](https://zionchan00.github.io/edwardyang/#connections/study/flashlight-in-the-billiard-parlor?from=scenes). Studies can include proposed scenes and unfinished work. They link to the books, with no movie playback or timecodes.
+- **Ideas over time** follows a question through dated sources. Pick a date to jump to that passage, or compare the earliest and latest. Approximate dates retain their ranges. The dates on oral histories indicate when the interviews took place.
+- **Perspectives** opens two accounts together. The menus above the sources let you change either one. On a small screen, use **A** and **B** to move between the stacked sources.
+- **Creative process** follows the surviving stages. For example, [the city gate in *The Wind*](https://zionchan00.github.io/edwardyang/#connections/study/wind-at-the-city-gate?from=making) links drawings with accounts of an unfinished production. The order groups related decisions and recollections. It does not establish the dates of undocumented events.
+- **Interpretations** puts different readings of the same evidence together. Use **All sources** to see who else discussed it. The short introductions and notes are editorial interpretations. **English**, **中文** and **Parallel** apply to the passages from the books. Select **Read in context** for the surrounding text, **Scan** for the original photograph or **Review** for the corresponding source block.
+
+To make your own comparison, tap a passage in the full reader or open a scan, choose **Compare**, then **Compare with first** on another passage or scan. The first source stays in your browser until you complete or clear the comparison. **Copy link** preserves both source IDs and the language. The offline reader and workshop offer **Copy public link** for the GitHub Pages version. Personal corrections stay local. Recipients see the published texts with their own corrections.
+
 ## Find a source
 
 [Books](https://zionchan00.github.io/edwardyang/#books) and **Search** (press `/`) offer the same filters. Combine a book, material, subject, film and voice with text in English or Chinese. **Readings** groups printings and matching passages. **Pages** shows the individual source pages, including plates without text. Filtered Books links can be copied from the address bar. They refer to the published edition and carry your search terms. Personal edits stay on your device.
@@ -48,7 +60,7 @@ Build from a clean source checkout after reviewing the current corrections in `a
 
 ```sh
 node --test archive/test_reading.cjs archive/test_organization.cjs
-python3 -m unittest -v archive.test_archive archive.test_catalog test_launcher
+python3 -m unittest -v archive.test_archive archive.test_catalog archive.test_studies test_launcher
 python3 archive/server.py --site ../yang-site
 python3 -m http.server 3000 --bind 127.0.0.1 --directory ../yang-site
 ```
@@ -67,6 +79,14 @@ Use a new output directory each time. Check `http://127.0.0.1:3000/` for search,
 `data/materials.json` contains one entry per numbered reading. Direct scan references use the photograph number. Targets use a page ID or passage ID. `data/facets.json` defines tag keys, labels and search terms. `page_index.py` indexes the existing page, text and figure records at build time without opening scans. The same index covers each side of a photographed spread separately. Search loads the text index on demand. Changing metadata or moving a section never requires OCR or translation.
 
 To publish approved corrections, review a proposal in a clean copy of the reader. Apply only the selected pages and export those changes. Merge their `pages` entries into `data/catalog-edits.json` by `pid`, retaining other approved pages. Remove private notes before committing. The build reads only the approved assignments and tags from this file and excludes personal catalog entries from the public site. Keep the original page IDs and source work IDs. Check the resulting contents, affected readings, image links and searches before publishing.
+
+## Maintaining connections
+
+Each entry in [data/studies.json](data/studies.json) has a stable URL slug, a question, a short editorial introduction, a cover photograph, subjects and one or more views. The view keys are `scenes`, `time`, `voices`, `making` and `debates`. Use `film` for one film or `films` for several. The film and subject keys come from [data/facets.json](data/facets.json).
+
+Keep the evidence in reading order. Identify each source with a `unit` ID or a `frame` number. Attribute each note, distinguish a recollection from a proposal or a critic’s reading, and give dates only where documented. The optional `compare` list holds the two preferred passage IDs for contrasting interpretations. For a long passage covering several subjects, `anchor` and `anchorZh` can each name a short phrase in the corresponding language. The reader uses them to find relevant sentences. Edited text, page ownership and reading order are resolved when the source opens. If an edit removes the phrase, the whole passage is shown.
+
+Run `python3 -m unittest archive.test_studies` to verify references, tags, excerpt cues and chronology. Editing a study requires rebuilding the reader, with no OCR or translation run.
 
 ## Maintenance
 

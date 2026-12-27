@@ -190,6 +190,7 @@ def build(standalone=False, *, portable=False, public=False):
     config = dict(rows=ROWS, titles=corpus.read(titles) if titles.exists() else {},
                   materials={} if standalone else corpus.read(DATA/'materials.json'),
                   pageIndex={} if standalone else indexed_pages(), facets=corpus.read(DATA/'facets.json'),
+                  studies=[] if standalone else corpus.read(DATA/'studies.json'),
                   publishedCatalog={} if standalone else reviewed_catalog(),
                   readingOrder=corpus.read(DATA/"reading-order.json"), corrections=corrections,
                   deltas=DELTAS, baseAngles={i:v%360 for i,v in ROTATE.items() if i in SHELF},
@@ -199,8 +200,8 @@ def build(standalone=False, *, portable=False, public=False):
     def read(name):
         return (ROOT / name).read_text(encoding='utf-8')
     code = read('app.js').replace('/*BOOKS*/', read('books.js'))
-    code = code.replace('/*EDITION*/', '\n;'.join(read(name) for name in ('reading.js','edition.js','organization.js','organize.js','suggestions.js','catalog.js','proof.js')))
-    css = '\n'.join(read(name) for name in ('style.css','books.css','edition.css','organize.css','suggestions.css','catalog.css','proof.css'))
+    code = code.replace('/*EDITION*/', '\n;'.join(read(name) for name in ('reading.js','edition.js','organization.js','organize.js','suggestions.js','catalog.js','studies.js','proof.js')))
+    css = '\n'.join(read(name) for name in ('style.css','books.css','edition.css','organize.css','suggestions.css','catalog.css','studies.css','proof.css'))
     # The same licensed face is available in the web, workshop and file editions.
     face = base64.b64encode((ROOT/'fonts/source-serif-4.woff2').read_bytes()).decode('ascii')
     css = css.replace('/*FONT_LICENSE*/','/*'+read('fonts/OFL.txt')+'*/').replace('FONT_DATA',face)

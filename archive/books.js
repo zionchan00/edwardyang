@@ -152,6 +152,7 @@ function pageViewer(i,magnify=false,turn=false){
         ${button('grid',icon('grid')+'<span>All scans</span>','vtool','All scans in this volume')}
         ${button('strip',icon('strip'),'vtool'+(session.strip?' pressed':''),'Toggle thumbnail strip (T)')}
         ${button('bookmark',icon(saved(i)?'marked':'bookmark')+'<span>'+(saved(i)?'Saved':'Save')+'</span>','vtool'+(saved(i)?' marked':''),saved(i)?'Remove bookmark (B)':'Bookmark scan (B)')}
+        ${selection?'':research.pinButton('scan-'+i,'vtool')}
         ${selection?'':b.pages.filter(([pid])=>frameOf(pid)===i).map(([pid])=>button('organize:'+pid,'Organize'+(pid.endsWith('_S')?'':pid.endsWith('_L')?' left':' right'),'vtool')).join('')}
         ${rr.length?button('translations','文 / EN','vtool translate','Open a linked translation'):''}
       </div>

@@ -1,6 +1,6 @@
 'use strict'
 const $ = selector => document.querySelector(selector)
-const {rows,books,pictures,offline,portable,landmarks,links,titles,materials,pageIndex,publishedCatalog,facets,readingOrder,deltas,corrections,baseAngles,crosswalk,highlights} = JSON.parse($('#config').textContent)
+const {rows,books,pictures,offline,portable,landmarks,links,titles,materials,pageIndex,publishedCatalog,facets,readingOrder,deltas,corrections,baseAngles,crosswalk,highlights,studies} = JSON.parse($('#config').textContent)
 const hosted = portable && ['https:', 'http:'].includes(location.protocol)
 const scanError = hosted ? 'The scan could not load. Check your connection and try again.' : 'Extract the entire ZIP and keep the pages folder beside index.html.'
 const dbKey = 'yang-archive-reviews-1'
@@ -114,6 +114,8 @@ function destinations(ids){
       <small>${esc(byPhoto(i).name)} · Scan ${ordinal(i)}</small></span>${icon('up',15)}`,'destination')).join('')}</div>`
 }
 function connections(kind,key){
+  if(!selection&&!['index','film','person','topic'].includes(kind))return research.view(kind,key)
+  const back=selection?'':link('connections',icon('left')+' Connections','inline studyBack')
   const list={film:'films',person:'speaker',topic:'topics'}
   const options={film:'Films',person:'People',topic:'Topics'}
   const current=Object.hasOwn(list,kind)?kind:'film'
@@ -124,9 +126,9 @@ function connections(kind,key){
   if(key&&values.includes(key)){
     const ids=(links[current]?.[key]||[]).filter(byPhoto)
     const sources=ids.length?`<section class="rule"><div class="micro">In the books · ${ids.length} scans</div>${destinations(ids)}</section>`:''
-    return `<div class="wrap">${intro(options[current],esc(key),found.length?`${found.length} selected passage${found.length>1?'s':''}. Follow a name or a page back to the book.`:'Explore references to this film across the books.')}${choice}${sources}${selection?'':'<div id="corpusLinks"></div>'}<div class="entries">${found.map(r=>entry(r,true)).join('')}</div></div>`
+    return `<div class="wrap">${back}${intro(options[current],esc(key),found.length?`${found.length} selected passage${found.length>1?'s':''}. Follow a name or a page back to the book.`:'Explore references to this film across the books.')}${choice}${selection?'':research.byKey(current,key)}${sources}${selection?'':'<div id="corpusLinks"></div>'}<div class="entries">${found.map(r=>entry(r,true)).join('')}</div></div>`
   }
-  return `${intro('Connections','Read across the books','Follow a film, a person or a question through Yang’s writing, conversations with his collaborators and film criticism.')}
+  return `${back}${intro('Connections','Read across the books','Follow a film, a person or a question through Yang’s writing, conversations with his collaborators and film criticism.')}
     ${choice}<div class="rule"><h2>Editorial paths</h2>${tiles(paths)}</div>`
 }
 function trail(id){
@@ -387,6 +389,7 @@ function render(){
   document.title=(main.querySelector('h1')?.textContent||'Reader')+' · Edward Yang Archive'
   reflow()
   window.scrollTo(0,0)
+  if(area===2&&!selection)research.bind(main)
   if(area===1){catalog.bind(main);restoreGrid();bindDividers(divider?readingId(record.work_id):null)}
   const node=$('#longform')||$('#proof')
   if(node){
@@ -405,6 +408,7 @@ async function action(act){
   const [cmd,arg]=act.split(':')
   switch(cmd){
     case 'search':return search()
+    case 'pair':return research.pin(arg)
     case 'organize':return organizePage(arg)
     case 'changes':return catalogChanges()
     case 'about':return about()

@@ -1,0 +1,1758 @@
+[
+  {
+    "id": "two-endings",
+    "title": "Two endings",
+    "question": "Which ending is real?",
+    "intro": "Yang invites us to give up the question. His editor remembers finding the ending only after cutting almost the entire film. A critic listens for a gunshot that echoes through three films.",
+    "subjects": [
+      "editing",
+      "writing",
+      "sound",
+      "society"
+    ],
+    "lenses": [
+      "scenes",
+      "making",
+      "voices",
+      "debates"
+    ],
+    "cover": 1805,
+    "evidence": [
+      {
+        "unit": "IMG_2217_S_b04",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "Two directions for violence",
+        "note": "Yang draws the dividing line between hurting oneself and hurting others.",
+        "stage": "Director’s account"
+      },
+      {
+        "unit": "IMG_2217_S_b05",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "Two routes to the same tragedy",
+        "note": "Yang gives both versions equal weight. Deciding which one happened would let us evade what they share.",
+        "stage": "Director’s account"
+      },
+      {
+        "unit": "IMG_2465_S_b06",
+        "speaker": "Liao Ching-sung",
+        "role": "collaborators",
+        "label": "The last ten percent",
+        "note": "Liao recalls reversing the order of events and leaving steps out to make the death hit the audience physically.",
+        "stage": "Editing"
+      },
+      {
+        "unit": "IMG_2155_S_b01",
+        "speaker": "Ryan Cheng",
+        "role": "critics",
+        "label": "A man ends his future",
+        "note": "Cheng hears the shot as part of a recurring pattern of self-destruction, from Lung’s game of darts to Red Fish losing control.",
+        "stage": "Film criticism",
+        "anchor": "sound of gunshot",
+        "anchorZh": "最後一幕響起的槍聲"
+      }
+    ],
+    "film": "The Terrorizers",
+    "compare": [
+      "IMG_2217_S_b05",
+      "IMG_2465_S_b06"
+    ]
+  },
+  {
+    "id": "wrong-number",
+    "title": "A call to a stranger",
+    "question": "How far can a voice travel across Taipei?",
+    "intro": "A girl picks up the phone. In Yang’s account, following that call to the other end of the line creates an entire household.",
+    "subjects": [
+      "writing",
+      "city",
+      "family",
+      "relationships"
+    ],
+    "lenses": [
+      "scenes",
+      "making",
+      "voices"
+    ],
+    "cover": 2139,
+    "evidence": [
+      {
+        "unit": "IMG_2217_S_b02",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "A puzzle from childhood",
+        "note": "Yang remembers deduction games in a children’s newspaper. Working out who might receive the call led him to a married couple.",
+        "stage": "Story development"
+      },
+      {
+        "unit": "IMG_2289_S_b02",
+        "speaker": "Hsiao Yeh",
+        "role": "collaborators",
+        "label": "A marriage rewritten overnight",
+        "note": "Hsiao Yeh remembers trying out different versions of the couple’s marriage as Yang kept questioning their motives.",
+        "stage": "Screenwriting",
+        "anchor": "very loving relationship",
+        "anchorZh": "夫妻感情很好"
+      },
+      {
+        "unit": "IMG_2217_S_b03",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "No prior ties",
+        "note": "Yang wanted the call to join the lives of strangers whose paths might otherwise never have crossed.",
+        "stage": "Story structure"
+      },
+      {
+        "unit": "IMG_2243_S_b06",
+        "speaker": "Kelly Yang",
+        "role": "critics",
+        "label": "Silence at home",
+        "note": "The girl readily calls strangers, yet she and her mother barely speak. Kelly Yang places that silence in an ordinary household.",
+        "stage": "Film criticism",
+        "anchor": "prank phone calls",
+        "anchorZh": "打惡作劇電話"
+      },
+      {
+        "unit": "IMG_2133_S_b02",
+        "speaker": "Roan Ching-yue",
+        "role": "critics",
+        "label": "The need to act",
+        "note": "Roan sees a kinship between the girl at the phone and the photographer behind his camera. Both feel compelled to do something.",
+        "stage": "Film criticism",
+        "anchor": "prank calls",
+        "anchorZh": "惡意惡作劇電話"
+      }
+    ],
+    "film": "The Terrorizers"
+  },
+  {
+    "id": "raid-at-dawn",
+    "title": "A police raid at dawn",
+    "question": "What can a sound give back to a scene?",
+    "intro": "On paper the film opens with gunfire and a passing police car. On set there are twenty minutes to work with the officers. Read the outline, the director’s memory and a description of the finished opening.",
+    "subjects": [
+      "writing",
+      "sound",
+      "editing",
+      "directing",
+      "city"
+    ],
+    "lenses": [
+      "scenes",
+      "making",
+      "voices"
+    ],
+    "cover": 1806,
+    "evidence": [
+      {
+        "unit": "IMG_1806_S_b00",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "A camera in the street",
+        "note": "The numbered outline moves away from the raid to a troubled husband and returns just as a woman flees.",
+        "stage": "Outline"
+      },
+      {
+        "unit": "IMG_2217_S_b10",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "Twenty minutes with the police",
+        "note": "Yang recalls adding a voice-over during editing to cover a shortage of footage.",
+        "stage": "Shoot and edit"
+      },
+      {
+        "unit": "IMG_2243_S_b06",
+        "speaker": "Kelly Yang",
+        "role": "critics",
+        "label": "An ordinary morning",
+        "note": "A balcony curtain moves, a siren cuts through the morning and the city wakes up. This is how the opening sounds to Kelly Yang.",
+        "stage": "Film criticism"
+      }
+    ],
+    "film": "The Terrorizers"
+  },
+  {
+    "id": "two-photographers",
+    "title": "Two photographers",
+    "question": "Does the camera help us see what we’re missing?",
+    "intro": "One photographer chases a face he caught by chance. Another takes pictures of the backs of people’s heads. Hsiao Yeh sees a continuous impulse in Yang’s work, while Roan Ching-yue draws a sharp distinction between the two boys.",
+    "subjects": [
+      "camera",
+      "art",
+      "youth"
+    ],
+    "lenses": [
+      "scenes",
+      "voices",
+      "debates"
+    ],
+    "cover": 2139,
+    "evidence": [
+      {
+        "unit": "IMG_2289_S_b04",
+        "speaker": "Hsiao Yeh",
+        "role": "collaborators",
+        "label": "An eye for what others miss",
+        "note": "For Hsiao Yeh, the boy in Yi Yi gives visible form to the way Yang always looked at people.",
+        "stage": "Recollection"
+      },
+      {
+        "unit": "IMG_2133_S_b02",
+        "speaker": "Roan Ching-yue",
+        "role": "critics",
+        "label": "Freedom and compulsion",
+        "note": "Roan contrasts the boy’s freedom in Yi Yi with a young man’s need to prove his existence through photography in The Terrorizers.",
+        "stage": "Film criticism",
+        "anchor": "photo-taking",
+        "anchorZh": "擺弄相機"
+      },
+      {
+        "unit": "IMG_2243_S_b06",
+        "speaker": "Kelly Yang",
+        "role": "critics",
+        "label": "A face caught by accident",
+        "note": "Kelly Yang locates the beginning of the photographer’s obsession in a chance exposure.",
+        "stage": "The Terrorizers",
+        "anchor": "photography",
+        "anchorZh": "沉迷拍照"
+      },
+      {
+        "unit": "IMG_2606_L_b00",
+        "speaker": "Edward Yang Revisited",
+        "role": "editors",
+        "label": "A promise to Grandma",
+        "note": "The boy imagines a life spent showing people what they cannot see. These words belong to a character in the film.",
+        "stage": "Yi Yi · Dialogue"
+      }
+    ],
+    "films": [
+      "The Terrorizers",
+      "Yi Yi"
+    ],
+    "compare": [
+      "IMG_2289_S_b04",
+      "IMG_2133_S_b02"
+    ]
+  },
+  {
+    "id": "yi-yi-two-dates",
+    "title": "Two dates, one conversation",
+    "question": "Why do we hear NJ and Sherry speaking over images of Ting-Ting on her date?",
+    "intro": "Chen Po-wen cuts two scenes separately and realizes how alike the dates feel. Two tiny figures leaving a station give him room to move the voices of one generation into the lives of the next.",
+    "film": "Yi Yi",
+    "subjects": [
+      "editing",
+      "sound",
+      "relationships",
+      "memory",
+      "family"
+    ],
+    "lenses": [
+      "scenes",
+      "making",
+      "voices"
+    ],
+    "cover": 2480,
+    "evidence": [
+      {
+        "unit": "IMG_2225_S_b10",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "Japan as a way back",
+        "note": "Yang links NJ’s reunion with his first love to the history Taipei shares with Japan, giving the trip the feeling of travel through time.",
+        "stage": "Story conception"
+      },
+      {
+        "unit": "IMG_2481_S_b04",
+        "speaker": "Chen Po-wen",
+        "role": "collaborators",
+        "label": "Two complete scenes",
+        "note": "Chen recalls finishing each date separately before proposing that intercutting them could bring out a family resemblance between father and daughter.",
+        "stage": "First cut",
+        "date": "Interview · August 24, 2012"
+      },
+      {
+        "unit": "IMG_2003_S_b02",
+        "speaker": "Chen Po-wen",
+        "role": "collaborators",
+        "label": "A change on paper",
+        "note": "In the Singapore volume, Chen says the screenplay needed revising to synchronize the dialogue across the two dates.",
+        "stage": "Dialogue revision"
+      },
+      {
+        "unit": "IMG_2481_S_b05",
+        "speaker": "Chen Po-wen",
+        "role": "collaborators",
+        "label": "What distance makes possible",
+        "note": "Chen explains how a wide view of NJ and Sherry leaving the station hid their lip movements, freeing him to place lines from other shots over the image.",
+        "stage": "Picture and sound edit",
+        "date": "Interview · August 24, 2012"
+      },
+      {
+        "unit": "IMG_2605_L_b03",
+        "speaker": "Elaine Jin",
+        "role": "collaborators",
+        "label": "Another pairing",
+        "note": "Jin pairs NJ’s reunion with Min-Min’s retreat to the mountains, two excursions that bring the couple home to face the problems they carried away.",
+        "date": "Interview · July 31, 2012"
+      }
+    ]
+  },
+  {
+    "id": "yi-yi-at-the-bedside",
+    "title": "At Grandma’s bedside",
+    "question": "How does the scene change when Grandma becomes Min-Min’s mother?",
+    "intro": "A single entry in Yang’s early family tree places Grandma on NJ’s side of the family. In the finished film, Min-Min presses her son to speak to the woman she struggles to address herself.",
+    "film": "Yi Yi",
+    "subjects": [
+      "family",
+      "acting",
+      "writing",
+      "sound",
+      "directing"
+    ],
+    "lenses": [
+      "scenes",
+      "making",
+      "voices"
+    ],
+    "cover": 2300,
+    "evidence": [
+      {
+        "unit": "IMG_1860_S_b00",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "The eighth name in the family tree",
+        "note": "Yang’s English synopsis lists Grandma as NJ’s eighty-two-year-old mother and gives the boy the name Baubei.",
+        "stage": "Story synopsis",
+        "date": "1998"
+      },
+      {
+        "unit": "IMG_2314_S_b02",
+        "speaker": "Wu Nien-jen",
+        "role": "collaborators",
+        "label": "A son-in-law speaks",
+        "note": "Wu remembers delivering NJ’s long speech to his mother-in-law in one take and credits his own familiarity with the exhaustion of middle age.",
+        "stage": "Performance",
+        "date": "Interview · August 1, 2012"
+      },
+      {
+        "unit": "IMG_2224_S_b12",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "The length of a cigarette",
+        "note": "Yang remembers Wu stepping outside for a cigarette and returning ready to deliver the entire monologue.",
+        "stage": "Direction"
+      },
+      {
+        "unit": "IMG_2604_L_b03",
+        "speaker": "Elaine Jin",
+        "role": "collaborators",
+        "label": "A daughter’s guilt",
+        "note": "Jin hears Min-Min reproaching herself for years of missed conversation each time she urges Yang-Yang to talk to Grandma.",
+        "stage": "Character interpretation",
+        "date": "Interview · July 31, 2012"
+      },
+      {
+        "unit": "IMG_2442_S_b01",
+        "speaker": "Tu Duu-chih",
+        "role": "collaborators",
+        "label": "Waiting for the city to quiet down",
+        "note": "Sound recordist Tu recalls waiting until two in the morning for traffic to subside enough to record Ting-Ting’s whispered confession.",
+        "stage": "Location sound",
+        "date": "Interview · July 11, 2012"
+      }
+    ]
+  },
+  {
+    "id": "yi-yi-the-backs-of-heads",
+    "title": "The backs of people’s heads",
+    "question": "What can Yang-Yang give someone by photographing the back of their head?",
+    "intro": "A question in the car grows into a project with a camera. Critics find a sharp eye for overlooked details, a way to live with incomplete knowledge and even a promise of rescue.",
+    "film": "Yi Yi",
+    "subjects": [
+      "camera",
+      "youth",
+      "family",
+      "art"
+    ],
+    "lenses": [
+      "scenes",
+      "voices",
+      "debates"
+    ],
+    "cover": 2315,
+    "evidence": [
+      {
+        "unit": "IMG_2315_S_b00",
+        "speaker": "Edward Yang Revisited",
+        "role": "editors",
+        "label": "A question for his father",
+        "note": "The caption beside the car scene draws attention to Yang-Yang asking his father how much of the truth anyone can know.",
+        "date": "Interview · August 1, 2012"
+      },
+      {
+        "unit": "IMG_2123_S_b01",
+        "speaker": "Wen Tian-hsiang",
+        "role": "critics",
+        "label": "The ordinary comes into view",
+        "note": "Wen sees the boy’s camera returning us to everyday events where he has already spotted something the rest of us missed."
+      },
+      {
+        "unit": "IMG_2133_S_b02",
+        "speaker": "Roan Ching-yue",
+        "role": "critics",
+        "label": "A photograph leaves something out",
+        "note": "Roan connects the cropped view of a head to Yang’s window frames and reflections, finding freedom in the impossibility of seeing a life whole."
+      },
+      {
+        "unit": "IMG_2132_S_b02",
+        "speaker": "Roan Ching-yue",
+        "role": "critics",
+        "label": "The boy as a redeemer",
+        "note": "Roan gives Yang-Yang’s steady gaze a redemptive power akin to the relief Ota offers NJ."
+      },
+      {
+        "unit": "IMG_2180_S_b05",
+        "speaker": "Edmond K.Y. Wong",
+        "role": "critics",
+        "label": "Father and son share a predicament",
+        "note": "Wong sees Yang-Yang as vulnerable as his father and locates their appeal in the humor they bring to the contradictions around them."
+      },
+      {
+        "unit": "IMG_2606_L_b00",
+        "speaker": "Edward Yang Revisited",
+        "role": "editors",
+        "label": "A promise to Grandma",
+        "note": "The film dialogue printed in Edward Yang Revisited ties the boy’s wish to show others what they cannot see to his hope of finding out where Grandma has gone.",
+        "date": "Interview · July 31, 2012"
+      }
+    ],
+    "compare": [
+      "IMG_2132_S_b02",
+      "IMG_2180_S_b05"
+    ]
+  },
+  {
+    "id": "yi-yi-min-min-at-the-window",
+    "title": "Min-Min at the office window",
+    "question": "What does the traffic crossing Min-Min’s chest let us see of her loneliness?",
+    "intro": "Min-Min stands still as a reflection carries Taipei across her body. Elaine Jin describes the distance between Min-Min and her family, and Roan Ching-yue asks what a distant camera can do for them.",
+    "film": "Yi Yi",
+    "subjects": [
+      "camera",
+      "city",
+      "relationships",
+      "family",
+      "acting"
+    ],
+    "lenses": [
+      "scenes",
+      "voices",
+      "debates"
+    ],
+    "cover": 2588,
+    "evidence": [
+      {
+        "unit": "IMG_2604_R_b03",
+        "speaker": "Wang Yun-yen",
+        "role": "editors",
+        "label": "Through the glass",
+        "note": "Wang describes a camera looking in through office glass as neon and passing traffic travel across Min-Min’s chest during a long silence.",
+        "date": "Interview · July 31, 2012"
+      },
+      {
+        "unit": "IMG_2604_R_b04",
+        "speaker": "Elaine Jin",
+        "role": "collaborators",
+        "label": "A home she cannot reach",
+        "note": "Jin traces Min-Min’s terror to the discovery that she can no longer talk to her mother and has no idea what anyone else at home is thinking.",
+        "date": "Interview · July 31, 2012"
+      },
+      {
+        "unit": "IMG_2589_S_b03",
+        "speaker": "Arvin Chen",
+        "role": "collaborators",
+        "label": "A person inside a city",
+        "note": "Arvin Chen sees Yang using glass, buildings and light to show what it feels like to inhabit a place over time.",
+        "date": "Interview · September 4, 2012"
+      },
+      {
+        "unit": "IMG_2133_S_b01",
+        "speaker": "Roan Ching-yue",
+        "role": "critics",
+        "label": "The compassion of distance",
+        "note": "Roan compares the film’s elevated viewpoints to a bodhisattva gazing down on suffering, a perspective he associates with sympathy for the whole household."
+      }
+    ],
+    "compare": [
+      "IMG_2604_R_b04",
+      "IMG_2133_S_b01"
+    ]
+  },
+  {
+    "id": "yi-yi-the-school-dean",
+    "title": "Yang-Yang faces the dean",
+    "question": "Why does the editor stay with the boy throughout the argument at school?",
+    "intro": "Yang remembered drawing comics in class and being made to stand. Years later, a school official questions Yang-Yang, and the editor keeps the child in view through the entire exchange.",
+    "film": "Yi Yi",
+    "subjects": [
+      "editing",
+      "acting",
+      "directing",
+      "youth",
+      "memory"
+    ],
+    "lenses": [
+      "scenes",
+      "making",
+      "voices"
+    ],
+    "cover": 2482,
+    "evidence": [
+      {
+        "unit": "IMG_2207_S_b03",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "Comics in the classroom",
+        "note": "Yang remembers punishment for passing his drawings around at school and the pleasure of performing his own sound effects as he drew at home.",
+        "stage": "Childhood memory"
+      },
+      {
+        "unit": "IMG_2313_S_b01",
+        "speaker": "Wu Nien-jen",
+        "role": "collaborators",
+        "label": "A teacher’s suspicion",
+        "note": "Wu hears an echo of Yang’s stories about the misery of being distrusted by teachers in the humiliations Yang-Yang endures.",
+        "stage": "Character interpretation",
+        "date": "Interview · August 1, 2012"
+      },
+      {
+        "unit": "IMG_2058_S_b04",
+        "speaker": "Chiang Hsiu-chiung",
+        "role": "collaborators",
+        "label": "The director in the dialogue",
+        "note": "Acting coach Chiang recognizes Yang’s voice in the boy’s lines and recalls how closely the director controlled the words his cast spoke.",
+        "stage": "Acting and dialogue"
+      },
+      {
+        "unit": "IMG_2482_S_b01",
+        "speaker": "Chen Po-wen",
+        "role": "collaborators",
+        "label": "Choosing whose reaction to watch",
+        "note": "Chen says he kept every shot on Yang-Yang’s side during the dispute over a condom, judging where the strongest performance lay.",
+        "stage": "Editing",
+        "date": "Interview · August 24, 2012"
+      }
+    ]
+  },
+  {
+    "id": "ming-and-the-offer-of-help",
+    "title": "Si’r offers to save Ming",
+    "question": "Who gets to explain why Si’r kills Ming?",
+    "intro": "A newspaper report gives the boy a motive. In the screenplay Ming gets to question it, and the people who wrote and reviewed the film disagree over how much responsibility an era can bear.",
+    "film": "A Brighter Summer Day",
+    "subjects": [
+      "relationships",
+      "youth",
+      "society",
+      "history",
+      "writing"
+    ],
+    "lenses": [
+      "scenes",
+      "making",
+      "voices",
+      "debates"
+    ],
+    "cover": 2664,
+    "evidence": [
+      {
+        "unit": "IMG_1770_S_b04",
+        "speaker": "Credit Newspaper staff",
+        "role": "editors",
+        "label": "A demand on the walk home",
+        "note": "The report attributes the killing to the boy’s demand that the girl give up another boyfriend and to her refusal.",
+        "date": "1961",
+        "stage": "Newspaper report"
+      },
+      {
+        "unit": "IMG_1774_S_b02",
+        "speaker": "Edward Yang Films",
+        "role": "editors",
+        "label": "Ming names the price",
+        "note": "In the dialogue draft Si’r imagines taking Honey’s place, and Ming asks whether his kindness is a way of buying her affection.",
+        "date": "1989–91",
+        "stage": "Dialogue draft"
+      },
+      {
+        "unit": "IMG_2220_S_b05",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "It could have been someone else",
+        "note": "Yang remembers the shock among Taipei schoolchildren and says the same conditions could easily have drawn another boy into the crime.",
+        "stage": "Director’s recollection"
+      },
+      {
+        "unit": "IMG_2665_L_b02",
+        "speaker": "Hung Hung",
+        "role": "collaborators",
+        "label": "A son carries his father’s burdens",
+        "note": "Hung Hung recalls trying to show how a father’s frustrations could lead his son to believe he could redeem the world through violence.",
+        "stage": "Screenwriting"
+      },
+      {
+        "unit": "IMG_2679_L_b02",
+        "speaker": "Yang Du",
+        "role": "critics",
+        "label": "What Ming needs",
+        "note": "Yang Du reads Ming’s attraction to power through the scarcity of people she can rely on and the few chances she has to find a place of her own.",
+        "stage": "Roundtable"
+      },
+      {
+        "unit": "IMG_2669_R_b03",
+        "speaker": "Yang Zhao",
+        "role": "critics",
+        "label": "The limits of shared innocence",
+        "note": "Yang Zhao warns that treating the killer and the girl he killed as equally innocent obscures how power worked and who exercised it.",
+        "stage": "Film criticism"
+      }
+    ],
+    "compare": [
+      "IMG_2220_S_b05",
+      "IMG_2669_R_b03"
+    ]
+  },
+  {
+    "id": "guling-street-last-roll",
+    "title": "The last roll on Guling Street",
+    "question": "How did a plan for repeated jump cuts become one continuous take?",
+    "intro": "The draft follows Ming’s face down to the instant she tries to speak. The screenwriter remembers how little film was left, and Chang Chen remembers kneeling beside her.",
+    "film": "A Brighter Summer Day",
+    "subjects": [
+      "directing",
+      "acting",
+      "editing",
+      "writing",
+      "city"
+    ],
+    "lenses": [
+      "scenes",
+      "making",
+      "voices"
+    ],
+    "cover": 2362,
+    "evidence": [
+      {
+        "unit": "IMG_1774_S_b03",
+        "speaker": "Edward Yang Films",
+        "role": "editors",
+        "label": "A sentence cut short",
+        "note": "The scene directions follow Ming’s open mouth, her failed attempt to cry out and the plea she tries to convey with her eyes.",
+        "date": "1989–91",
+        "stage": "Dialogue draft"
+      },
+      {
+        "unit": "IMG_2221_S_b08",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "A wrong turn in Pingtung",
+        "note": "Yang remembers that the crew was nearly ready to wrap when a search for a midnight snack led them to a carless, tree-lined street with old lampposts.",
+        "stage": "Location scouting"
+      },
+      {
+        "unit": "IMG_2238_S_b00",
+        "speaker": "Hung Hung",
+        "role": "collaborators",
+        "label": "Enough stock for two takes",
+        "note": "Hung Hung recalls Yang planning a flurry of jump cuts and attributes the eventual long take largely to the dwindling supply of film stock.",
+        "stage": "Shooting"
+      },
+      {
+        "unit": "IMG_2611_R_b07",
+        "speaker": "Chang Chen",
+        "role": "collaborators",
+        "label": "Kneeling beside Lisa Yang",
+        "note": "Chang Chen remembers knowing the knife was a prop and still feeling, as he cried beside Lisa Yang, that she had died.",
+        "stage": "Performance"
+      },
+      {
+        "frame": 1769,
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "Where Reel 18 cuts",
+        "note": "Yang’s notebook groups the conversation and killing in the first entry, then gives Si’r helping Ming up a separate long shot before the strip of black leader.",
+        "date": "1991",
+        "stage": "Director’s notebook"
+      }
+    ]
+  },
+  {
+    "id": "flashlight-in-the-billiard-parlor",
+    "title": "The billiard parlor in darkness",
+    "question": "What can a spectator see when Si’r holds the only light?",
+    "intro": "A flashlight stolen from a film studio becomes the sole light for a night fight. The cinematographer recalls struggling to keep the fighters in view, and Chang Chen explains why he loves what disappears.",
+    "film": "A Brighter Summer Day",
+    "subjects": [
+      "camera",
+      "directing",
+      "sound",
+      "youth"
+    ],
+    "lenses": [
+      "scenes",
+      "making",
+      "voices"
+    ],
+    "cover": 2505,
+    "evidence": [
+      {
+        "unit": "IMG_2521_S_b01",
+        "speaker": "Hung Hung",
+        "role": "collaborators",
+        "label": "First, the cupboard",
+        "note": "The co-writer remembers working out when Si’r would climb inside his sleeping cupboard and what the light would look like as he aimed it upward.",
+        "stage": "Screenwriting"
+      },
+      {
+        "unit": "IMG_2504_S_b01",
+        "speaker": "Chang Hui-kung",
+        "role": "collaborators",
+        "label": "The moonlight Yang turned down",
+        "note": "The cinematographer proposed a trace of moonlight around the fighters, then had to follow barely visible bodies with a handheld camera when Yang declined.",
+        "stage": "Cinematography"
+      },
+      {
+        "unit": "IMG_2613_R_b03",
+        "speaker": "Chang Chen",
+        "role": "collaborators",
+        "label": "Looking through Si’r’s eyes",
+        "note": "For Chang Chen, the swinging beam puts the viewer in Si’r’s place and leaves sound to suggest the violence beyond its reach.",
+        "stage": "Actor’s recollection"
+      },
+      {
+        "unit": "IMG_2671_L_b02",
+        "speaker": "Chang Ta-chun",
+        "role": "critics",
+        "label": "The cost of seeing",
+        "note": "Chang Ta-chun follows the stolen light from the privacy of Si’r’s bed into a wider world where the boy catches glimpses of things he was never meant to see.",
+        "date": "15 July 1991",
+        "stage": "Roundtable"
+      }
+    ]
+  },
+  {
+    "id": "honey-at-the-concert",
+    "title": "Honey arrives at the concert",
+    "question": "How does Honey command a crowd before he says a word?",
+    "intro": "Stories about Honey reach us long before he appears. At the concert a national anthem brings the crowd to attention, and a single figure keeps walking.",
+    "film": "A Brighter Summer Day",
+    "subjects": [
+      "editing",
+      "sound",
+      "design",
+      "writing",
+      "youth"
+    ],
+    "lenses": [
+      "scenes",
+      "making",
+      "voices"
+    ],
+    "cover": 1778,
+    "evidence": [
+      {
+        "unit": "IMG_2674_L_b02",
+        "speaker": "Shu Kuo-chih",
+        "role": "critics",
+        "label": "A reputation arrives first",
+        "note": "Shu hears Yang building Honey out of other people’s accounts, letting curiosity grow before he lets the boy appear.",
+        "date": "15 July 1991",
+        "stage": "Roundtable"
+      },
+      {
+        "unit": "IMG_1778_S_b01",
+        "speaker": "Yang and Gang Filmmakers",
+        "role": "editors",
+        "label": "Dressing the entrance",
+        "note": "The costume sheet specifies Honey’s winter naval uniform down to the cap, coat and flared trousers.",
+        "date": "1990",
+        "stage": "Costume design"
+      },
+      {
+        "unit": "IMG_2477_S_b01",
+        "speaker": "Chen Po-wen",
+        "role": "collaborators",
+        "label": "Cut outside during the anthem",
+        "note": "The editor recalls cutting from the anthem to an order to stand still at the entrance, so the quiet crowd sets off Honey’s slow approach.",
+        "stage": "Editing"
+      },
+      {
+        "unit": "IMG_2666_L_b01",
+        "speaker": "Hung Hung",
+        "role": "collaborators",
+        "label": "The vehicle that kills him",
+        "note": "Hung Hung recalls a change to Honey’s death outside the concert hall, where a military truck takes the place of the bus in the script.",
+        "stage": "Script to screen"
+      },
+      {
+        "unit": "IMG_2670_R_b04",
+        "speaker": "Liu Da-ren",
+        "role": "critics",
+        "label": "Why go alone?",
+        "note": "Liu connects Honey’s solitary approach to his fascination with War and Peace and the code of conduct these boys have invented for themselves.",
+        "date": "15 July 1991",
+        "stage": "Roundtable"
+      }
+    ]
+  },
+  {
+    "id": "little-elvis-tape",
+    "title": "Little Elvis at the detention center",
+    "question": "How far can a boy’s recorded voice travel?",
+    "intro": "Yang remembers a tape that crossed the Pacific and drew a reply from Elvis Presley. In the film, a boy carrying a cassette for his friend cannot get it past a single officer.",
+    "film": "A Brighter Summer Day",
+    "subjects": [
+      "sound",
+      "memory",
+      "youth",
+      "society"
+    ],
+    "lenses": [
+      "scenes",
+      "voices",
+      "debates"
+    ],
+    "cover": 2389,
+    "evidence": [
+      {
+        "unit": "IMG_2665_L_b01",
+        "speaker": "Hung Hung",
+        "role": "collaborators",
+        "label": "A piece of Yang in Little Elvis",
+        "note": "The screenwriter recognizes Yang’s own love of machinery, Elvis Presley and mischief in the boy his friends call Cat.",
+        "stage": "Character development"
+      },
+      {
+        "unit": "IMG_2221_S_b04",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "A quarter-inch tape and a ring",
+        "note": "Yang recalls the real singer nicknamed Little Elvis sending Presley a recording and proudly showing off the ring he received in reply.",
+        "stage": "Director’s recollection"
+      },
+      {
+        "unit": "IMG_1769_S_b03",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "A separate shot for the wastebasket",
+        "note": "In Yang’s Reel 18 notes the discarded cassette has an entry of its own between Cat’s visit and the mother finding Si’r’s uniform.",
+        "date": "1991",
+        "stage": "Director’s notebook"
+      },
+      {
+        "unit": "IMG_2221_S_b03",
+        "speaker": "Yang on Yang interviewer",
+        "role": "editors",
+        "label": "A second act of violence",
+        "note": "The interviewer finds the officer’s casual disposal of the tape in some ways more violent and heartbreaking than the killing of Ming.",
+        "stage": "Interview"
+      },
+      {
+        "unit": "IMG_2680_R_b02",
+        "speaker": "Yang Du",
+        "role": "critics",
+        "label": "Taiwan listening to America",
+        "note": "Yang Du hears in Little Elvis both an indulgence from Yang’s youth and a trace of Taiwan’s relationship with the United States.",
+        "stage": "Roundtable"
+      }
+    ],
+    "compare": [
+      "IMG_2221_S_b03",
+      "IMG_2680_R_b02"
+    ]
+  },
+  {
+    "id": "beach-unidentified-body",
+    "title": "Waiting on the beach",
+    "question": "Whose body is it, and when does Jiali stop needing an answer?",
+    "intro": "One critic writes of Dewei’s death. Another takes his flight overseas for granted. Yang’s notebook imagines ending the film with Jiali running toward the sun.",
+    "film": "That Day, on the Beach",
+    "subjects": [
+      "writing",
+      "directing",
+      "relationships"
+    ],
+    "lenses": [
+      "scenes",
+      "making",
+      "debates",
+      "voices"
+    ],
+    "cover": 1791,
+    "evidence": [
+      {
+        "unit": "IMG_1791_S_b04",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "An ending in the notebook",
+        "note": "Yang sketches a freeze frame of Sylvia Chang running toward the setting sun and tries out a final line about outrunning nightfall.",
+        "stage": "Proposed ending",
+        "date": "1983"
+      },
+      {
+        "unit": "IMG_2213_S_b02",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "Room to decide",
+        "note": "Asked why he leaves the body unidentified, Yang says the incident gives Jiali a chance to reflect and wants viewers to have the same freedom."
+      },
+      {
+        "unit": "IMG_2658_L_b06",
+        "speaker": "Cinedossier",
+        "role": "editors",
+        "label": "A turning point while she waits",
+        "note": "The film guide locates Jiali’s decision to live for herself in the wait for the police to recover the body."
+      },
+      {
+        "unit": "IMG_2155_S_b01",
+        "speaker": "Ryan Cheng",
+        "role": "critics",
+        "label": "A fallen idealist",
+        "note": "Cheng reads Dewei’s death as the collapse of an idealist and a chance for Jiali to accept herself.",
+        "anchor": "just like De-wei’s death",
+        "anchorZh": "正如德偉之死"
+      },
+      {
+        "unit": "IMG_2145_S_b02",
+        "speaker": "Chang Jinn-pei",
+        "role": "critics",
+        "label": "An absent husband",
+        "note": "Chang takes Dewei’s escape abroad as a given and sees Jiali walking into sunlight as a successor to Ibsen’s Nora.",
+        "anchor": "After her husband absconded overseas",
+        "anchorZh": "丈夫潛逃海外"
+      }
+    ],
+    "compare": [
+      "IMG_2155_S_b01",
+      "IMG_2145_S_b02"
+    ]
+  },
+  {
+    "id": "beach-cafe",
+    "title": "The café reunion",
+    "question": "Where does Yang seat us when Jiali and Qingqing meet again?",
+    "intro": "Two women sit across from each other after years apart. Yang plans the strain beneath their manners and gives the audience a seat at the next table.",
+    "film": "That Day, on the Beach",
+    "subjects": [
+      "writing",
+      "acting",
+      "memory",
+      "camera",
+      "relationships"
+    ],
+    "lenses": [
+      "scenes",
+      "making",
+      "voices"
+    ],
+    "cover": 1792,
+    "evidence": [
+      {
+        "unit": "IMG_1792_S_b04",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "What each woman conceals",
+        "note": "In his scene notes Yang gives Qingqing a cold manner that protects her vulnerability and Jiali a courtesy that conceals her stubbornness.",
+        "stage": "Shooting notes",
+        "date": "1983",
+        "anchor": "Qingqing is someone who",
+        "anchorZh": "青青是一個"
+      },
+      {
+        "unit": "IMG_2212_S_b09",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "An overheard conversation",
+        "note": "Yang imagines the viewer as a customer listening in on strangers at a neighboring table.",
+        "stage": "Point of view",
+        "anchor": "sitting in a coffee shop",
+        "anchorZh": "坐在咖啡館裡"
+      },
+      {
+        "unit": "IMG_2212_S_b07",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "When a memory arrives",
+        "note": "Yang describes moving forward and backward through time to give viewers information when they need it.",
+        "stage": "Narrative structure",
+        "anchor": "ways of managing the information",
+        "anchorZh": "管理資訊"
+      },
+      {
+        "unit": "IMG_2154_S_b01",
+        "speaker": "Ryan Cheng",
+        "role": "critics",
+        "label": "A map of the afternoon",
+        "note": "Cheng follows the women’s conversation through two deaths and a disappearance, each of which changes Jiali’s sense of what she wants.",
+        "anchor": "two deaths and a disappearance",
+        "anchorZh": "兩場死亡與一場失蹤"
+      },
+      {
+        "unit": "IMG_2658_L_b07",
+        "speaker": "Cinedossier",
+        "role": "editors",
+        "label": "The smile when they part",
+        "note": "The film guide reads the women’s parting smile as recognition of the independence each has gained."
+      }
+    ]
+  },
+  {
+    "id": "beach-broken-teacup",
+    "title": "The broken teacup",
+    "question": "How much of a family quarrel can we reconstruct from a broken cup?",
+    "intro": "Jiali and her mother arrive to find her brother kneeling among the pieces. An editor remembers the strength of entering a scene late, and a critic asks who holds power in this house.",
+    "film": "That Day, on the Beach",
+    "subjects": [
+      "family",
+      "editing",
+      "directing",
+      "relationships"
+    ],
+    "lenses": [
+      "scenes",
+      "making",
+      "voices"
+    ],
+    "cover": 1789,
+    "evidence": [
+      {
+        "unit": "IMG_2307_S_b05",
+        "speaker": "Wu Nien-jen",
+        "role": "collaborators",
+        "label": "A brother under pressure",
+        "note": "Co-writer Wu identifies Jiasen as central to the film’s question of how inherited ideals survive a changing society.",
+        "stage": "Story conception",
+        "date": "Interview · August 1, 2012"
+      },
+      {
+        "unit": "IMG_2463_S_b03",
+        "speaker": "Wang Yun-yen",
+        "role": "editors",
+        "label": "Arriving after the argument",
+        "note": "Wang points out how the film drops us into the aftermath of a father pressing his son to accept an arranged marriage.",
+        "date": "Interview · August 20, 2012"
+      },
+      {
+        "unit": "IMG_2463_S_b04",
+        "speaker": "Liao Ching-sung",
+        "role": "collaborators",
+        "label": "The cut we cannot verify",
+        "note": "Liao cannot recall whether the confrontation was filmed and explains how arriving after the shouting lets viewers piece together what happened.",
+        "stage": "Editing recollection",
+        "date": "Interview · August 20, 2012"
+      },
+      {
+        "unit": "IMG_2144_S_b01",
+        "speaker": "Chang Jinn-pei",
+        "role": "critics",
+        "label": "Another time tea is served",
+        "note": "Chang finds a clue to the mother’s quiet authority in a different scene where she kneels to serve tea to her husband.",
+        "anchor": "kneeling down to serve him tea",
+        "anchorZh": "跪下來為他奉茶"
+      }
+    ]
+  },
+  {
+    "id": "taipei-story-darts",
+    "title": "A game of darts",
+    "question": "Why does a question about Little League land so hard in the pub?",
+    "intro": "Lung is losing at darts when someone brings up his baseball days. A second game, played in an empty apartment, gives us another way to hear a question throw him off balance.",
+    "film": "Taipei Story",
+    "subjects": [
+      "city",
+      "society",
+      "memory",
+      "youth",
+      "sound"
+    ],
+    "lenses": [
+      "scenes",
+      "making",
+      "voices",
+      "debates"
+    ],
+    "cover": 2339,
+    "evidence": [
+      {
+        "unit": "IMG_2215_S_b02",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "A city before its characters",
+        "note": "Yang recalls starting with the textile industry and the rise of eastern Taipei, then finding the people who could carry that story.",
+        "stage": "Story conception",
+        "anchor": "the textile industry as well",
+        "anchorZh": "紡織業"
+      },
+      {
+        "unit": "IMG_2659_L_b03",
+        "speaker": "Cinedossier",
+        "role": "editors",
+        "label": "The hero’s welcome",
+        "note": "The film guide puts the memory of a Little League championship beside the unremarkable business of running a fabric shop.",
+        "anchor": "the Little League World Series",
+        "anchorZh": "世界少棒賽"
+      },
+      {
+        "unit": "IMG_2310_S_b02",
+        "speaker": "Wu Nien-jen",
+        "role": "collaborators",
+        "label": "The moment they hear his trade",
+        "note": "Wu notices the disdain on the faces of the pub crowd as soon as they learn what Lung sells.",
+        "date": "Interview · August 1, 2012",
+        "anchor": "the moment they hear he",
+        "anchorZh": "對方聽到他是賣布的"
+      },
+      {
+        "unit": "IMG_2155_S_b01",
+        "speaker": "Ryan Cheng",
+        "role": "critics",
+        "label": "A careless question",
+        "note": "Cheng hears the other player’s question about Little League as an accidental blow to Lung’s pride that foreshadows his self-destruction.",
+        "anchor": "game of darts",
+        "anchorZh": "比賽射飛鏢"
+      },
+      {
+        "unit": "IMG_2340_S_b02",
+        "speaker": "Ko I-chen",
+        "role": "collaborators",
+        "label": "The catch we only hear",
+        "note": "Ko recalls a teammate asking about Lung’s girlfriend as he throws a baseball, leaving the crash of glass to tell us that Lung missed.",
+        "stage": "Offscreen sound",
+        "date": "Interview · July 9, 2012",
+        "anchor": "tossing a baseball back and forth",
+        "anchorZh": "空屋裡丟球"
+      }
+    ],
+    "compare": [
+      "IMG_2310_S_b02",
+      "IMG_2155_S_b01"
+    ]
+  },
+  {
+    "id": "red-fish-loses-control",
+    "title": "Red Fish confronts Chairman Chiu",
+    "question": "Why stay with Red Fish for five or six minutes without a cut?",
+    "intro": "Red Fish has spent the film telling others what they want. As the camera follows him around a cramped room, a fellow actor sees a boy still waiting for one word from his father.",
+    "film": "Mahjong",
+    "subjects": [
+      "acting",
+      "camera",
+      "directing",
+      "family",
+      "youth"
+    ],
+    "lenses": [
+      "scenes",
+      "making",
+      "voices"
+    ],
+    "cover": 1835,
+    "evidence": [
+      {
+        "unit": "IMG_2223_S_b11",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "A lesson from advertising",
+        "note": "Yang thinks Red Fish learned from advertising that he could tell people what they wanted.",
+        "stage": "Character development"
+      },
+      {
+        "unit": "IMG_2224_S_b01",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "The instant of doubt",
+        "note": "Yang singles out the confrontation with Gu Bao-ming’s character as the moment when the prospect of death strips away Red Fish’s confidence.",
+        "stage": "Director’s account"
+      },
+      {
+        "unit": "IMG_2615_L_b01",
+        "speaker": "Chang Chen",
+        "role": "collaborators",
+        "label": "Four or five days for one shot",
+        "note": "Chang Chen, doubling on props, remembers hiding in a back room as the shifting camera and pages of dialogue forced the crew to start over after every slip.",
+        "stage": "Shooting"
+      },
+      {
+        "unit": "IMG_2482_S_b03",
+        "speaker": "Chen Po-wen",
+        "role": "collaborators",
+        "label": "Let the actors set the pace",
+        "note": "Editor Chen Po-wen connects Yang’s insistence on sustaining the scene for five or six minutes with the rhythm of the performances.",
+        "stage": "Editing"
+      },
+      {
+        "unit": "IMG_2623_L_b00",
+        "speaker": "Lawrence Ko",
+        "role": "collaborators",
+        "label": "A pat on the head",
+        "note": "Ko thinks the one desire Red Fish fails to recognize in himself is the wish to hear his father tell him he has done well.",
+        "stage": "Actor’s interpretation"
+      },
+      {
+        "unit": "IMG_2155_S_b01",
+        "speaker": "Ryan Cheng",
+        "role": "critics",
+        "label": "A man of his father’s generation",
+        "note": "Cheng links the killing to the discovery of the father’s suicide and places Red Fish among a succession of Yang characters who turn a loss of control into violence.",
+        "anchor": "Also, in Mahjong",
+        "stage": "Film criticism",
+        "anchorZh": "在《麻將》中"
+      }
+    ]
+  },
+  {
+    "id": "mollys-office",
+    "title": "A morning in Molly’s office",
+    "question": "How does a conversation about a play become an argument about marriage?",
+    "intro": "Birdy wants time to write, and Molly prescribes a wife. Watch how fast the argument moves from one pair of people to the next.",
+    "film": "A Confucian Confusion",
+    "subjects": [
+      "writing",
+      "directing",
+      "acting",
+      "relationships"
+    ],
+    "lenses": [
+      "scenes",
+      "making",
+      "voices"
+    ],
+    "cover": 1834,
+    "evidence": [
+      {
+        "unit": "IMG_1828_S_b00",
+        "speaker": "Edward Yang Films",
+        "role": "editors",
+        "label": "Birdy needs a leading lady",
+        "note": "In the opening draft, a discussion of Birdy’s work turns to marriage and then to casting Qiqi, whom Molly insists she needs in the office.",
+        "date": "1993",
+        "stage": "Screenplay",
+        "anchor": "I think you should hurry up and get married",
+        "anchorZh": "我看你應該趕快結婚"
+      },
+      {
+        "unit": "IMG_2223_S_b01",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "What to leave open",
+        "note": "Yang says he prepared the subject and structure closely so that he could make small decisions in response to surprises on location.",
+        "stage": "Directing"
+      },
+      {
+        "unit": "IMG_2524_S_b03",
+        "speaker": "Hung Hung",
+        "role": "collaborators",
+        "label": "Rewriting the next exchange",
+        "note": "Hung Hung remembers Yang adjusting dialogue to the space and the footage already shot, sometimes giving the characters an argumentative edge.",
+        "stage": "Revisions"
+      },
+      {
+        "unit": "IMG_2570_S_b02",
+        "speaker": "Wang Wei-ming",
+        "role": "collaborators",
+        "label": "Each actor at a different extreme",
+        "note": "Wang sees the cast’s exaggerated differences in delivery as a way of testing how the same social rules can produce wildly different people.",
+        "stage": "Performance"
+      },
+      {
+        "unit": "IMG_2524_S_b05",
+        "speaker": "Hung Hung",
+        "role": "collaborators",
+        "label": "Passing the argument along",
+        "note": "Hung Hung remembers joking that Yang had made a relay race in which each new pair of speakers inherits the last pair’s debate.",
+        "stage": "Screenwriter’s account"
+      }
+    ]
+  },
+  {
+    "id": "qiqis-reputation",
+    "title": "Before Qiqi appears",
+    "question": "What does Larry make us suspect about Qiqi before she enters the frame?",
+    "intro": "Larry pitches Qiqi’s warmth as a commercial success. The actor who plays her remembers how easily other people’s suspicions could become Qiqi’s own.",
+    "film": "A Confucian Confusion",
+    "subjects": [
+      "acting",
+      "design",
+      "writing",
+      "relationships"
+    ],
+    "lenses": [
+      "scenes",
+      "making",
+      "voices",
+      "debates"
+    ],
+    "cover": 2632,
+    "evidence": [
+      {
+        "unit": "IMG_2629_R_b02",
+        "speaker": "Chen Shiang-chyi",
+        "role": "collaborators",
+        "label": "A part built around an actor",
+        "note": "Chen recalls Yang observing her temperament and rewriting the earlier project Thinking of You around it as the film took shape.",
+        "stage": "Development"
+      },
+      {
+        "unit": "IMG_1831_S_b02",
+        "speaker": "Edward Yang Films",
+        "role": "editors",
+        "label": "An assistant everyone likes",
+        "note": "The character sheet lists Qiqi’s popularity alongside suspicion and self-doubt, then pairs her with Ming as a test of the ideal couple.",
+        "date": "1993",
+        "stage": "Character notes"
+      },
+      {
+        "unit": "IMG_2633_L_b00",
+        "speaker": "Edward Yang Revisited interviewer",
+        "role": "editors",
+        "label": "Larry gets the first word",
+        "note": "The interviewer points out that Larry describes Qiqi to Molly as an exceptionally successful cultural product before the audience has even seen her.",
+        "stage": "Opening scene"
+      },
+      {
+        "unit": "IMG_2569_S_b08",
+        "speaker": "Wang Wei-ming",
+        "role": "collaborators",
+        "label": "The Audrey Hepburn look",
+        "note": "Wang thinks Qiqi’s immaculate styling sharpens the suspicion that someone so gracious must be putting on an act.",
+        "stage": "Costume and performance"
+      },
+      {
+        "unit": "IMG_2633_L_b01",
+        "speaker": "Chen Shiang-chyi",
+        "role": "collaborators",
+        "label": "Whose motives deserve scrutiny?",
+        "note": "Chen questions what Larry stands to gain from his appraisal and sees Qiqi’s freedom beginning when she can let go of other people’s labels.",
+        "stage": "Actor’s interpretation"
+      }
+    ],
+    "compare": [
+      "IMG_2569_S_b08",
+      "IMG_2633_L_b01"
+    ]
+  },
+  {
+    "id": "hsiao-fens-close-up",
+    "title": "Hsiao-fen’s opening close-up",
+    "question": "Why did Yang grow wary of the close-up he once planned for Hsiao-fen?",
+    "intro": "The shot list begins in darkness and brings up Hsiao-fen’s face beneath the title. Looking back, Yang wondered how much he had trusted viewers to notice things for themselves.",
+    "film": "In Our Time",
+    "subjects": [
+      "camera",
+      "writing",
+      "directing",
+      "youth",
+      "family"
+    ],
+    "lenses": [
+      "scenes",
+      "making",
+      "voices",
+      "debates"
+    ],
+    "cover": 2657,
+    "evidence": [
+      {
+        "unit": "IMG_2211_S_b01",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "The boy with glasses",
+        "note": "Yang considered giving the boy the lead, then chose a girl to balance the two male protagonists on either side of his episode in the anthology.",
+        "stage": "Story conception"
+      },
+      {
+        "unit": "IMG_1788_S_b01",
+        "speaker": "In Our Time production notes",
+        "role": "editors",
+        "label": "A line crossed out",
+        "note": "The notes strike out a proposed conflict between mother and daughter or sisters, then turn to the gap between inherited ideas about sex and Hsiao-fen’s own impressions.",
+        "date": "1982",
+        "stage": "Story notes"
+      },
+      {
+        "unit": "IMG_1788_S_b04",
+        "speaker": "In Our Time scene breakdown",
+        "role": "editors",
+        "label": "From face to courtyard",
+        "note": "The plan fades in on Hsiao-fen, lets the title and her face fade away, then maps the house and courtyard she crosses with her schoolbag.",
+        "date": "1982",
+        "stage": "Shot planning"
+      },
+      {
+        "unit": "IMG_2211_S_b05",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "An early anxiety about being understood",
+        "note": "Asked about slow motion, Yang links slowing time and moving in close to his early fear that an audience might miss what he wanted to show.",
+        "stage": "Later reflection"
+      },
+      {
+        "unit": "IMG_2141_S_b02",
+        "speaker": "Chang Jinn-pei",
+        "role": "critics",
+        "label": "The sisters return in other films",
+        "note": "Chang reads Hsiao-fen’s discovery of her own desires alongside her sister’s example and traces their pairing through Yang’s later portraits of girls and women.",
+        "stage": "Film criticism"
+      }
+    ],
+    "compare": [
+      "IMG_2211_S_b05",
+      "IMG_2141_S_b02"
+    ]
+  },
+  {
+    "id": "wind-at-the-city-gate",
+    "title": "The city gate in The Wind",
+    "question": "What would it take to make a painting unfold in one continuous shot?",
+    "intro": "At the gate, a stream of pedestrians keeps moving as three horses pull up short. The crew recall how hard it was to divide one continuous movement among several animators.",
+    "film": "The Wind",
+    "subjects": [
+      "animation",
+      "design",
+      "camera",
+      "technology",
+      "art"
+    ],
+    "lenses": [
+      "scenes",
+      "making",
+      "voices"
+    ],
+    "cover": 1862,
+    "evidence": [
+      {
+        "frame": 1862,
+        "speaker": "The Wind production team",
+        "role": "collaborators",
+        "label": "Three seconds at the gate",
+        "note": "The storyboard gives the slow procession three seconds before the horses approach, then keeps passersby moving while the guards single people out.",
+        "date": "2002–03",
+        "stage": "Storyboard"
+      },
+      {
+        "frame": 1866,
+        "speaker": "The Wind production team",
+        "role": "collaborators",
+        "label": "Figures in color",
+        "note": "The design sheet places small groups of costumed figures beside painted scenes, letting us compare how their shapes and colors read against the settings.",
+        "date": "2002–03",
+        "stage": "Character design"
+      },
+      {
+        "unit": "IMG_2591_S_b02",
+        "speaker": "Arvin Chen",
+        "role": "collaborators",
+        "label": "Scanning a scroll every day",
+        "note": "Chen remembers studying Along the River During the Qingming Festival as Yang drew settings by hand for the team to scan and color digitally.",
+        "stage": "Visual research"
+      },
+      {
+        "unit": "IMG_2367_S_b07",
+        "speaker": "Yu Wei-yen",
+        "role": "collaborators",
+        "label": "A challenge in Japan",
+        "note": "Yu recalls a producer at Studio Ghibli questioning Yang’s approach to storyboards and Yang returning to Taipei to make a test reel lasting about ten minutes in one shot.",
+        "stage": "Animation test",
+        "anchor": "upon returning to Taipei",
+        "anchorZh": "楊導回到台北"
+      },
+      {
+        "unit": "IMG_2592_L_b02",
+        "speaker": "Arvin Chen",
+        "role": "collaborators",
+        "label": "Where to divide the work",
+        "note": "Chen explains that following the action continuously made it difficult to assign separate shots to animators working apart.",
+        "stage": "Production"
+      },
+      {
+        "unit": "IMG_2095_S_b00",
+        "speaker": "In His Time program editors",
+        "role": "editors",
+        "label": "What audiences could see",
+        "note": "The Singapore program records that Peng Kaili gathered completed excerpts of the unfinished feature for a presentation after Yang’s death.",
+        "date": "2011",
+        "stage": "Exhibition"
+      }
+    ]
+  },
+  {
+    "id": "finding-a-reader",
+    "title": "Finding a reader",
+    "question": "Who is listening when Yang writes?",
+    "intro": "A diary narrator expects nobody to read his pages. Nearly fifteen years later, Yang stakes his argument for writing on the certainty of a reader.",
+    "subjects": [
+      "writing",
+      "art"
+    ],
+    "lenses": [
+      "time"
+    ],
+    "cover": 1963,
+    "evidence": [
+      {
+        "unit": "IMG_1963_S_b01",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "The page listens",
+        "note": "In a darkly comic diary piece, Yang gives his narrator a typewriter and a sheet of paper willing to hear anything.",
+        "date": "1979–1980"
+      },
+      {
+        "unit": "IMG_1959_S_b03",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "A trail of green",
+        "note": "Yang follows the green notice, playing card and vegetables in Rohmer’s The Green Ray to show how a screenwriter prepares the viewer to notice a colour.",
+        "date": "ca. 1987"
+      },
+      {
+        "unit": "IMG_1938_S_b03",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "The audience reads back",
+        "note": "Yang calls the people in the theatre readers and asks performers to sense what reaches them while there is still time to adjust.",
+        "date": "1992"
+      },
+      {
+        "unit": "IMG_1922_S_b01",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "A reader somewhere",
+        "note": "Yang traces the urge to write to a belief that whatever we set down will find a reader, linking that hope to human survival.",
+        "date": "1994"
+      }
+    ]
+  },
+  {
+    "id": "acting-together",
+    "title": "Acting together",
+    "question": "How much of a performance belongs to one actor?",
+    "intro": "Marie Rivière improvises for Rohmer. When Yang writes to his own company, a long rehearsal and a part shaped for each person come into view.",
+    "subjects": [
+      "acting",
+      "directing"
+    ],
+    "lenses": [
+      "time"
+    ],
+    "cover": 1929,
+    "evidence": [
+      {
+        "unit": "IMG_1959_S_b04",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "Room to improvise",
+        "note": "Yang hears Rivière’s flights of improvised speech as part of the same design that holds together the camera work and editing of The Green Ray.",
+        "date": "ca. 1987"
+      },
+      {
+        "unit": "IMG_1938_S_b04",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "Learning from other lives",
+        "note": "Yang asks actors to pay close attention to the people around them because everything they can project on stage comes from what they have absorbed.",
+        "date": "1992"
+      },
+      {
+        "unit": "IMG_1929_S_b05",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "A part for each colleague",
+        "note": "On the eve of shooting A Confucian Confusion, Yang tells the company he has tailored each assignment to the strengths of the person taking it on.",
+        "date": "6 August 1993"
+      },
+      {
+        "unit": "IMG_1926_S_b01",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "Trust among players",
+        "note": "Yang compares a cast to a sports team, praising Ni Shu-chun for the trust, courage and generosity he values in a teammate.",
+        "date": "1994"
+      }
+    ]
+  },
+  {
+    "id": "drawing-each-other",
+    "title": "Drawing each other",
+    "question": "How many people can share a cartoon?",
+    "intro": "A boy imagines a secret passage into his brother’s mind. Years later Yang invites everyone in Taiwan to draw a different version of the same idea.",
+    "subjects": [
+      "art",
+      "family",
+      "youth",
+      "society"
+    ],
+    "lenses": [
+      "time"
+    ],
+    "cover": 1950,
+    "evidence": [
+      {
+        "unit": "IMG_1950_S_b03",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "Two minds connected",
+        "note": "Yang remembers how doodling with his older brother made him believe a passage ran from his forehead straight into his brother’s imagination.",
+        "date": "1989"
+      },
+      {
+        "unit": "IMG_1936_S_b04",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "The enemy has friends",
+        "note": "Yang credits Tezuka’s manga with showing him German soldiers who hated war and treasured friendship, a lesson he carried into his own work.",
+        "date": "1993"
+      },
+      {
+        "unit": "IMG_1918_S_b00",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "A portrait made of differences",
+        "note": "Yang invites each person to imagine a cartoon figure for the Taiwanese spirit, suggesting that the more the drawings differ, the closer the collective likeness.",
+        "date": "1996"
+      }
+    ]
+  },
+  {
+    "id": "waiting-in-line",
+    "title": "Waiting in line",
+    "question": "What can a queue tell Yang about a city?",
+    "intro": "Children wait to rent a comic in Taipei. Adults wait for a taxi in Hong Kong. Between these two scenes Yang sets down what it means to design for other people.",
+    "subjects": [
+      "city",
+      "society",
+      "memory"
+    ],
+    "lenses": [
+      "time"
+    ],
+    "cover": 2231,
+    "evidence": [
+      {
+        "unit": "IMG_1948_S_b05",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "Thursday at the corner shop",
+        "note": "Yang recalls children queuing for Comic King as he reconstructs the morning market around them in radio songs, stamped slabs of pork and the smell of vegetables.",
+        "date": "1989"
+      },
+      {
+        "unit": "IMG_1943_S_b07",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "Care in the design",
+        "note": "In his notes on architecture and film, Yang defines design as careful planning for everyone who will use, encounter or take part in a place or work.",
+        "date": "ca. 1991–1993"
+      },
+      {
+        "unit": "IMG_2231_S_b06",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "A light meter for society",
+        "note": "Waiting for a cross-harbour taxi, Yang borrows a tool from photography to describe how accurately a queue registers the habits of a place.",
+        "date": "13 July 1997 · publication"
+      }
+    ]
+  },
+  {
+    "id": "video-after-the-cinema",
+    "title": "A film on tape",
+    "question": "What changes when a film travels on videotape?",
+    "intro": "Yang counts overseas sales, considers falling cinema attendance and remembers the films he watched at home. The same technology looks different from each vantage point.",
+    "subjects": [
+      "technology",
+      "industry",
+      "newwave"
+    ],
+    "lenses": [
+      "time"
+    ],
+    "cover": 1921,
+    "evidence": [
+      {
+        "unit": "IMG_1954_S_b03",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "A market beyond the theatre",
+        "note": "Yang follows festival winners such as Red Sorghum into worldwide sales of television and video rights alongside theatrical bookings.",
+        "date": "1989"
+      },
+      {
+        "unit": "IMG_1941_S_b11",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "A shock to Taiwan’s cinemas",
+        "note": "Yang blames videotape for disrupting cinema attendance in Taiwan and faults a fragile domestic industry for failing to adapt.",
+        "date": "ca. 1991–1993"
+      },
+      {
+        "unit": "IMG_1921_S_b00",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "A whole career at home",
+        "note": "Yang credits VHS with letting him see the complete works of directors including Kurosawa, Naruse and Bresson.",
+        "date": "1994"
+      }
+    ]
+  },
+  {
+    "id": "backing-a-film",
+    "title": "Backing a film",
+    "question": "Why would anyone put money into a Taiwanese film?",
+    "intro": "An early pitch measures the advantage of a small budget in dollars. Eight years later Yang turns the question of who will invest into a bitter joke.",
+    "subjects": [
+      "industry",
+      "newwave"
+    ],
+    "lenses": [
+      "time"
+    ],
+    "cover": 1945,
+    "evidence": [
+      {
+        "unit": "IMG_1952_S_b03",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "The advantage of a small budget",
+        "note": "Yang puts the average cost of a Taiwanese film between US$300,000 and US$400,000 and argues that the lower risk attracts overseas partners.",
+        "date": "1989"
+      },
+      {
+        "unit": "IMG_1945_S_b03",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "Festival attention pays off",
+        "note": "In his company plan, Yang says the festival recognition earned by films from In Our Time to Terrorizers brought sales and returns ahead of schedule.",
+        "date": "1990"
+      },
+      {
+        "unit": "IMG_1940_S_b08",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "A barrier to investment",
+        "note": "Yang argues that much film distribution operates underground, shutting legitimate companies out of the business.",
+        "date": "ca. 1991–1993"
+      },
+      {
+        "unit": "IMG_1915_S_b04",
+        "speaker": "Edward Yang",
+        "role": "yang",
+        "label": "An appeal for charity",
+        "note": "In Yang’s satirical dialogue, the narrator wonders who will invest when even distributors hold back and outsiders see a request for a donation.",
+        "date": "1997"
+      }
+    ]
+  }
+]

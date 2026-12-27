@@ -7,6 +7,8 @@ Explore seven cinema publications from Taiwan, Hong Kong and Singapore about **E
 ## Start reading
 
 - **On the web** open the [bookshelf](https://zionchan00.github.io/edwardyang/#books). Start with [a selected passage](https://zionchan00.github.io/edwardyang/#read/yang-1) or [connections around *Yi Yi*](https://zionchan00.github.io/edwardyang/#connections/film/Yi%20Yi).
+- **[Connections](https://zionchan00.github.io/edwardyang/#connections)** brings together 23 scene studies and six chronologies of Yang’s writing. Start with [the two dates in *Yi Yi*](https://zionchan00.github.io/edwardyang/#connections/study/yi-yi-two-dates?from=making), [two critics on the ending of *That Day, on the Beach*](https://zionchan00.github.io/edwardyang/#connections/study/beach-unidentified-body) or [Yang on acting](https://zionchan00.github.io/edwardyang/#connections/study/acting-together). Some studies discuss endings.
+- **Compare** any two passages or scans, even across books. Select **Compare** on the first and **Compare with first** on the second. [How to follow the sources](archive/README.md#explore-connections).
 - **Offline** use the download above (about 500 MB). Extract the full folder, open `edwardyang-gh-pages/index.html` and keep the adjacent folders in place. This edition needs no installer, Git or Python. GitHub generates the download from the `gh-pages` branch. The default `main` branch contains the development project.
 - **Source versions** open [The Green Ray](https://zionchan00.github.io/edwardyang/#work/book1b_selected_writings_w05) to read the published essay straight through. Choose **Manuscript · p. 13** under the title to see the handwritten draft. In bilingual volumes, separate printings share a contents entry.
 - **Reading settings** open **Aa** to change the type, size, spacing or background. Choose **Show transcription marks** to see original line endings, deletions and uncertain text.
@@ -35,7 +37,7 @@ Run `python3 start_offline.py` from the repository root with Python 3.10+ and SQ
 
 Double-click a launcher in the project folder. The update launcher (`python3 launcher.py` on Linux) checks a Git clone on `main`. Press **Y** to allow a fast-forward update or **Enter** to keep the current version. It skips updates when offline, when the incoming version changes the review log, or when your checkout has staged changes or other tracked edits. It never uploads local work. Keep the terminal open while reading and press **Ctrl+C** to stop the workshop.
 
-**Books** opens full contents and scans. **Reader** switches between English, Chinese and parallel text. **Connections** combines curated readings with full-text matches. **Review** supports separate language approvals and adjustable source crops. The index contains 5,313 text units and 64 possible gap markers. Machine transcriptions, credits, translations and highlights need verification against the photographs.
+**Books** opens full contents and scans. **Reader** switches between English, Chinese and parallel text. **Connections** links scenes, production records, interviews and interpretations to the books. **Review** supports separate language approvals and adjustable source crops. The index contains 5,313 text units and 64 possible gap markers. Machine transcriptions, credits, translations and highlights need verification against the photographs.
 
 See [the integrated reader guide](archive/README.md) for building the double-click ZIP, reviewing changes and keeping backups.
 
