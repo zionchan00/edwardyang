@@ -20,9 +20,10 @@
     "by": "Preface by Peggy Chiao"
   },
   "book5_cinedossier_w05": {
-    "en": "Filmography · Heading",
+    "en": "Filmography",
     "zh": "作品年表",
-    "by": ""
+    "by": "",
+    "divider": true
   },
   "book5_cinedossier_w06": {
     "en": "In Our Time · Expectations",
@@ -50,9 +51,10 @@
     "by": ""
   },
   "book5_cinedossier_w11": {
-    "en": "The Crew on the Director · Heading",
+    "en": "The Crew on the Director",
     "zh": "工作人員談導演",
-    "by": ""
+    "by": "",
+    "divider": true
   },
   "book5_cinedossier_w12": {
     "en": "Sustained Passion",
@@ -85,9 +87,10 @@
     "by": "Roundtable moderated by Luo Zhicheng"
   },
   "book5_cinedossier_w18": {
-    "en": "Film Moods… · Heading",
+    "en": "Film Moods…",
     "zh": "電影心情……",
-    "by": ""
+    "by": "",
+    "divider": true
   },
   "book5_cinedossier_w19": {
     "en": "Back cover",
@@ -110,9 +113,10 @@
     "by": ""
   },
   "book1b_selected_writings_w03": {
-    "en": "Edward Yang’s English Diary · Heading",
+    "en": "Edward Yang’s English Diary",
     "zh": "",
-    "by": "Edward Yang"
+    "by": "Edward Yang",
+    "headingFor": "book1b_selected_writings_w04"
   },
   "book1b_selected_writings_w04": {
     "en": "Edward Yang’s English Diary in the United States, 1979–1980",
@@ -125,14 +129,16 @@
     "by": "Edward Yang"
   },
   "book1b_selected_writings_w06": {
-    "en": "Ending the Nanny Policy in Culture and Education · Heading",
+    "en": "Ending the Nanny Policy in Culture and Education",
     "zh": "為文教建設解除保姆政策的溺愛",
-    "by": "Edward Yang"
+    "by": "Edward Yang",
+    "headingFor": "book1b_selected_writings_w07"
   },
   "book1b_selected_writings_w07": {
     "en": "Lifting the Overindulgence of Nanny Policy for Cultural and Educational Development",
     "zh": "為文教建設解除保姆政策的溺愛",
-    "by": "Edward Yang"
+    "by": "Edward Yang",
+    "year": "1988"
   },
   "book1b_selected_writings_w08": {
     "en": "Competitiveness of Taiwanese Cinema in the International Market",
@@ -145,19 +151,22 @@
     "by": "Edward Yang"
   },
   "book1b_selected_writings_w10": {
-    "en": "The Development Philosophy of “Edward Yang’s Films” · Heading",
+    "en": "The Development Philosophy of “Edward Yang’s Films”",
     "zh": "「楊德昌電影」的開發理念",
-    "by": "Edward Yang"
+    "by": "Edward Yang",
+    "headingFor": "book1b_selected_writings_w11"
   },
   "book1b_selected_writings_w11": {
     "en": "Development Philosophy of “Edward Yang’s Films”",
     "zh": "「楊德昌電影」的開發理念",
-    "by": "Edward Yang"
+    "by": "Edward Yang",
+    "year": "1990"
   },
   "book1b_selected_writings_w12": {
-    "en": "Film & Architecture, and Others · Heading",
+    "en": "Film & Architecture, and Others",
     "zh": "電影與建築及其他",
-    "by": "Edward Yang"
+    "by": "Edward Yang",
+    "headingFor": "book1b_selected_writings_w13"
   },
   "book1b_selected_writings_w13": {
     "en": "Film & Architecture, and Others",
@@ -175,9 +184,10 @@
     "by": "Edward Yang"
   },
   "book1b_selected_writings_w16": {
-    "en": "Written Before the Shooting of A Confucian Confusion · Heading",
+    "en": "Written Before the Shooting of A Confucian Confusion",
     "zh": "寫在「獨立時代」開拍之前",
-    "by": "Edward Yang"
+    "by": "Edward Yang",
+    "headingFor": "book1b_selected_writings_w17"
   },
   "book1b_selected_writings_w17": {
     "en": "Written Before the Shooting of A Confucian Confusion",
@@ -185,14 +195,16 @@
     "by": "Edward Yang"
   },
   "book1b_selected_writings_w18": {
-    "en": "Films, Directors and Actors · Heading",
+    "en": "Films, Directors and Actors",
     "zh": "",
-    "by": "Edward Yang"
+    "by": "Edward Yang",
+    "headingFor": "book1b_selected_writings_w19"
   },
   "book1b_selected_writings_w19": {
     "en": "Films, Directors and Actors",
     "zh": "電影、導演與演員",
-    "by": "Edward Yang"
+    "by": "Edward Yang",
+    "year": "1994"
   },
   "book1b_selected_writings_w20": {
     "en": "The New Way of Writing",
@@ -205,14 +217,16 @@
     "by": "Edward Yang"
   },
   "book1b_selected_writings_w22": {
-    "en": "“I Don’t Dare Tell You” · Heading",
+    "en": "“I Don’t Dare Tell You”",
     "zh": "臺灣電影圈有一個「不敢告訴你」的笑話",
-    "by": "Edward Yang"
+    "by": "Edward Yang",
+    "headingFor": "book1b_selected_writings_w23"
   },
   "book1b_selected_writings_w23": {
     "en": "The Taiwan Film Industry Has a Joke “I Don’t Dare Tell You”",
     "zh": "臺灣電影圈有一個「不敢告訴你」的笑話",
-    "by": "Edward Yang"
+    "by": "Edward Yang",
+    "year": "1997"
   },
   "book3_hkiff_one_and_only_w01": {
     "en": "The One and Only Edward Yang · Front cover",
@@ -264,14 +278,16 @@
     "pair": "book3_hkiff_one_and_only_w07"
   },
   "book3_hkiff_one_and_only_w10": {
-    "en": "Interviews and His Short Stories · Chinese heading",
+    "en": "Interviews and His Short Stories",
     "zh": "訪問及短篇",
-    "by": ""
+    "by": "",
+    "headingFor": "book3_hkiff_one_and_only_w11"
   },
   "book3_hkiff_one_and_only_w11": {
-    "en": "Interviews and His Short Stories · English heading",
-    "zh": "",
-    "by": ""
+    "en": "Interviews and His Short Stories",
+    "zh": "訪問及短篇",
+    "by": "",
+    "divider": true
   },
   "book3_hkiff_one_and_only_w12": {
     "en": "Yang on Yang · Chinese",
@@ -311,14 +327,16 @@
     "by": "Edward Yang"
   },
   "book3_hkiff_one_and_only_w19": {
-    "en": "Essays on Yang · Chinese heading",
+    "en": "Essays on Yang",
     "zh": "評論集",
-    "by": ""
+    "by": "",
+    "headingFor": "book3_hkiff_one_and_only_w20"
   },
   "book3_hkiff_one_and_only_w20": {
-    "en": "Essays on Yang · English heading",
-    "zh": "",
-    "by": ""
+    "en": "Essays on Yang",
+    "zh": "評論集",
+    "by": "",
+    "divider": true
   },
   "book3_hkiff_one_and_only_w21": {
     "en": "This Is How We Remember You",
@@ -356,9 +374,10 @@
     "by": ""
   },
   "book1a_retrospective_2023_w03": {
-    "en": "A Somewhat Ambitious Adolescent · Heading",
+    "en": "A Somewhat Ambitious Adolescent",
     "zh": "略有志氣的少年",
-    "by": ""
+    "by": "",
+    "headingFor": "book1a_retrospective_2023_w04"
   },
   "book1a_retrospective_2023_w04": {
     "en": "A Somewhat Ambitious Adolescent",
@@ -386,9 +405,10 @@
     "by": ""
   },
   "book1a_retrospective_2023_w09": {
-    "en": "The Urban Explorer · Heading",
+    "en": "The Urban Explorer",
     "zh": "城市探索者",
-    "by": ""
+    "by": "",
+    "headingFor": "book1a_retrospective_2023_w10"
   },
   "book1a_retrospective_2023_w10": {
     "en": "The Urban Explorer",
@@ -396,9 +416,10 @@
     "by": ""
   },
   "book1a_retrospective_2023_w11": {
-    "en": "The Polyphonic Practitioner · Heading",
+    "en": "The Polyphonic Practitioner",
     "zh": "多聲部複語師",
-    "by": ""
+    "by": "",
+    "headingFor": "book1a_retrospective_2023_w12"
   },
   "book1a_retrospective_2023_w12": {
     "en": "The Polyphonic Practitioner",
@@ -406,9 +427,10 @@
     "by": ""
   },
   "book1a_retrospective_2023_w13": {
-    "en": "The Zesty Satirist · Heading",
+    "en": "The Zesty Satirist",
     "zh": "活力喜劇家",
-    "by": ""
+    "by": "",
+    "headingFor": "book1a_retrospective_2023_w14"
   },
   "book1a_retrospective_2023_w14": {
     "en": "The Zesty Satirist",
@@ -431,9 +453,10 @@
     "by": "Play by Edward Yang"
   },
   "book1a_retrospective_2023_w18": {
-    "en": "The Life Ponderer · Heading",
+    "en": "The Life Ponderer",
     "zh": "生命沉思者",
-    "by": ""
+    "by": "",
+    "headingFor": "book1a_retrospective_2023_w19"
   },
   "book1a_retrospective_2023_w19": {
     "en": "The Life Ponderer · Yi Yi",
@@ -441,9 +464,10 @@
     "by": ""
   },
   "book1a_retrospective_2023_w20": {
-    "en": "The Dream Entrepreneur · Heading",
+    "en": "The Dream Entrepreneur",
     "zh": "夢想實業家",
-    "by": ""
+    "by": "",
+    "headingFor": "book1a_retrospective_2023_w21"
   },
   "book1a_retrospective_2023_w21": {
     "en": "The Dream Entrepreneur",
@@ -585,14 +609,16 @@
     "by": "Directed by Edward Yang"
   },
   "book2_singapore_yellow_2011_w24": {
-    "en": "The Terrorizers · Heading",
+    "en": "The Terrorizers",
     "zh": "",
-    "by": ""
+    "by": "",
+    "headingFor": "book2_singapore_yellow_2011_w25"
   },
   "book2_singapore_yellow_2011_w25": {
     "en": "The Terrorizers",
     "zh": "恐怖份子",
-    "by": "Directed by Edward Yang"
+    "by": "Directed by Edward Yang",
+    "year": "1986"
   },
   "book2_singapore_yellow_2011_w26": {
     "en": "A Brighter Summer Day",
@@ -610,9 +636,10 @@
     "by": "Directed and produced by Hsiao Chu-chen"
   },
   "book2_singapore_yellow_2011_w29": {
-    "en": "The Wind · Heading",
+    "en": "The Wind",
     "zh": "",
-    "by": ""
+    "by": "",
+    "headingFor": "book2_singapore_yellow_2011_w30"
   },
   "book2_singapore_yellow_2011_w30": {
     "en": "The Wind",
@@ -620,9 +647,10 @@
     "by": "Written and directed by Edward Yang"
   },
   "book2_singapore_yellow_2011_w31": {
-    "en": "Yi Yi — One on One with Edward Yang · Heading",
+    "en": "Yi Yi — One on One with Edward Yang",
     "zh": "",
-    "by": ""
+    "by": "",
+    "headingFor": "book2_singapore_yellow_2011_w32"
   },
   "book2_singapore_yellow_2011_w32": {
     "en": "Yi Yi — One on One with Edward Yang",
@@ -630,9 +658,10 @@
     "by": "James Leong"
   },
   "book2_singapore_yellow_2011_w33": {
-    "en": "Remembering Edward Yang · Conversation heading",
+    "en": "Remembering Edward Yang",
     "zh": "",
-    "by": ""
+    "by": "",
+    "headingFor": "book2_singapore_yellow_2011_w34"
   },
   "book2_singapore_yellow_2011_w34": {
     "en": "Remembering Edward Yang · A Conversation with Stan Lai",
@@ -775,9 +804,10 @@
     "by": "Interview with Ko I-chen"
   },
   "book4_revisited_red_w14": {
-    "en": "When the Revolution Happened · Heading",
+    "en": "When the Revolution Happened",
     "zh": "革命發生的時候",
-    "by": ""
+    "by": "",
+    "divider": true
   },
   "book4_revisited_red_w15": {
     "en": "Believe and You’ll See",
@@ -795,9 +825,10 @@
     "by": "Interview with Shu Kuo-chih"
   },
   "book4_revisited_red_w18": {
-    "en": "Stories from Behind the Screen · Heading",
+    "en": "Stories from Behind the Screen",
     "zh": "細數銀幕後的事",
-    "by": ""
+    "by": "",
+    "divider": true
   },
   "book4_revisited_red_w19": {
     "en": "Creative Partners Who Relied on Each Other",
@@ -820,9 +851,10 @@
     "by": "Interview with Chang Hui-kung"
   },
   "book4_revisited_red_w23": {
-    "en": "Reaching Farther Horizons · Heading",
+    "en": "Reaching Farther Horizons",
     "zh": "抵達更遠的地方",
-    "by": ""
+    "by": "",
+    "divider": true
   },
   "book4_revisited_red_w24": {
     "en": "I Think I Fell into the Same Loop",
@@ -845,9 +877,10 @@
     "by": "Interviews with Wang Wei-ming and Arvin Chen"
   },
   "book4_revisited_red_w28": {
-    "en": "A Silver Dream Within a Dream · Heading",
+    "en": "A Silver Dream Within a Dream",
     "zh": "做銀亮色的夢中夢",
-    "by": ""
+    "by": "",
+    "divider": true
   },
   "book4_revisited_red_w29": {
     "en": "Let Go and Slip Naturally into the Role",
@@ -860,9 +893,10 @@
     "by": "Interviews with Chang Chen, Lawrence Ko and Chen Shiang-chyi"
   },
   "book4_revisited_red_w31": {
-    "en": "Edward Yang’s Taipei · Walking map heading",
+    "en": "Edward Yang’s Taipei",
     "zh": "電影場景散步地圖",
-    "by": ""
+    "by": "",
+    "divider": true
   },
   "book4_revisited_red_w32": {
     "en": "Taipei Story · Film locations",
@@ -870,9 +904,10 @@
     "by": ""
   },
   "book4_revisited_red_w33": {
-    "en": "Edward Yang’s Taipei · Walking map heading, second scan",
+    "en": "Edward Yang’s Taipei",
     "zh": "電影場景散步地圖",
-    "by": ""
+    "by": "",
+    "divider": true
   },
   "book4_revisited_red_w34": {
     "en": "Taipei Story · Film locations, second scan",

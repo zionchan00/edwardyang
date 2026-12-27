@@ -40,7 +40,7 @@ const passage = (id,s,c)=>link('read/'+id,s,c)
 const cite = r=>`${r.speaker}, “${r.titleEn}”, ${r.book}, p. ${r.page} (${imgName(r.img)})`
 const codeMark = (r,f) => latest(r,f)?'<span class="status ok">Edited</span>':`<span class="status">${f==='zh'?'Transcribed':'Draft'}</span>`
 const readable = r=>esc(txt(r,'zh')).replace('建築：大家的生活空間的安排。電影：','建築：大家的生活空間的安排。<br>電影：')
-const countText = `<span>${offline&&!portable?rows.length+' selected readings':'174 works · 1,005 source pages'} · ${hosted?'Web edition':portable?'Offline archive':offline?'Offline selection':'Workshop edition'}</span>`
+const countText = ()=>`<span>${offline&&!portable?rows.length+' selected readings':readingCount+' readings · 1,005 source pages'} · ${hosted?'Web edition':portable?'Offline archive':offline?'Offline selection':'Workshop edition'}</span>`
 
 function notify(message){
   clearTimeout(timer)
@@ -341,7 +341,7 @@ function download(){
   setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 function about(){
-  popup('About the archive',`<p>This bilingual archive links ${rows.length} curated readings with the original photographs. ${selection?'This selection contains a sample of the photographs.':'The seven collections contain 174 works on 1,005 photographed pages, including partial texts and images. The text index covers 5,313 entries. Another 64 markers flag possible gaps.'} Work boundaries, page numbers, titles, credits and highlights can be imprecise. Check the scan before quoting.</p>
+  popup('About the archive',`<p>This bilingual archive links ${rows.length} curated readings with the original photographs. ${selection?'This selection contains a sample of the photographs.':'The seven collections contain 174 source records on 1,005 photographed pages. Titles are grouped with their texts and section dividers open in the contents. The text index covers 5,313 entries. Another 64 markers flag possible gaps.'} Work boundaries, page numbers, titles, credits and highlights can be imprecise. Check the scan before quoting.</p>
     <p>Chinese is transcribed as printed, including simplified and traditional characters. Some interviews credit Chinese translators. The language on a page need not be the language in which an interview was conducted.</p>
     <p>The selected drafts and the imported edition are separate AI-assisted readings. Check them independently. Printed English excerpts are independent evidence. Corrections change the archive reading while retaining the source photograph and history.</p>
     <p>The links, topic labels and paths are editorial suggestions. A critic’s interpretation or an interviewee’s recollection should be attributed to its speaker.</p>
@@ -356,18 +356,20 @@ function render(){
   disconnectReading()
   activeWork=null
   const [route,key,value,unit]=location.hash.slice(1).split('/')
-  const full=route==='work'&&!selection&&workById.get(key),proof=route==='proof'&&!selection
-  if(full)session.book=bookFor(full).id
+  const record=route==='work'&&!selection&&workById.get(key),proof=route==='proof'&&!selection
+  const divider=record&&titles[record.work_id]?.divider
+  const full=divider?null:record
+  if(record)session.book=bookFor(record).id
   else if((route==='books'||proof)&&volume(key))session.book=key
   else if(route==='read'&&byId[key])session.book=byId[key].volume
   remember()
   const pages={books:1,connections:2,trail:2,review:3,proof:3}
-  const area=route? (Object.hasOwn(pages,route)?pages[route]:0) : (offline&&!portable?0:1)
+  const area=divider?1:route? (Object.hasOwn(pages,route)?pages[route]:0) : (offline&&!portable?0:1)
   editing=false; showPrint=false; focusMode=false
   let body
   if(full)body='<div id="longform"><p class="fine spaced">Opening the text…</p></div>'
   else if(proof)body='<div id="proof"></div>'
-  else if(area===1)body=key==='saved'?marksPage():volume(key)?bookView(volume(key),value):library()
+  else if(area===1)body=divider?bookView(bookFor(record)):key==='saved'?marksPage():volume(key)?bookView(volume(key),value):library()
   else if(area===2){
     let query=''
     try{query=decodeURIComponent(value||'')}catch{query=''}
@@ -381,11 +383,11 @@ function render(){
     body=reader(active)
   }
   header(area)
-  main.innerHTML=body+(proof?'':`<footer class="between">${countText}${button('about','About the archive '+icon('up',15))}</footer>`)
+  main.innerHTML=body+(proof?'':`<footer class="between">${countText()}${button('about','About the archive '+icon('up',15))}</footer>`)
   document.title=(main.querySelector('h1')?.textContent||'Reader')+' · Edward Yang Archive'
   reflow()
   window.scrollTo(0,0)
-  if(area===1)restoreGrid()
+  if(area===1){restoreGrid();bindDividers(divider?record.work_id:null)}
   const node=$('#longform')||$('#proof')
   if(node){
     const loaded=full?readFull(node,full,value,+unit):openProof(node,key,value,unit)

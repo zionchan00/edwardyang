@@ -175,8 +175,11 @@ def build(standalone=False, *, portable=False, public=False):
     def read(name):
         return (ROOT / name).read_text(encoding='utf-8')
     code = read('app.js').replace('/*BOOKS*/', read('books.js'))
-    code = code.replace('/*EDITION*/', read('edition.js')+'\n;'+read('proof.js'))
+    code = code.replace('/*EDITION*/', '\n;'.join(read(name) for name in ('reading.js','edition.js','proof.js')))
     css = '\n'.join(read(name) for name in ('style.css','books.css','edition.css','proof.css'))
+    # The same licensed face is available in the web, workshop and file editions.
+    face = base64.b64encode((ROOT/'fonts/source-serif-4.woff2').read_bytes()).decode('ascii')
+    css = css.replace('/*FONT_LICENSE*/','/*'+read('fonts/OFL.txt')+'*/').replace('FONT_DATA',face)
     return read('index.html').replace('/*STYLE*/',css).replace(
         '/*CONFIG*/',data).replace('/*CODE*/',code)
 
@@ -233,6 +236,8 @@ def write_portable(destination):
                 z.write(src, workshop+'archive/'+src.name)
         for src in DATA.glob('*.json'):
             z.write(src, workshop+'archive/data/'+src.name)
+        for name in ('source-serif-4.woff2','OFL.txt'):
+            z.write(ROOT/'fonts'/name, workshop+'archive/fonts/'+name)
         for name in ['start_offline.py','pipeline/build_turbo_index.py','pipeline/archive_access.py',
                      'archive_data/all_pages.json','archive_data/all_digital_edition.json','archive_data/all_ocr_double_keyed.json']:
             z.write(corpus.ROOT/name, workshop+name)

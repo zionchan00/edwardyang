@@ -58,7 +58,7 @@ function marksPage(){
 function library(){
   const last=byPhoto(session.last)
   return `<div class="shelfIntro"><div>
-    <div class="micro"><span class="tag">${fmt(books.length)} volumes</span> &nbsp; ${selection?howMany+' photographs':works.length+' works'} &nbsp; / &nbsp; ${selection?rows.length+' translations':'1,005 pages'}</div>
+    <div class="micro"><span class="tag">${fmt(books.length)} volumes</span> &nbsp; ${selection?howMany+' photographs':readingCount+' readings'} &nbsp; / &nbsp; ${selection?rows.length+' translations':'1,005 pages'}</div>
     <h1>Books <i>&amp; programmes</i></h1></div>
     <div class="flex">${link('books/saved',icon('bookmark')+'Bookmarks'+(session.marks.length?' · '+session.marks.length:''),'btn')}
     ${session.reading&&workById.has(session.reading.work)?link(currentReading(),'Resume reading '+icon('right'),'btn primary'):last?button('scan:'+session.last,'Resume · '+fmt(ordinal(session.last))+' / '+last.images.length+icon('right'),'btn primary','Continue '+last.name):link('read/'+active.id,'Selected readings '+icon('right'),'btn primary')}</div>
@@ -70,7 +70,7 @@ function library(){
     return link('books/'+b.id,`<div class="cover"><span class="coverIndex">${fmt(j+1)}</span>
       <img src="${url(b.cover)}" alt="${esc(b.name)} cover or sample"><span class="openBook">${icon('up',20)}</span>
       ${p?`<div class="readLine" style="width:${100*ordinal(p)/b.images.length}%"></div>`:''}</div>
-      <span class="micro">${selection?b.images.length+' scans':b.works.length+' works · '+b.pages.length+' pages'}</span>
+      <span class="micro">${selection?b.images.length+' scans':b.readings.length+' readings · '+b.pages.length+' pages'}</span>
       <h3>${esc(b.name)}</h3><span lang="zh-Hant" class="fine">${b.zh}</span>`,'')
   }).join('')}</section>`
 }
@@ -81,7 +81,7 @@ function bookView(b,tab){
   const marked=b.images.filter(saved), list=tab==='saved'?marked:b.images
   const chapters=b.images.filter(i=>landmarks[i])
   const tabs=selection?[['','All scans',b.images.length],['translations','Readings',rr.length],['saved','Bookmarks',marked.length]]:
-    [['','Contents',b.works.length],['scans','Scans',b.images.length],...(rr.length?[['translations','Selections',rr.length]]:[]),['saved','Bookmarks',marked.length]]
+    [['','Contents',b.readings.length],['scans','Scans',b.images.length],...(rr.length?[['translations','Selections',rr.length]]:[]),['saved','Bookmarks',marked.length]]
   return `<div class="between bookCrumb">${link('books',icon('left')+' All books')}
     <span class="micro">Volume ${fmt(books.indexOf(b)+1)} / ${fmt(books.length)}</span></div>
   <div class="volume">

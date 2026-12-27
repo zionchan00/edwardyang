@@ -116,6 +116,10 @@ class ArchiveTest(unittest.TestCase):
                 self.assertFalse(any('.local' in name or '.sqlite' in name for name in z.namelist()))
                 self.assertIn('function pageViewer(', page)
                 self.assertNotIn('/*BOOKS*/', page)
+                self.assertIn('data:font/woff2;base64,',page)
+                self.assertNotIn('FONT_DATA',page)
+                for name in ('reading.js','fonts/source-serif-4.woff2','fonts/OFL.txt'):
+                    self.assertIn('Yang Archive/workshop/archive/'+name, z.namelist())
 
     def test_public_site(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -146,9 +150,24 @@ class ArchiveTest(unittest.TestCase):
                for b in library.BOOKS for w in b['works']}
         self.assertEqual(set(works),set(titles))
         self.assertEqual(len(works),174)
+        readings = [wid for wid,t in titles.items() if not t.get('headingFor') and not t.get('divider')]
+        self.assertEqual(len(readings),144)
+        diary = 'book1b_selected_writings_w04'
+        self.assertEqual(titles['book1b_selected_writings_w03']['headingFor'],diary)
+        self.assertEqual(works[diary]['units'][1]['unit_id'],'IMG_1970_S_b03')
+        self.assertIn('<del>[?]</del>',works[diary]['units'][1]['en_text'])
         self.assertEqual(sum(len(w['figures']) for w in works.values()),732)
         self.assertEqual(sum(1 for w in works.values() for u in w['units'] if u['role']!='archive_hiatus'),5313)
         for wid,t in titles.items():
+            if 'headingFor' in t:
+                dest = t['headingFor']
+                self.assertNotIn('headingFor',titles[dest])
+                self.assertEqual(works[wid]['book_id'],works[dest]['book_id'])
+                self.assertEqual(works[wid]['source_pages'][0],works[dest]['source_pages'][0])
+                self.assertTrue(all(u['role'] in ('essay_title','part_title','subtitle')
+                                    for u in works[wid]['units']))
+                self.assertIn(works[dest]['units'][0]['role'],('essay_title','part_title'))
+                self.assertTrue(titles[dest].get('divider') or len(works[dest]['units'])>1)
             if 'pair' in t:
                 self.assertEqual(titles[t['pair']]['pair'],wid)
             for u in works[wid]['units']:

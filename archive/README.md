@@ -1,12 +1,18 @@
 # Edward Yang Archive
 
-This reader uses the repository’s seven-volume digital edition. It retains the original bilingual passages, photographs, source IDs and human edit history. The volume contents link to 174 imported records, including headings, partial works and one image-only entry. The 920 primary photographs yield 1,005 logical pages. Of 5,377 units, 64 indicate possible gaps and 5,313 contain searchable text. The book and page counts describe the available material. Some printed pages are missing and folios can repeat.
+This reader uses the repository’s seven-volume digital edition. It retains the original bilingual passages, photographs, source IDs and human edit history. The 174 imported records appear as 144 numbered readings and 11 expandable section dividers. The other 19 records are alternate titles attached to the same scan as their companion text or divider. The 920 primary photographs yield 1,005 logical pages. Of 5,377 units, 64 indicate possible gaps and 5,313 contain searchable text. The book and page counts describe the available material. Some printed pages are missing and folios can repeat.
+
+## Read the books
+
+Open [Edward Yang’s English diary](https://zionchan00.github.io/edwardyang/#work/book1b_selected_writings_w04) or choose a volume in **Books**. Choose **Aa** for serif or sans serif type, size, line spacing and light or dark paper. **Text only** hides the scan. On a phone the reader starts in this view until you choose **Show scan**. Tap a passage to reveal its review and scan links.
+
+The reading view removes uncertainty marks and deleted text, incorporates insertions and reflows prose for the screen. Paragraphs and some word spacing are editorial. To see the source line endings, title variants and crossed-out text, enable **Aa → Show transcription marks**. Use **Review** to check the actual transcriptions against the photographed pages.
 
 ## Read locally
 
 Extract the full ZIP and open the top-level `index.html`. Keep the adjacent folders in place. On desktop, use **Books → Selected Writings → Contents** to read a text, **Scans** for the visual index, or **Selections** for translated excerpts with notes. Choose **Parallel** for both languages or **Text only** for uninterrupted reading. The 27 curated excerpts are independent drafts, each linked back to its place in the imported edition. Fifteen corresponding printings are paired at work level. Texts, boundaries, credits and crops can contain errors. Check the photographed pages before citing.
 
-The optional workshop in the ZIP uses standard Python 3.10+ with SQLite FTS5. From the extracted `workshop` folder, run `python3 server.py` (Windows `py -3 server.py`) and open `http://127.0.0.1:3000/`. The first start builds the text index locally. Use `--port 3001` to choose another port. The HTML inside the archive source folder is a template.
+The optional workshop in the locally built `--portable` ZIP uses standard Python 3.10+ with SQLite FTS5. From the extracted `workshop` folder, run `python3 server.py` (Windows `py -3 server.py`) and open `http://127.0.0.1:3000/`. The first start builds the text index locally. Use `--port 3001` to choose another port. The HTML inside the archive source folder is a template.
 
 ## Run from the source checkout
 
@@ -19,6 +25,7 @@ The [website](https://zionchan00.github.io/edwardyang/) and [reader download](ht
 Build from a clean source checkout after reviewing the current corrections in `archive_data/human_edits.jsonl`. The site includes the corrected text, approval states, crops and rotations. It omits the edit log, reviewer metadata, local databases and raw camera files.
 
 ```sh
+node --test archive/test_reading.cjs
 python3 -m unittest -v archive.test_archive test_launcher
 python3 archive/server.py --site ../yang-site
 python3 -m http.server 3000 --bind 127.0.0.1 --directory ../yang-site
@@ -35,5 +42,7 @@ Use a new output directory each time. Check `http://127.0.0.1:3000/` for search,
 
 ## Maintenance
 
+- The offline font is Source Serif 4, Latin variable roman from `@fontsource-variable/source-serif-4` 6.0.0, under the [SIL Open Font License](fonts/OFL.txt). The reader embeds both the font and its license.
+- `data/titles.json` lists alternate title records with `headingFor` and section openings with `divider`. The reading order is independent of the source IDs. `reading.js` formats display text without changing the source records.
 - `archive_data/` holds the original edition. The sharder joins OCR bounding boxes and the source blocks. `data/titles.json` adds display titles and editorial credits. `data/crosswalk.json` maps each selection to the first relevant text unit. `data/highlights.json` corrects one photographed page using upright coordinates. The journal’s `crop:{page_id}:{block_index}` records override these coordinates, with a null box to restore the default. Frame rotations apply in the scan viewer.
 - `python3 -m unittest -v archive.test_archive` checks the corpus, packaging, links and edits. From the source checkout, `python3 archive/server.py --portable ../Yang-Archive-Full.zip` creates a fresh full package including the current book proofing log. Use a new filename. No local suggestion database or private frames are included. The smaller `--standalone ../Selections.html` contains only the curated drafts and selected scans.
