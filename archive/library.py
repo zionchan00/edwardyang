@@ -1,5 +1,6 @@
 """Resolve aligned primary scans and build browser and workshop editions."""
 from pathlib import Path
+from functools import lru_cache
 import base64
 import json
 import subprocess
@@ -8,9 +9,9 @@ import threading
 import os
 import zipfile
 try:
-    from . import corpus
+    from . import corpus, page_index
 except ImportError:
-    import corpus
+    import corpus, page_index
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'data'
@@ -146,6 +147,26 @@ def leaf(pid, fast=False):
     return dest
 
 
+def reviewed_catalog():
+    """Only include intentionally published assignments and tags. Never copy private notes."""
+    data = corpus.read(DATA/'catalog-edits.json')
+    if data['format'] != 'yang-catalog-v1':
+        raise ValueError('Unsupported catalog edition')
+    result = {}
+    for item in data['pages']:
+        pid, edit = item['pid'], item['edit']
+        if pid not in indexed_pages() or pid in result:
+            raise ValueError('Unknown or repeated catalog page')
+        result[pid] = dict(moves=edit['moves'], tags=edit['tags'])
+    return result
+
+
+@lru_cache(maxsize=1)
+def indexed_pages():
+    # The workshop can serve many requests against one immutable edition.
+    return page_index.build(BOOKS)
+
+
 def build(standalone=False, *, portable=False, public=False):
     pictures = {}
     if portable:
@@ -165,8 +186,11 @@ def build(standalone=False, *, portable=False, public=False):
         # Include the current readings, never reviewer or history metadata.
         fields = {'zh_text','en_text','edited_text','verified','rotation_cw','bbox_1000'}
         corrections = {k: {f:v for f,v in entry.items() if f in fields}
-                       for k,entry in corrections.items()}
+                       for k,entry in corrections.items() if not k.startswith('catalog:')}
     config = dict(rows=ROWS, titles=corpus.read(titles) if titles.exists() else {},
+                  materials={} if standalone else corpus.read(DATA/'materials.json'),
+                  pageIndex={} if standalone else indexed_pages(), facets=corpus.read(DATA/'facets.json'),
+                  publishedCatalog={} if standalone else reviewed_catalog(),
                   readingOrder=corpus.read(DATA/"reading-order.json"), corrections=corrections,
                   deltas=DELTAS, baseAngles={i:v%360 for i,v in ROTATE.items() if i in SHELF},
                   highlights=corpus.read(DATA/'highlights.json'), crosswalk=corpus.read(DATA/'crosswalk.json'),books=books,pictures=pictures,offline=standalone or portable,
@@ -175,8 +199,8 @@ def build(standalone=False, *, portable=False, public=False):
     def read(name):
         return (ROOT / name).read_text(encoding='utf-8')
     code = read('app.js').replace('/*BOOKS*/', read('books.js'))
-    code = code.replace('/*EDITION*/', '\n;'.join(read(name) for name in ('reading.js','edition.js','proof.js')))
-    css = '\n'.join(read(name) for name in ('style.css','books.css','edition.css','proof.css'))
+    code = code.replace('/*EDITION*/', '\n;'.join(read(name) for name in ('reading.js','edition.js','organization.js','organize.js','suggestions.js','catalog.js','proof.js')))
+    css = '\n'.join(read(name) for name in ('style.css','books.css','edition.css','organize.css','suggestions.css','catalog.css','proof.css'))
     # The same licensed face is available in the web, workshop and file editions.
     face = base64.b64encode((ROOT/'fonts/source-serif-4.woff2').read_bytes()).decode('ascii')
     css = css.replace('/*FONT_LICENSE*/','/*'+read('fonts/OFL.txt')+'*/').replace('FONT_DATA',face)

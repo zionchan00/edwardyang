@@ -65,6 +65,7 @@ function library(){
   </div>
   ${selection?'<p class="fine spaced">This single-file edition includes selected scans. The full ZIP includes every indexed photograph.</p>':''}
   ${volatile?'<p class="warn">This browser has disabled storage. Bookmarks and positions last until you close or reload this tab.</p>':''}
+  ${selection?'':catalog.panel()}
   <section class="shelf">${books.map((b,j)=>{
     const p=resumePoint(b)
     return link('books/'+b.id,`<div class="cover"><span class="coverIndex">${fmt(j+1)}</span>
@@ -95,7 +96,7 @@ function bookView(b,tab){
     </aside>
     <section class="index">
       <div class="bookTabs">${tabs.map(([id,name,n])=>link(key+(id?'/'+id:''),`${name} <small>${n}</small>`,(tab||'')===id?'active':'')).join('')}</div>
-      ${!tab&&!selection?contentsList(b):tab==='translations'?rr.map(r=>entry(r,true)).join('')||'<p class="fine spaced">There are no translated excerpts from this book yet. All its available scans are under All scans.</p>':
+      ${!tab&&!selection?catalog.panel(b)+contentsList(b):tab==='translations'?rr.map(r=>entry(r,true)).join('')||'<p class="fine spaced">There are no translated excerpts from this book yet. All its available scans are under All scans.</p>':
       !list.length?'<p class="fine spaced">Open a scan and use the bookmark to keep it here.</p>':
       `<div class="pageGrid">${tilePages(list)}</div>`}
     </section>
@@ -151,6 +152,7 @@ function pageViewer(i,magnify=false,turn=false){
         ${button('grid',icon('grid')+'<span>All scans</span>','vtool','All scans in this volume')}
         ${button('strip',icon('strip'),'vtool'+(session.strip?' pressed':''),'Toggle thumbnail strip (T)')}
         ${button('bookmark',icon(saved(i)?'marked':'bookmark')+'<span>'+(saved(i)?'Saved':'Save')+'</span>','vtool'+(saved(i)?' marked':''),saved(i)?'Remove bookmark (B)':'Bookmark scan (B)')}
+        ${selection?'':b.pages.filter(([pid])=>frameOf(pid)===i).map(([pid])=>button('organize:'+pid,'Organize'+(pid.endsWith('_S')?'':pid.endsWith('_L')?' left':' right'),'vtool')).join('')}
         ${rr.length?button('translations','文 / EN','vtool translate','Open a linked translation'):''}
       </div>
       <div class="flex position">${step('prevScan','Previous scan','left',current===1)}
@@ -315,6 +317,7 @@ function bookAction(act){
 dialog.addEventListener('close',()=>{
   if(!tray||dialog.open)return
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+  if(catalog.resume()){tray=0;return}
   const [route,key]=location.hash.slice(1).split('/')
   if(route==='books'||(!route&&!selection)){
     const page=tray

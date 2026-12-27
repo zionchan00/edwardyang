@@ -1,6 +1,6 @@
 'use strict'
 const $ = selector => document.querySelector(selector)
-const {rows,books,pictures,offline,portable,landmarks,links,titles,readingOrder,deltas,corrections,baseAngles,crosswalk,highlights} = JSON.parse($('#config').textContent)
+const {rows,books,pictures,offline,portable,landmarks,links,titles,materials,pageIndex,publishedCatalog,facets,readingOrder,deltas,corrections,baseAngles,crosswalk,highlights} = JSON.parse($('#config').textContent)
 const hosted = portable && ['https:', 'http:'].includes(location.protocol)
 const scanError = hosted ? 'The scan could not load. Check your connection and try again.' : 'Extract the entire ZIP and keep the pages folder beside index.html.'
 const dbKey = 'yang-archive-reviews-1'
@@ -224,16 +224,18 @@ function reader(r){
 /*BOOKS*/
 /*EDITION*/
 function search(){
+  if(!selection)return catalog.search()
   popup('Search the archive',`<input id="query" type="search" placeholder="Try 安排, 一一, sound, or a photo number…" aria-label="Search in English or Chinese">
-    ${selection?'':`<select class="spaced" id="searchBook" aria-label="Limit search to a book"><option value="all">All seven books</option>${books.map(b=>`<option value="${b.corpus}">${esc(b.name)}</option>`).join('')}</select>`}
     <p class="fine spaced">Search in English or Chinese, or enter a printed page or photograph number.</p>
     <div id="results"></div>`)
   $('#query').focus()
   find('')
 }
 function find(term){
-  const q=term.trim().toLowerCase()
-  const permitted=b=>!$('#searchBook')||$('#searchBook').value==='all'||b.corpus===$('#searchBook').value
+  $('#results').innerHTML=selectedMatches(term.trim().toLowerCase())
+}
+function selectedMatches(q,book){
+  const permitted=b=>!book||b.id===book
   const matches=rows.filter(r=>permitted(volume(r.volume))&&[r.speaker,names[r.speaker],r.title,r.titleEn,r.book,txt(r,'en'),txt(r,'zh'),r.published,r.note,r.page,r.img,r.pubImg,...r.films,...r.films.map(f=>films[f]),...r.topics].join(' ').toLowerCase().includes(q))
   const found=books.filter(b=>permitted(b)&&q&&(b.name+b.zh).toLowerCase().includes(q))
   const linked=new Set()
@@ -244,12 +246,10 @@ function find(term){
   }
   const scans=q?books.filter(permitted).flatMap(b=>b.images.filter(i=>landmarks[i]&&(linked.has(i)||landmarks[i].toLowerCase().includes(q)))):[]
   const i=Number(q.replace(/^img_/,'').replace(/\.heic$/,''))
-  $('#results').innerHTML=(byPhoto(i)&&permitted(byPhoto(i))?button('scan:'+i,icon('book')+'Open '+imgName(i),'btn primary'):'')+
+  return (byPhoto(i)&&permitted(byPhoto(i))?button('scan:'+i,icon('book')+'Open '+imgName(i),'btn primary'):'')+
     found.map(b=>link('books/'+b.id,`${icon('book')} ${esc(b.name)}`,'entry')).join('')+
     (scans.length?`<div class="micro rule">${scans.length} matching scan${scans.length===1?'':'s'}</div>${destinations(scans)}`:'')+
-    (selection?'':'<div id="fullResults"></div>')+
     `<p class="micro rule">${matches.length} selected passages</p>`+matches.map(r=>entry(r,!!q)).join('')
-  searchEdition(q)
 }
 function citation(){
   const t=`${cite(active)}\n${txt(active,'zh')}\n${txt(active,'en')}\n${latest(active,'en')?'Edited archive translation':'Draft archive translation'} · #read/${active.id}`
@@ -355,8 +355,8 @@ function render(){
   dialog.close()
   disconnectReading()
   activeWork=null
-  const [route,key,value,unit]=location.hash.slice(1).split('/')
-  const record=route==='work'&&!selection&&workById.get(key),proof=route==='proof'&&!selection
+  const [route,key,value,unit]=location.hash.slice(1).split('?')[0].split('/')
+  const record=route==='work'&&!selection&&workById.get(organization.resolve(key,value)),proof=route==='proof'&&!selection
   const divider=record&&titles[record.work_id]?.divider
   const full=divider?null:record
   if(record)session.book=bookFor(record).id
@@ -387,7 +387,7 @@ function render(){
   document.title=(main.querySelector('h1')?.textContent||'Reader')+' · Edward Yang Archive'
   reflow()
   window.scrollTo(0,0)
-  if(area===1){restoreGrid();bindDividers(divider?readingId(record.work_id):null)}
+  if(area===1){catalog.bind(main);restoreGrid();bindDividers(divider?readingId(record.work_id):null)}
   const node=$('#longform')||$('#proof')
   if(node){
     const loaded=full?readFull(node,full,value,+unit):openProof(node,key,value,unit)
@@ -405,6 +405,8 @@ async function action(act){
   const [cmd,arg]=act.split(':')
   switch(cmd){
     case 'search':return search()
+    case 'organize':return organizePage(arg)
+    case 'changes':return catalogChanges()
     case 'about':return about()
     case 'cite':return citation()
     case 'copy':{
@@ -448,9 +450,8 @@ document.addEventListener('click',event=>{
   }
 })
 document.addEventListener('submit',e=>{if(e.target.id==='proposal'){e.preventDefault();saveProposal(e.target)}})
-document.addEventListener('input',e=>{if(e.target.id==='query')find(e.target.value)})
+document.addEventListener('input',e=>{if(selection&&e.target.id==='query')find(e.target.value)})
 document.addEventListener('change',e=>{
-  if(e.target.id==='searchBook')find($('#query').value)
   if(e.target.id==='field'){
     const input=$('#replacement')
     input.dataset[input.dataset.prev||'en']=input.value

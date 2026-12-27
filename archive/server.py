@@ -107,6 +107,9 @@ class Handler(OfflineArchiveHandler):
         path=urlparse(self.path).path
         if path=='/':
             return self.reply(build().encode(),'text/html; charset=utf-8')
+        if path=='/api/reading-index':
+            self._send_json(list(corpus.reading_index()))
+            return
         if path=='/api/continuations':
             rows = corpus.continuation_rows(corpus.read(DATA / 'reading-order.json'))
             self._send_json(list(rows))

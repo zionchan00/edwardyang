@@ -111,6 +111,7 @@
         <select aria-label="Review queue" data-pick="queue">
           ${Object.entries(options).map(([id,[name,items]])=>option(id,name+' · '+items.length,queue)).join('')}
         </select>
+        ${pid?button('organize:'+pid,'Organize page','inline'):''}
         <a href="#review" class="inline" aria-label="History and export"><span>History &amp; </span>export</a>
       </div>
     </div>`
@@ -185,10 +186,11 @@
     function card(m,i){
       const u=m.unit
       const others=pagesOf.get(u.unit_id)?.filter(p=>p!==page)||[]
-      const title=workTitle(m.work_id)||m.work_title
+      const work=organization.owner(m.work_id,u.unit_id)
+      const title=workTitle(work)||m.work_title
       return `<section class="pf-card" data-index="${i}" tabindex="-1" ${complete(i)&&!shown?'hidden':''}>
         <div class="pf-heading"><span class="micro">${String(i+1).padStart(2,'0')} · ${esc(u.role.replaceAll('_',' '))}</span>
-          <a href="#work/${esc(m.work_id)}/${esc(u.unit_id)}" title="Read in context">${esc(title)} ↗</a>
+          <a href="#work/${esc(work)}/${esc(u.unit_id)}" title="Read in context">${esc(title)} ↗</a>
         </div>
         ${u.lang==='en'?'<div class="pf-printed">Printed in English on scan</div>':''}
         ${others.length?`<p class="fine">Continues across pages · ${others.map(p=>`<a class="inline" href="#${route(p)}/${esc(u.unit_id)}">${esc(label(p))} ↗</a>`).join(' ')}</p>`:''}

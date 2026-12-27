@@ -56,6 +56,18 @@ def search_row(wid, u):
     return [wid,u['unit_id'],p['page_id'],p.get('folio'),u['zh_text'],u['en_text']]
 
 
+def search_rows(work):
+    for unit in work['units']:
+        if unit['role'] != 'archive_hiatus':
+            yield search_row(work['work_id'], unit)
+
+
+def reading_index():
+    for book in contents().values():
+        for w in book['works']:
+            yield from search_rows(read(STATIC / 'works' / (w['work_id'] + '.json')))
+
+
 def continuation_rows(plan):
     """Supplement the workshop's passage search with the ends of split sentences."""
     for wid, item in plan.items():
@@ -82,10 +94,7 @@ def portable_shards(write_text):
         for w in book['works']:
             full = read(STATIC / 'works' / (w['work_id'] + '.json'))
             write('work/' + w['work_id'], full)
-            for u in full['units']:
-                if u['role']=='archive_hiatus':
-                    continue
-                search.append(search_row(w['work_id'],u))
+            search.extend(search_rows(full))
         for pid,_ in book['pages']:
             write('rapid_page/' + pid, read(STATIC / 'rapid_pages' / (pid + '.json')))
     write('search', search)

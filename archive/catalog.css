@@ -1,0 +1,96 @@
+/* A single search surface on the shelf, in the book and in quick search. */
+.catalog{container-type:inline-size;min-width:0;margin-bottom:16px}
+.catalog [hidden],.catalog+.shelf[hidden],.catalog+.toc[hidden]{display:none!important}
+.catInputs{display:grid;grid-template-columns:minmax(245px,1.9fr) 1.2fr 1.16fr 1fr 1fr 1fr;border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 66%,var(--bg))}
+.catInputs label{margin:0;font-weight:400;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:9px 14px 8px;border-left:1px solid var(--line);position:relative}
+.catInputs .catQuery{align-items:center;flex-direction:row;gap:12px;border:0;background:var(--paper)}
+.catInputs label:focus-within{outline:2px solid #52789d;outline-offset:-2px;z-index:1}
+.catInputs .micro{color:var(--mute);font-size:10px;letter-spacing:.09em}
+.catInputs :is(input,select){width:100%;border:none;min-width:0;background:transparent!important;padding:0;outline:none;line-height:1.5;text-overflow:ellipsis}
+.catInputs select{cursor:pointer;appearance:none;padding-right:17px}
+.catInputs label:has(select)::after{content:'';position:absolute;right:14px;bottom:18px;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+.catInputs option{background:var(--paper);color:var(--ink)}
+.catInputs .chosenFilter{background:color-mix(in srgb,var(--gold) 16%,var(--paper));box-shadow:inset 0 -3px var(--gold)}
+.catShortcuts,.catSummary,.catTabs{display:flex;gap:8px 22px;align-items:center;flex-wrap:wrap}
+.catShortcuts{padding:12px 0 16px}
+.catShortcuts .micro{font-size:11px;color:var(--mute)}
+.catShortcuts button,.catLink,.catClear,.catEdit{font-size:13px;min-height:30px;line-height:1.25;text-align:left}
+.catShortcuts button{border-bottom:1px solid var(--line)}
+.catShortcuts button:hover,.catEdit:hover,.catLink:hover,.catTitle:hover{box-shadow:inset 0 -2px var(--gold)}
+.catSummary{border-bottom:1px solid var(--line);min-height:47px;margin-top:6px;gap:4px 17px}
+.catTabs button{font-size:14px;border-bottom:3px solid transparent;min-height:46px;gap:6px;padding-top:3px}
+.catTabs small{font:12px var(--mono);color:var(--mute)}
+.catTabs [aria-pressed=true]{border-color:var(--ink);font-weight:bold}
+.catStatus{font-size:13px;color:var(--mute)}
+.catStatus:empty{display:none}
+.catLink{margin-left:auto;display:flex;align-items:center;color:var(--mute)}
+.catEdit{gap:6px;margin-top:6px}
+.catClear{gap:5px;text-decoration:underline;text-underline-offset:3px}
+.catEmpty{display:grid;gap:13px;justify-items:start;margin-block:48px}
+.catEmpty button{border-bottom:1px solid}
+.catList{padding-bottom:24px}
+.catReading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 32px;align-items:start;padding:23px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.catReading .workResult{border:0;padding:0}
+.catReading .workResult:hover{background:none;color:var(--ink)!important}
+.catReading .workResult:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.catReading h3{font:normal clamp(21px,2cqw,29px)/1.18 var(--reading-serif);letter-spacing:-.023em;margin:6px 0 4px;max-width:38em}
+.catReading .workResult p{font:17px/1.52 var(--reading-serif);max-width:75ch;margin-top:8px}
+.catTags{font-size:13px;color:var(--mute);margin-top:7px;line-height:1.5}
+.catScans{display:grid;gap:8px;width:clamp(260px,32cqw,385px)}
+.catScan{width:100%;text-align:left;gap:13px;line-height:1.32;font-size:14px}
+.catScan:hover{background:var(--bg)}
+.catScan img{width:64px;height:74px;object-fit:contain;background:var(--bg);padding:3px}
+.catScan small{display:block;font-size:12px;line-height:1.4;margin-top:5px}
+.catScans summary,.catExtra summary,.catalog .otherHits summary{color:var(--mute);font:13px/1.5 Arial,sans-serif;cursor:pointer;padding-block:6px}
+.catScans details .catScan{margin-top:8px}
+.catGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:28px 21px;margin-top:22px}
+.catGrid:has(>.catPage:last-child:nth-child(-n+3)){grid-template-columns:repeat(auto-fill,minmax(min(100%,248px),1fr))}
+.catPage{padding:0;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+.catPage button.pageTile{width:100%}
+.catPage .catTags{font-size:12px}
+.catTitle{display:block;font:17px/1.27 var(--reading-serif);margin-top:6px;text-wrap:pretty}
+.catMore{margin:22px auto}
+.catDialog{width:min(1000px,94vw);height:min(860px,90dvh)}
+.catDialog .dialogBody{scrollbar-gutter:stable}
+.catDialog .catalog{margin:0}
+.index .catalog{margin:21px 0 0}
+@container (max-width:1090px){
+  .catInputs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .catInputs .catQuery{grid-column:span 3;border-bottom:1px solid var(--line)}
+  .catInputs .catScope{border-bottom:1px solid var(--line)}
+  .catInputs label:nth-child(3){border-left:0}
+  .catShortcuts{gap:6px 15px;padding-bottom:10px}
+}
+@container (max-width:710px){
+  .catReading{display:block;padding:20px 0}
+  .catScans{width:100%;margin-top:13px}
+  .catScan img{width:56px;height:66px}
+  .catShortcuts .micro{display:none}
+  .catGrid{grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:20px 12px}
+  .catSummary,.catTabs{gap:3px 14px}
+  .catLink{font-size:12px}
+}
+@container (max-width:555px){
+  .catInputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .catInputs label{padding:7px 11px}
+  .catInputs .catQuery,.catInputs .catScope{grid-column:span 2;border-left:0;min-height:48px}
+  .catInputs .catScope{flex-direction:row;align-items:center;gap:15px;min-height:41px}
+  .catInputs label:nth-child(5){border-left:0}
+  .catInputs label:nth-child(n+5){border-top:1px solid var(--line)}
+  .catInputs label:has(select)::after{bottom:15px}
+  .catShortcuts{gap:4px 13px}
+  .catShortcuts button{font-size:12px}
+  .catSummary{padding-bottom:5px}
+  .catTabs{flex:1 0 100%}
+  .catTabs button{font-size:13px;min-height:37px}
+  .catGrid,.catGrid:has(>.catPage:last-child:nth-child(-n+3)){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .catEdit{min-height:40px;font-size:12px}
+}
+@media(max-width:600px){
+  .catDialog{width:100%;height:96dvh}
+  .catDialog .dialogBody{padding:12px}
+  .viewerTools .flex:first-child{flex-wrap:wrap}
+}
+.catCurrent:not(:empty){display:flex;flex-wrap:wrap;gap:7px;margin:13px 0}
+.catCurrent button{display:inline-flex;min-height:32px;gap:9px;padding:5px 9px;background:var(--bg);font-size:13px;text-align:left}
+.catCurrent button:hover{background:var(--gold);color:#22221f}

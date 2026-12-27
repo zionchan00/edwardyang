@@ -12,6 +12,24 @@ When a work has separate printings, open it from the contents in your preferred 
 
 The reading view removes uncertainty marks and deleted text, incorporates insertions and reflows prose for the screen. Paragraphs and some word spacing are editorial. To see the source line endings, title variants and crossed-out text, enable **Aa → Show transcription marks**. Use **Review** to check the actual transcriptions against the photographed pages.
 
+## Find a source
+
+[Books](https://zionchan00.github.io/edwardyang/#books) and **Search** (press `/`) offer the same filters. Combine a book, material, subject, film and voice with text in English or Chinese. **Readings** groups printings and matching passages. **Pages** shows the individual source pages, including plates without text. Filtered Books links can be copied from the address bar. They refer to the published edition and carry your search terms. Personal edits stay on your device.
+
+- [Critics’ reviews](https://zionchan00.github.io/edwardyang/#books?type=review&voice=critics) combines **Reviews & criticism** with **Critics**. Change the voice to Edward Yang to find his writing on other filmmakers.
+- [Yi Yi storyboards](https://zionchan00.github.io/edwardyang/#books?type=storyboard&film=Yi+Yi&view=pages) opens the illustrated pages. Choose a thumbnail to inspect the scan or the title to read in context.
+- [Film rolls](https://zionchan00.github.io/edwardyang/#books/retro?q=film+rolls&view=pages) finds test frames on pages 102–103 and a notebook on page 108 of the retrospective. These are reproductions in the book. They do not establish whether original reels were exhibited.
+
+The catalog describes what readers can explore in a reading. A page can inherit a film, subject or voice from its reading. A tag is a lead for research. Check the original page before attributing a view or identifying an object.
+
+## Correct a grouping or share a connection
+
+1. Open **Books → Pages → Organize page**. You can also open the organizer from a scan or the review screen. If two pieces share a page, choose the section that belongs elsewhere.
+2. Choose an existing reading in this book or create a new one. Leave the range unchecked to move only the chosen section on this page. Check it to include the remaining pages in the same source section. A passage spanning pages stays with its first page. Moving it retains its other scan references.
+3. Correct the page tags or add your own keywords. A keyword is searchable across books, so it can connect recurring places, objects, people or motifs. Add a source or the reason behind the suggestion. Tags and notes apply to the current page only.
+4. Save. **Catalog changes** can undo the latest operation in this session. The organizer can restore one page to the published edition. On the website or in a file copy, changes stay in this browser. The local workshop uses the append-only review journal.
+5. In **Catalog changes**, select the pages you want to share and choose **Export selected**. The JSON file includes notes. Check them before sharing. **Review a file** previews each proposed change. Applying a selected page replaces its grouping, tags and note in the recipient’s copy. Conflicting pages require individual selection. There is no automatic upload. Use the [public suggestion form](https://github.com/zionchan00/edwardyang/issues/new?template=archive.md) for feedback or a proposal.
+
 ## Read locally
 
 Extract the full ZIP and open the top-level `index.html`. Keep the adjacent folders in place. On desktop, use **Books → Selected Writings → Contents** to read a text, **Scans** for the visual index, or **Selections** for translated excerpts with notes. Choose **Parallel** for both languages or **Text only** for uninterrupted reading. The 27 curated excerpts are independent drafts, each linked back to its place in the imported edition. Fifteen corresponding printings are paired at work level. Texts, boundaries, credits and crops can contain errors. Check the photographed pages before citing.
@@ -29,8 +47,8 @@ The [website](https://zionchan00.github.io/edwardyang/) and [reader download](ht
 Build from a clean source checkout after reviewing the current corrections in `archive_data/human_edits.jsonl`. The site includes the corrected text, approval states, crops and rotations. It omits the edit log, reviewer metadata, local databases and raw camera files.
 
 ```sh
-node --test archive/test_reading.cjs
-python3 -m unittest -v archive.test_archive test_launcher
+node --test archive/test_reading.cjs archive/test_organization.cjs
+python3 -m unittest -v archive.test_archive archive.test_catalog test_launcher
 python3 archive/server.py --site ../yang-site
 python3 -m http.server 3000 --bind 127.0.0.1 --directory ../yang-site
 ```
@@ -43,6 +61,12 @@ Use a new output directory each time. Check `http://127.0.0.1:3000/` for search,
 - **Direct reader** keeps a local journal when available. Use **Review → History & export → Export review log** before moving files or closing a tab without storage. Import the JSONL into a running workshop through its local API with `curl --data-binary @yang-proofreading.jsonl http://127.0.0.1:3000/api/import_edits`. Import only your own trusted file. Import appends all entries, including approvals. Later changes to the same field take precedence.
 - **Workshop** saves edits to `archive_data/human_edits.jsonl`. Back up this append-only file. Proof edits are independent of the 27 curated drafts. The workshop has no authentication. Keep it on loopback and check publication rights before sharing the books.
 - **Selected readings** use **Suggest an edit** to submit wording with a reason. Export those suggestions separately with **Export suggestions**. In the workshop or repository root run `python3 archive/server.py --import-edits yang-translation-edits.json`. Use `python3 archive/server.py --accept 12` or `--decline 12` with the actual suggestion number. Back up `archive/.local/reviews.sqlite`. Stale proposals must be revised against the current text. Bookmarks and reading position are browser-local.
+
+## Maintaining the catalog
+
+`data/materials.json` contains one entry per numbered reading. Direct scan references use the photograph number. Targets use a page ID or passage ID. `data/facets.json` defines tag keys, labels and search terms. `page_index.py` indexes the existing page, text and figure records at build time without opening scans. The same index covers each side of a photographed spread separately. Search loads the text index on demand. Changing metadata or moving a section never requires OCR or translation.
+
+To publish approved corrections, review a proposal in a clean copy of the reader. Apply only the selected pages and export those changes. Merge their `pages` entries into `data/catalog-edits.json` by `pid`, retaining other approved pages. Remove private notes before committing. The build reads only the approved assignments and tags from this file and excludes personal catalog entries from the public site. Keep the original page IDs and source work IDs. Check the resulting contents, affected readings, image links and searches before publishing.
 
 ## Maintenance
 

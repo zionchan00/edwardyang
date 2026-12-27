@@ -11,7 +11,9 @@ function readingId(id){
 }
 function preferredId(id){
   const key=readingId(id)
-  return session.mode==='zh'&&titles[key]?.pair?titles[key].pair:key
+  const pair=titles[key]?.pair
+  if(pair&&workById.get(pair)?.pages.length&&(session.mode==='zh'||!workById.get(key)?.pages.length))return pair
+  return key
 }
 const workById=new Map()
 for(const book of books){
@@ -29,8 +31,7 @@ for(const book of books){
     article.pages=[...new Set([...w.pages,...article.pages])]
   }
 }
-const works=books.flatMap(b=>b.contents)
-const readingCount=books.reduce((n,b)=>n+b.readings.length,0)
+let readingCount=books.reduce((n,b)=>n+b.readings.length,0)
 const bookFor=w=>books.find(b=>b.corpus===w?.book_id)
 const workTitle=id=>titles[canonicalId(id)]?.en||workById.get(id)?.title||'Untitled'
 const frameOf=pid=>Number(pid?.slice(4,8))
@@ -68,6 +69,7 @@ async function initEdition(){
     const init=await fromApi('init')
     Object.assign(humanEdits,init.human_edits)
   }
+  organization.apply()
   for(const i of books.flatMap(b=>b.images)){
     const rotation=humanEdits['frame:IMG_'+i]?.rotation_cw
     if(rotation!=null)session.angles[i]=((rotation-(baseAngles[i]||0)+360)%360)/90
@@ -94,7 +96,7 @@ async function saveEdits(entries){
   overlay(changes)
 }
 window.addEventListener('storage',ev=>{
-  if(portable&&ev.key===editKey&&ev.newValue){journal=JSON.parse(ev.newValue);overlay(journal)}
+  if(portable&&ev.key===editKey&&ev.newValue){journal=JSON.parse(ev.newValue);overlay(journal);organization.apply()}
 })
 function downloadLog(){
   const a=document.createElement('a')
@@ -155,7 +157,10 @@ function fromScan(ids){
     (full?`<div class="micro rule">From the book</div>${full}`:'')+
     (excerpts.length?'<div class="micro rule">Selected passages & notes</div>'+excerpts.map(r=>entry(r)).join(''):''))
 }
-async function readRecord(summary){
+function readRecord(summary){
+  return organization.record(summary,readSourceRecord)
+}
+async function readSourceRecord(summary){
   const load=id=>edition('work/'+id)
   if(!summary.headingId)return load(summary.work_id)
   const [lead,w]=await Promise.all([load(summary.headingId),load(summary.work_id)])
@@ -339,7 +344,7 @@ async function readFull(node,summary,target,scan){
   }
   const units=w.units.filter(u=>u.role!=='archive_hiatus')
   const raw=id=>units.find(u=>u.unit_id===id)
-  const plan=readingOrder[w.work_id]||{}
+  const plan=w.plan||readingOrder[w.work_id]||{}
   const requested=raw(target)||units.find(u=>u.provenance.some(p=>p.page_id===target))
   const variant=!!plan.variant?.includes(requested?.unit_id)
   // Links to a repeated source passage open the original without changing the
@@ -350,7 +355,8 @@ async function readFull(node,summary,target,scan){
   const repeated=opener&&['essay_title','part_title'].includes(opener.role)&&
     (key(opener.en_text)===key(ref?.en)||ref?.zh&&key(opener.zh_text)===key(ref.zh))
   const titleCount=w.titleCount||(repeated&&units.length>1?1:0)
-  const reading=composeReading(w.units.slice(titleCount),plan,variant)
+  let reading=composeReading(w.units.slice(titleCount),plan,variant)
+  if(!reading.length&&w.units.length)reading=w.units
   const body=()=>original?w.units:reading
   const find=id=>id&&body().find(u=>u.unit_id===id||u.provenance.some(p=>p.uid===id))
   const first=()=>body().find(u=>u.role!=='archive_hiatus')
@@ -371,6 +377,7 @@ async function readFull(node,summary,target,scan){
         <div class="passages"></div>
         ${!units.length?'<p class="spaced">This section contains images only.</p>':''}
         ${w.figures.length?`<details class="figures" ${units.length?'':'open'}><summary>${w.figures.length} illustration${w.figures.length>1?'s':''} · Open original scans</summary><div>${w.figures.map(cropFigure).join('')}</div></details>`:''}
+        ${catalog.related(w)}
         ${workConnections(w)}
         <div class="rule spaced">${next?workLink(next,null,'Next · '+workTitle(next.work_id)):link('books/'+b.id,'Back to contents')}</div>
       </div>
@@ -440,6 +447,7 @@ async function readFull(node,summary,target,scan){
         ${button('scan:'+i,'Browse '+icon('right',14))}</div></div>
       ${sourcePages(ps,part)}
       <div class="between">${link(proof,icon('pen',15)+' Review passage')}
+      ${button('organize:'+pid,'Organize page','inline')}
       <small>${uid?unitStatus(raw(uid)):''}</small>
       ${button('bookmarkWork',(saved(i)?'Saved':'Save scan')+icon(saved(i)?'marked':'bookmark',16))}</div>`
     session.reading={work:w.work_id,unit:uid}
@@ -594,7 +602,7 @@ async function acrossPages(q,book){
     if(book!=='all'&&w.book_id!==book)continue
     for(const [id,next] of plan.joins||[]){
       const a=continuationIndex.get(id),b=continuationIndex.get(next)
-      if(!a||!b)continue
+      if(!a||!b||organization.owner(wid,id)!==organization.owner(wid,next))continue
       const joinField=(lang,index)=>{
         const value=row=>cleanReadingText(humanEdits['trans:'+row[1]]?.[lang+'_text']||row[index])
         const left=value(a),right=value(b)
@@ -603,27 +611,40 @@ async function acrossPages(q,book){
       }
       const en=joinField('en',5),zh=joinField('zh',4)
       if(en.toLowerCase().includes(q)||zh.toLowerCase().includes(q)){
-        out.push({work_id:wid,unit_id:id,book_id:w.book_id,folio:a[3],page_id:a[2],
+        out.push({work_id:organization.owner(wid,id),unit_id:id,book_id:w.book_id,folio:a[3],page_id:a[2],
           zh_snippet:snippet(zh,q),en_snippet:snippet(en,q)})
       }
     }
   }
   return out
 }
-async function lookup(q,book='all',limit=60){
-  const out=q.length>1?await acrossPages(q,book):[]
-  if(!portable){
-    const params=new URLSearchParams({q,book,limit})
-    return out.concat((await fromApi('search?'+params)).results).slice(0,limit)
+// The catalog filters by reading after the text matches are known. Give it
+// the complete index, even if a common phrase occurs hundreds of times.
+let indexRows
+async function readingIndex(){
+  if(!indexRows){
+    const rows=portable?await localShard('search'):await fromApi('reading-index')
+    continuationIndex=new Map(rows.map(row=>[row[1],row]))
+    indexRows=rows.map(([wid,id,pid,page,zh,en])=>[wid,id,pid,page,cleanReadingText(zh),cleanReadingText(en)])
   }
-  const all=await localShard('search')
+  return indexRows
+}
+async function lookup(q,book='all',limit=Infinity){
+  const all=portable||!Number.isFinite(limit)?await readingIndex():null
+  const out=q.length>1?await acrossPages(q,book):[]
+  if(!all){
+    const params=new URLSearchParams({q,book,limit})
+    const {results}=await fromApi('search?'+params)
+    for(const hit of results)hit.work_id=organization.owner(hit.work_id,hit.unit_id)
+    return out.concat(results).slice(0,limit)
+  }
   for(const [wid,id,pid,page,zh,en] of all){
     const w=workById.get(wid)
     if(book!=='all'&&w.book_id!==book)continue
     const revised=humanEdits['trans:'+id]
-    const cn=cleanReadingText(revised?.zh_text||zh),eng=cleanReadingText(revised?.en_text||en)
+    const cn=revised?.zh_text?cleanReadingText(revised.zh_text):zh,eng=revised?.en_text?cleanReadingText(revised.en_text):en
     if(![cn,eng,pid].join(' ').toLowerCase().includes(q)&&String(page)!==q)continue
-    out.push({work_id:wid,unit_id:id,book_id:w.book_id,folio:page,page_id:pid,zh_snippet:snippet(cn,q),en_snippet:snippet(eng,q)})
+    out.push({work_id:organization.owner(wid,id),unit_id:id,book_id:w.book_id,folio:page,page_id:pid,zh_snippet:snippet(cn,q),en_snippet:snippet(eng,q)})
     if(out.length>=limit)break
   }
   return out
@@ -635,47 +656,6 @@ function resultLink(item,q){
   return link(workPath(item.work_id,item.unit_id),`<span class="micro">${esc(b.name)} · ${item.folio?'p. '+esc(item.folio):pageName(item.page_id)}</span>
     <strong>${esc(workTitle(item.work_id))}</strong>
     <p>${mark(item.en_snippet)}</p>${item.zh_snippet?.includes(q)?'<p class="chinese">'+mark(item.zh_snippet)+'</p>':''}`,'workResult')
-}
-function groupedResults(hits,q){
-  const groups=new Map()
-  for(const h of hits){
-    const id=readingId(h.work_id)
-    if(!groups.has(id))groups.set(id,[])
-    groups.get(id).push(h)
-  }
-  const rank=h=>{
-    const plan=readingOrder[h.work_id]
-    if(plan?.repeats?.includes(h.unit_id)||titles[h.work_id]?.alternateOf)return 3
-    if(plan?.variant?.includes(h.unit_id))return 2
-    return preferredId(h.work_id)===h.work_id?0:1
-  }
-  return Array.from(groups.values(),items=>{
-    const [top,...rest]=items.sort((a,b)=>rank(a)-rank(b))
-    return resultLink(top,q)+(rest.length?`<details class="otherHits"><summary>${rest.length} more ${rest.length===1?'match':'matches'} in this reading</summary>
-      ${rest.map(h=>resultLink(h,q)).join('')}</details>`:'')
-  }).join('')
-}
-let pendingSearch
-function searchEdition(q){
-  clearTimeout(pendingSearch)
-  const pane=$('#fullResults')
-  if(!pane||!q)return
-  const book=$('#searchBook')?.value||'all'
-  const titlesFound=works.filter(w=>{
-    if(book!=='all'&&w.book_id!==book)return false
-    const ref=titles[w.work_id],pair=titles[ref?.pair],lead=titles[w.headingId]
-    return [w.title,ref?.en,ref?.by,ref?.zh,pair?.zh,pair?.en,pair?.by,lead?.en,lead?.zh].join(' ').toLowerCase().includes(q)
-  })
-  const matching=titlesFound.map(w=>link(workPath(preferredId(w.work_id)),esc(workTitle(w.work_id))+' ↗','workLabel')).join('')
-  pane.innerHTML=(matching?'<div class="titleMatches">'+matching+'</div>':'')+'<p class="fine">Searching the books…</p>'
-  pendingSearch=setTimeout(async()=>{
-    try{
-      const hits=await lookup(q,book)
-      if(!pane.isConnected)return
-      pane.innerHTML=(matching?'<div class="titleMatches">'+matching+'</div>':'')+
-        `<p class="micro rule">${hits.length===60?'First 60':hits.length} text results</p>`+groupedResults(hits,q)
-    }catch(e){pane.textContent=e.message}
-  },120)
 }
 async function moreConnections(box,kind,key){
   const word=key.toLowerCase()
@@ -708,7 +688,7 @@ function reviewBanner(){
     const source=byPhoto(frameOf(pid))
     if(!source)return ''
     const route=type==='frame'?'books/'+source.id+'/scans':'proof/'+source.id+'/'+pid+(id.length>10?'/'+id:'')
-    const label=({trans:'Text correction',crop:'Source crop',unit_en_verified:'English',unit_zh_verified:'Mandarin',page_verified:'Page',block:'Transcription',frame:'Scan rotation'})[type]||type
+    const label=({catalog:'Catalog edit',trans:'Text correction',crop:'Source crop',unit_en_verified:'English',unit_zh_verified:'Mandarin',page_verified:'Page',block:'Transcription',frame:'Scan rotation'})[type]||type
     return link(route,`<span>${esc(label)}${e.verified===true?' approved':e.verified===false?' approval undone':''} · ${esc(id)}</span><small>${esc(source.name)} ↗</small>`,'between logRow')
   }).join('')
   return `<section class="reviewBanner">

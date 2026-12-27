@@ -1,0 +1,1244 @@
+{
+  "book1a_retrospective_2023_w01": {
+    "types": ["reference"],
+    "subjects": [],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book1a_retrospective_2023_w02": {
+    "types": ["essay", "review"],
+    "subjects": ["newwave", "city", "history", "art"],
+    "films": [],
+    "voices": ["critics"],
+    "targets": {"essay": "IMG_1747_S_b01", "review": "IMG_1752_S_b02"}
+  },
+  "book1a_retrospective_2023_w04": {
+    "types": ["diary", "photographs", "manuscript"],
+    "subjects": ["youth", "memory"],
+    "films": ["A Brighter Summer Day"],
+    "voices": ["yang", "editors"],
+    "targets": {
+      "diary": "IMG_1756_S_b02",
+      "photographs": "IMG_1755_S",
+      "manuscript": "IMG_1756_S"
+    },
+    "scans": [
+      {"frame": 1755, "title": "Yang in his youth, 1960s–70s", "types": ["photographs"]},
+      {"frame": 1756, "title": "Diary cover and September entry, 1964", "types": ["diary", "manuscript"]},
+      {"frame": 1757, "title": "October diary entries, 1964", "types": ["diary", "manuscript"]}
+    ]
+  },
+  "book1a_retrospective_2023_w05": {
+    "types": ["clipping", "manuscript", "diary", "script"],
+    "subjects": ["youth", "society", "history", "writing"],
+    "films": ["The Wiz Kid", "The Ambitious Youth", "The Years Without War", "A Brighter Summer Day"],
+    "voices": ["yang", "editors"],
+    "targets": {
+      "clipping": "IMG_1758_S",
+      "diary": "IMG_1759_S_b00",
+      "manuscript": "IMG_1760_S_b02",
+      "script": "IMG_1762_S_b00"
+    },
+    "scans": [
+      {"frame": 1758, "title": "The Daily on youth unemployment in Europe, 1980", "types": ["clipping"]},
+      {"frame": 1759, "title": "English diary from the United States, 1979–80", "types": ["diary", "manuscript"]},
+      {"frame": 1760, "title": "Handwritten story draft", "types": ["manuscript"], "film": "The Ambitious Youth"},
+      {"frame": 1761, "title": "Plot and character notes in English, 1979–80", "types": ["manuscript"], "film": "The Wiz Kid"},
+      {"frame": 1762, "title": "Step outline with a revised title, 1985", "types": ["manuscript", "script"], "film": "The Years Without War"},
+      {"frame": 1763, "title": "Step outline with dialogue notes, 1985", "types": ["manuscript", "script"], "film": "The Years Without War"}
+    ]
+  },
+  "book1a_retrospective_2023_w06": {
+    "types": ["filmguide"],
+    "subjects": ["youth", "relationships", "history"],
+    "films": ["A Brighter Summer Day"],
+    "voices": ["editors"]
+  },
+  "book1a_retrospective_2023_w07": {
+    "types": ["production", "manuscript", "photographs", "test", "poster"],
+    "subjects": ["camera", "editing", "directing"],
+    "films": ["A Brighter Summer Day"],
+    "voices": ["yang", "editors"],
+    "targets": {
+      "production": "IMG_1765_S",
+      "photographs": "IMG_1765_S",
+      "manuscript": "IMG_1769_S_b03"
+    },
+    "scans": [
+      {"frame": 1765, "title": "Black-and-white test footage stills, 1989–91", "types": ["test", "production", "photographs"], "film": "A Brighter Summer Day"},
+      {"frame": 1766, "title": "Color test footage stills, 1989–91", "types": ["test", "production", "photographs"], "film": "A Brighter Summer Day"},
+      {"frame": 1767, "title": "International poster, 1991", "types": ["poster"], "film": "A Brighter Summer Day"},
+      {"frame": 1768, "title": "Poster detail on the 1961 murder", "types": ["poster"], "film": "A Brighter Summer Day"},
+      {"frame": 1769, "aliases": "film reel film reels film rolls 膠卷 胶卷", "title": "Director’s notebook with Reel 18 timings, 1991", "types": ["manuscript", "production"], "film": "A Brighter Summer Day"}
+    ]
+  },
+  "book1a_retrospective_2023_w08": {
+    "types": ["clipping", "manuscript", "script", "production", "art", "photographs"],
+    "subjects": ["writing", "youth", "relationships", "design", "history"],
+    "films": ["A Brighter Summer Day"],
+    "voices": ["yang", "editors"],
+    "targets": {
+      "clipping": "IMG_1770_S",
+      "manuscript": "IMG_1772_S",
+      "script": "IMG_1774_S_b02",
+      "production": "IMG_1775_S",
+      "art": "IMG_1777_S"
+    },
+    "scans": [
+      {"frame": 1770, "title": "Newspaper report on the Guling Street murder, 1961", "types": ["clipping", "production"], "film": "A Brighter Summer Day"},
+      {"frame": 1771, "title": "Handwritten plot diagram and scene notes", "types": ["manuscript"], "film": "A Brighter Summer Day"},
+      {"frame": 1772, "title": "Chart linking events and scenes", "types": ["manuscript"], "film": "A Brighter Summer Day"},
+      {"frame": 1773, "title": "Notes on Si’r’s family and his love for Ming", "types": ["manuscript"], "film": "A Brighter Summer Day"},
+      {"frame": 1774, "title": "Si’r and Ming’s final exchange", "types": ["script", "manuscript"], "film": "A Brighter Summer Day"},
+      {"frame": 1775, "title": "Shooting schedule by scene and location", "types": ["production"], "film": "A Brighter Summer Day"},
+      {"frame": 1776, "title": "Costume and prop breakdown by scene", "types": ["production"], "film": "A Brighter Summer Day"},
+      {"frame": 1777, "title": "Costume sketches for the family and students, 1990", "types": ["art", "production"], "film": "A Brighter Summer Day"},
+      {"frame": 1778, "title": "Sketch of Honey’s winter navy uniform, 1990", "types": ["art", "production"], "film": "A Brighter Summer Day"},
+      {"frame": 1779, "title": "Pocket diary, license plates and other props", "types": ["production", "photographs"], "film": "A Brighter Summer Day"},
+      {"frame": 1780, "title": "Prop money, booklets and a hat", "types": ["production", "photographs"], "film": "A Brighter Summer Day"},
+      {"frame": 1782, "title": "Film props and Yang’s vinyl collection", "types": ["production", "photographs"], "film": "A Brighter Summer Day"}
+    ]
+  },
+  "book1a_retrospective_2023_w10": {
+    "types": ["manuscript", "script", "art", "production", "photographs", "poster", "storyboard"],
+    "subjects": ["city", "relationships", "writing", "directing", "newwave"],
+    "films": ["In Our Time", "That Day, on the Beach", "Taipei Story", "The Terrorizers", "Summer in the City", "On Faith and Suspicion"],
+    "voices": ["yang", "editors"],
+    "targets": {
+      "manuscript": "IMG_1787_S_b03",
+      "script": "IMG_1788_S_b04",
+      "art": "IMG_1795_S",
+      "production": "IMG_1804_S",
+      "photographs": "IMG_1789_S"
+    },
+    "scans": [
+      {"frame": 1784, "title": "Film stills from three portraits of Taipei, 1982–85", "types": ["photographs"]},
+      {"frame": 1787, "title": "The Girl step outline, 1982", "types": ["manuscript", "script"], "film": "In Our Time"},
+      {"frame": 1788, "title": "Opening scene breakdown for Expectation, 1982", "types": ["manuscript", "production"], "film": "In Our Time"},
+      {"frame": 1789, "title": "Production stills, 1983", "types": ["production", "photographs"], "film": "That Day, on the Beach"},
+      {"frame": 1790, "title": "Taiwanese poster, 1983", "types": ["poster"], "film": "That Day, on the Beach"},
+      {"frame": 1791, "title": "Director’s notebook on the last line", "types": ["manuscript"], "film": "That Day, on the Beach"},
+      {"frame": 1792, "title": "Early English outline and café scene notes", "types": ["manuscript", "script"], "film": "That Day, on the Beach"},
+      {"frame": 1793, "title": "Revisions to the script synopsis, 1983", "types": ["manuscript", "script"], "film": "That Day, on the Beach"},
+      {"frame": 1794, "title": "Notes on structural problems and dialogue", "types": ["manuscript", "script"], "film": "That Day, on the Beach"},
+      {"frame": 1795, "title": "Hand-drawn storyboard for scene 71-1, 1983", "types": ["storyboard", "art", "production"], "film": "That Day, on the Beach"},
+      {"frame": 1796, "title": "Notes on Jiali’s marriage", "types": ["manuscript"], "film": "That Day, on the Beach"},
+      {"frame": 1797, "title": "Step outline, 1984", "types": ["manuscript", "script"], "film": "Summer in the City"},
+      {"frame": 1798, "title": "Screenplay opening and dedication, 1984", "types": ["script", "manuscript"], "film": "Summer in the City"},
+      {"frame": 1801, "title": "Work notebook on modern emotions, 1984", "types": ["manuscript"], "film": "On Faith and Suspicion"},
+      {"frame": 1802, "title": "Handwritten shooting plan, 1984", "types": ["manuscript", "production"], "film": "On Faith and Suspicion"},
+      {"frame": 1803, "title": "Taiwanese poster, 1986", "types": ["poster"], "film": "The Terrorizers"},
+      {"frame": 1804, "title": "Production schedule and scene list, 1986", "types": ["production"], "film": "The Terrorizers"},
+      {"frame": 1805, "title": "Black-and-white production stills, 1986", "types": ["production", "photographs"], "film": "The Terrorizers"},
+      {"frame": 1806, "title": "Step outline and dialogue script, 1986", "types": ["script", "manuscript"], "film": "The Terrorizers"},
+      {"frame": 1807, "title": "Crew on location, 1986", "types": ["production", "photographs"], "film": "The Terrorizers"}
+    ]
+  },
+  "book1a_retrospective_2023_w12": {
+    "types": ["letter", "diary", "photographs", "manuscript", "production"],
+    "subjects": ["sound", "writing", "art"],
+    "films": ["That Day, on the Beach", "A Confucian Confusion", "Aguirre, the Wrath of God"],
+    "voices": ["yang", "collaborators", "editors"],
+    "targets": {
+      "letter": "IMG_1813_S_b01",
+      "diary": "IMG_1812_S_b01",
+      "photographs": "IMG_1809_S",
+      "manuscript": "IMG_1812_S"
+    },
+    "scans": [
+      {"frame": 1809, "title": "Yang with Herzog and the Of Walking in Ice cassette", "types": ["photographs"]},
+      {"frame": 1812, "title": "English diary on Herzog and art, 1980", "types": ["diary", "manuscript"]},
+      {"frame": 1813, "title": "Letters between Yang and Herzog, 1995 and 1998", "types": ["letter"]},
+      {"frame": 1814, "title": "Don’t Look Into My Eyes That Way video stills, 1992", "types": ["photographs", "production"]},
+      {"frame": 1815, "title": "Antonio Lee’s lyrics and sheet music, 1994", "types": ["production", "manuscript"], "film": "A Confucian Confusion"}
+    ]
+  },
+  "book1a_retrospective_2023_w14": {
+    "types": ["script", "manuscript", "art", "photographs", "filmguide", "production"],
+    "subjects": ["acting", "directing", "writing", "art"],
+    "films": ["A Confucian Confusion"],
+    "voices": ["yang", "editors"],
+    "targets": {
+      "script": "IMG_1820_S_b00",
+      "manuscript": "IMG_1821_S_b00",
+      "art": "IMG_1817_S",
+      "photographs": "IMG_1822_S",
+      "filmguide": "IMG_1823_S"
+    },
+    "scans": [
+      {"frame": 1817, "title": "Yang’s Woody Allen comic, 1990s", "types": ["art"]},
+      {"frame": 1818, "title": "Yang’s personal library", "types": ["photographs"]},
+      {"frame": 1820, "title": "Likely Consequence first draft, 1992", "types": ["script", "manuscript"]},
+      {"frame": 1821, "title": "Notes on staging Likely Consequence, 1992", "types": ["manuscript", "production"]},
+      {"frame": 1822, "title": "Growing Up Season performance stills, 1993", "types": ["photographs", "production"]}
+    ]
+  },
+  "book1a_retrospective_2023_w15": {
+    "types": ["filmguide", "script", "manuscript", "art", "production", "photographs", "letter", "poster", "storyboard"],
+    "subjects": ["writing", "acting", "design", "relationships"],
+    "films": ["A Confucian Confusion", "Mahjong"],
+    "voices": ["yang", "editors"],
+    "targets": {
+      "filmguide": "IMG_1824_S",
+      "script": "IMG_1828_S_b00",
+      "manuscript": "IMG_1828_S_b02",
+      "art": "IMG_1839_S",
+      "production": "IMG_1840_S",
+      "photographs": "IMG_1834_S",
+      "letter": "IMG_1827_S_b01"
+    },
+    "scans": [
+      {"frame": 1825, "title": "French poster, 1994", "types": ["poster"], "film": "A Confucian Confusion"},
+      {"frame": 1826, "title": "Japanese poster, 1995", "types": ["poster"], "film": "A Confucian Confusion"},
+      {"frame": 1827, "title": "Letter to the crew and scene 13 dialogue", "types": ["letter", "script"], "film": "A Confucian Confusion"},
+      {"frame": 1828, "title": "Screenplay page and notebook, 1993", "types": ["script", "manuscript"], "film": "A Confucian Confusion"},
+      {"frame": 1829, "title": "Birdy’s studio set, 1994", "types": ["photographs", "production"], "film": "A Confucian Confusion"},
+      {"frame": 1830, "title": "Illustrated character relationship chart, 1993", "types": ["art", "manuscript"], "film": "A Confucian Confusion"},
+      {"frame": 1831, "title": "Character profiles and sketches, 1993", "types": ["art", "manuscript"], "film": "A Confucian Confusion"},
+      {"frame": 1832, "title": "Full-length character drawings, 1993", "types": ["art"], "film": "A Confucian Confusion"},
+      {"frame": 1833, "title": "Character portraits in color, 1993", "types": ["art"], "film": "A Confucian Confusion"},
+      {"frame": 1834, "title": "Production stills, 1994", "types": ["photographs", "production"], "film": "A Confucian Confusion"},
+      {"frame": 1835, "title": "Film stills, 1996", "types": ["photographs"], "film": "Mahjong"},
+      {"frame": 1837, "title": "Taiwanese poster, 1996", "types": ["poster"], "film": "Mahjong"},
+      {"frame": 1839, "title": "Hand-drawn storyboard with English dialogue, 1995", "types": ["storyboard", "art", "production"], "film": "Mahjong"},
+      {"frame": 1840, "title": "Production still and annotated props, 1995", "types": ["production", "photographs"], "film": "Mahjong"}
+    ]
+  },
+  "book1a_retrospective_2023_w16": {
+    "types": ["filmguide"],
+    "subjects": ["society", "acting"],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book1a_retrospective_2023_w17": {
+    "types": ["script", "manuscript", "photographs", "art", "letter", "production"],
+    "subjects": ["writing", "society", "directing", "art"],
+    "films": [],
+    "voices": ["yang", "editors"],
+    "targets": {
+      "script": "IMG_1843_S_b00",
+      "manuscript": "IMG_1843_S_b02",
+      "photographs": "IMG_1842_S",
+      "art": "IMG_1846_S",
+      "letter": "IMG_1847_S_b00"
+    },
+    "scans": [
+      {"frame": 1842, "title": "Brother Nine and Old Seven performance stills, 1997", "types": ["photographs", "production"]},
+      {"frame": 1843, "title": "Brother Nine and Old Seven script and notes, 1997", "types": ["script", "manuscript"]},
+      {"frame": 1844, "title": "Brother Nine and Old Seven dialogue revisions, 1997", "types": ["script", "manuscript"]},
+      {"frame": 1845, "title": "King Lear lighting and sound cues, 2000", "types": ["manuscript", "production"]},
+      {"frame": 1846, "title": "Taiwan Spirit satirical cartoon, 1996", "types": ["art"]},
+      {"frame": 1847, "title": "Fax to The Journalist and article draft, 1997", "types": ["letter", "manuscript"]}
+    ]
+  },
+  "book1a_retrospective_2023_w19": {
+    "types": ["art", "manuscript", "production", "photographs", "essay", "reference", "poster", "script", "storyboard"],
+    "subjects": ["animation", "art", "design", "technology", "family"],
+    "films": ["Yi Yi", "The Wind", "Little Friend"],
+    "voices": ["yang", "editors"],
+    "targets": {
+      "art": "IMG_1862_S",
+      "manuscript": "IMG_1861_S",
+      "production": "IMG_1866_S",
+      "photographs": "IMG_1849_S"
+    },
+    "scans": [
+      {"frame": 1849, "title": "Family portrait stills, 1999–2000", "types": ["photographs"], "film": "Yi Yi"},
+      {"frame": 1850, "title": "Essay draft on Tezuka and Astro Boy alarm clock", "types": ["essay", "manuscript", "photographs"]},
+      {"frame": 1851, "title": "First issue of Sunday Comics, 1989", "types": ["art", "reference"]},
+      {"frame": 1852, "title": "Osamu Tezuka’s Phoenix calendar, 1995", "types": ["art"]},
+      {"frame": 1854, "title": "Yang’s World War II comics, pages 1–4, c. 1965–70", "types": ["art"]},
+      {"frame": 1855, "title": "Yang’s World War II comics, pages 5–8, c. 1965–70", "types": ["art"]},
+      {"frame": 1857, "title": "Miluku office and Yang’s staff badge, 2001", "types": ["photographs"]},
+      {"frame": 1858, "title": "Miluku animation character sketches, 2000–02", "types": ["art", "production"]},
+      {"frame": 1859, "title": "Japanese poster, 2000", "types": ["poster"], "film": "Yi Yi"},
+      {"frame": 1860, "title": "Year of the Dragon, Year of Man English synopsis, 1998", "types": ["manuscript"], "film": "Yi Yi"},
+      {"frame": 1861, "title": "Astro Boy script cover and NJ’s relationship chart", "types": ["script", "manuscript", "art"], "film": "Yi Yi"},
+      {"frame": 1862, "title": "City gate storyboard and panoramic illustration", "types": ["storyboard", "art", "production"], "film": "The Wind"},
+      {"frame": 1863, "title": "Panoramic city illustration, detail", "types": ["art"], "film": "The Wind"},
+      {"frame": 1865, "title": "Promotional box and illustration draft", "types": ["art", "production"], "film": "The Wind"},
+      {"frame": 1866, "title": "Color character designs, 2002–03", "types": ["art", "production"], "film": "The Wind"},
+      {"frame": 1867, "title": "Costume and character studies in color", "types": ["art", "production"], "film": "The Wind"},
+      {"frame": 1868, "title": "Sketches of Ami at different ages, 2003–07", "types": ["art"], "film": "Little Friend"},
+      {"frame": 1869, "title": "Ami and her mastiff, 2003–07", "types": ["art"], "film": "Little Friend"}
+    ]
+  },
+  "book1a_retrospective_2023_w21": {
+    "types": ["manuscript", "script", "letter", "production", "clipping", "essay"],
+    "subjects": ["writing", "directing", "industry", "technology"],
+    "films": ["The Assassination", "The Quelling of the Demons", "Thinking of You", "Fragrance"],
+    "voices": ["yang", "editors"],
+    "targets": {
+      "manuscript": "IMG_1874_S_b00",
+      "script": "IMG_1885_S_b00",
+      "letter": "IMG_1880_S_b00",
+      "production": "IMG_1887_S_b00",
+      "clipping": "IMG_1882_S"
+    },
+    "scans": [
+      {"frame": 1873, "title": "Architecture and Me lecture outline, 1991–93", "types": ["manuscript"]},
+      {"frame": 1874, "title": "Twenty Talks by Director Yang lecture notes, 1991–93", "types": ["manuscript"]},
+      {"frame": 1875, "title": "Fax on technology and humanity, 2001", "types": ["letter", "manuscript"]},
+      {"frame": 1876, "title": "New Cinema industrial development report, 1990", "types": ["manuscript"]},
+      {"frame": 1877, "title": "Correspondence with Positif editor Hubert Niogret", "types": ["letter"]},
+      {"frame": 1878, "title": "Yang’s article on directors and actors in Positif", "types": ["clipping", "essay"]},
+      {"frame": 1879, "title": "Positif and Sight and Sound covers", "types": ["clipping"]},
+      {"frame": 1880, "title": "Fax to Sight and Sound editor Philip Dodd, 1994", "types": ["letter"]},
+      {"frame": 1881, "title": "International magazine covers", "types": ["clipping"]},
+      {"frame": 1882, "title": "Magazine and newspaper coverage, 1991–2000", "types": ["clipping"]},
+      {"frame": 1883, "title": "Checklist of scripts and unmade films, 1980s", "types": ["manuscript"]},
+      {"frame": 1884, "title": "Two Urban Women story synopsis, 1986", "types": ["manuscript"]},
+      {"frame": 1885, "title": "Advertising agency opening scene, 1989", "types": ["script"], "film": "Thinking of You"},
+      {"frame": 1886, "title": "Screenplay title page and writing credits", "types": ["script"], "film": "Thinking of You"},
+      {"frame": 1887, "title": "Film proposal and story outline, 1990", "types": ["manuscript"], "film": "The Quelling of the Demons"},
+      {"frame": 1888, "title": "Proposal for a Japanese release, 1990", "types": ["manuscript"], "film": "The Quelling of the Demons"},
+      {"frame": 1889, "title": "The Stunt script concept, 1993", "types": ["manuscript"]},
+      {"frame": 1890, "title": "The Green Island Serenade story concept", "types": ["manuscript"]},
+      {"frame": 1894, "title": "Little Soldiers — Kinmen Stories concept, 1993", "types": ["manuscript"]},
+      {"frame": 1895, "title": "Little Five and Jack character notes", "types": ["manuscript"]},
+      {"frame": 1896, "title": "Buddy television series proposal, 1994", "types": ["manuscript"]},
+      {"frame": 1897, "title": "Buddy character descriptions, 1994", "types": ["manuscript"]},
+      {"frame": 1898, "title": "Fly! story synopsis", "types": ["manuscript"]},
+      {"frame": 1899, "title": "Baby film proposal, 1998", "types": ["manuscript"]},
+      {"frame": 1901, "title": "Screenplay prologue in Sanchong, 1998", "types": ["script"], "film": "Fragrance"},
+      {"frame": 1902, "title": "English screenplay opening in wartime Hong Kong, 2001", "types": ["script"], "film": "The Assassination"},
+      {"frame": 1903, "title": "Early proposal and 2001 treatment", "types": ["manuscript", "script"], "film": "The Assassination"}
+    ]
+  },
+  "book1a_retrospective_2023_w22": {
+    "types": ["timeline"],
+    "subjects": ["history"],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book1b_selected_writings_w01": {
+    "types": ["reference"],
+    "subjects": [],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book1b_selected_writings_w02": {
+    "types": ["reference"],
+    "subjects": [],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book1b_selected_writings_w04": {
+    "types": ["diary", "manuscript"],
+    "subjects": ["art", "writing", "society"],
+    "films": ["La Soufrière"],
+    "voices": ["yang"],
+    "targets": {"manuscript": "IMG_1970_S"},
+    "scans": [
+      {"frame": 1970, "title": "Typed diary on Herzog and artistic commitment", "types": ["diary", "manuscript"], "film": "La Soufrière"},
+      {"frame": 1968, "title": "Diary typescript on American news coverage", "types": ["diary", "manuscript"]},
+      {"frame": 1963, "title": "Diary typescript on the impulse to write", "types": ["diary", "manuscript"]}
+    ]
+  },
+  "book1b_selected_writings_w05": {
+    "types": ["essay", "review", "manuscript"],
+    "subjects": ["directing", "writing", "acting", "relationships"],
+    "films": ["The Green Ray"],
+    "voices": ["yang"],
+    "targets": {"manuscript": "IMG_1960_S"},
+    "scans": [
+      {"frame": 1960, "title": "Handwritten draft on Éric Rohmer, c. 1987", "types": ["manuscript", "review"], "film": "The Green Ray"}
+    ]
+  },
+  "book1b_selected_writings_w07": {
+    "types": ["essay", "manuscript"],
+    "subjects": ["industry", "society"],
+    "films": [],
+    "voices": ["yang"],
+    "targets": {"manuscript": "IMG_1956_S"},
+    "scans": [
+      {"frame": 1956, "title": "Manuscript on cultural policy and censorship, 1988", "types": ["manuscript"]}
+    ]
+  },
+  "book1b_selected_writings_w08": {
+    "types": ["essay", "manuscript"],
+    "subjects": ["industry"],
+    "films": [],
+    "voices": ["yang"],
+    "targets": {"manuscript": "IMG_1953_S"},
+    "scans": [
+      {"frame": 1953, "title": "Handwritten foreword on Taiwanese cinema abroad, 1989", "types": ["manuscript"]}
+    ]
+  },
+  "book1b_selected_writings_w09": {
+    "types": ["memoir", "essay"],
+    "subjects": ["memory", "youth", "family", "art"],
+    "films": [],
+    "voices": ["yang"]
+  },
+  "book1b_selected_writings_w11": {
+    "types": ["manuscript"],
+    "subjects": ["industry"],
+    "films": [],
+    "voices": ["yang"],
+    "targets": {"manuscript": "IMG_1944_S"},
+    "scans": [
+      {"frame": 1944, "title": "Handwritten statement for Edward Yang Films, 1990", "types": ["manuscript"]}
+    ]
+  },
+  "book1b_selected_writings_w13": {
+    "types": ["manuscript", "essay"],
+    "subjects": ["design", "city", "directing", "industry", "technology"],
+    "films": [],
+    "voices": ["yang"],
+    "targets": {"manuscript": "IMG_1942_S"},
+    "scans": [
+      {"frame": 1942, "title": "Notes on film and architecture, c. 1991–93", "types": ["manuscript"]}
+    ]
+  },
+  "book1b_selected_writings_w14": {
+    "types": ["essay", "manuscript"],
+    "subjects": ["acting", "directing"],
+    "films": [],
+    "voices": ["yang"],
+    "targets": {"manuscript": "IMG_1937_S"},
+    "scans": [
+      {"frame": 1937, "title": "Handwritten reflections on staging What If, 1992", "types": ["manuscript"]}
+    ]
+  },
+  "book1b_selected_writings_w15": {
+    "types": ["essay", "manuscript"],
+    "subjects": ["art", "society", "memory"],
+    "films": [],
+    "voices": ["yang"],
+    "targets": {"manuscript": "IMG_1934_S"},
+    "scans": [
+      {"frame": 1934, "title": "Manuscript on creativity in Tezuka’s manga, 1993", "types": ["manuscript"]}
+    ]
+  },
+  "book1b_selected_writings_w17": {
+    "types": ["letter", "manuscript"],
+    "subjects": ["directing", "acting", "industry"],
+    "films": ["A Confucian Confusion"],
+    "voices": ["yang"],
+    "targets": {"manuscript": "IMG_1930_S"},
+    "scans": [
+      {"frame": 1930, "title": "Handwritten letter to the crew, 1993", "types": ["letter", "manuscript"], "film": "A Confucian Confusion"}
+    ]
+  },
+  "book1b_selected_writings_w19": {
+    "types": ["essay", "manuscript"],
+    "subjects": ["acting", "directing", "memory"],
+    "films": ["A Confucian Confusion", "Aguirre, the Wrath of God"],
+    "voices": ["yang"],
+    "targets": {"manuscript": "IMG_1927_S"},
+    "scans": [
+      {"frame": 1927, "title": "English typescript on film, directors and actors, 1994", "types": ["manuscript"]},
+      {"frame": 1926, "title": "Typescript comparing actors to team players, 1994", "types": ["manuscript"]}
+    ]
+  },
+  "book1b_selected_writings_w20": {
+    "types": ["essay"],
+    "subjects": ["writing", "technology", "industry"],
+    "films": [],
+    "voices": ["yang"]
+  },
+  "book1b_selected_writings_w21": {
+    "types": ["essay", "art"],
+    "subjects": ["art", "society"],
+    "films": [],
+    "voices": ["yang"],
+    "targets": {"art": "IMG_1918_S"},
+    "scans": [
+      {"frame": 1918, "title": "Taiwan Spirit cartoon, 1996", "types": ["art"]}
+    ]
+  },
+  "book1b_selected_writings_w23": {
+    "types": ["essay", "manuscript"],
+    "subjects": ["industry"],
+    "films": [],
+    "voices": ["yang"],
+    "targets": {"manuscript": "IMG_1916_S"},
+    "scans": [
+      {"frame": 1916, "title": "Draft of a joke about Taiwan’s film industry, 1997", "types": ["manuscript"]}
+    ]
+  },
+  "book2_singapore_yellow_2011_w01": {
+    "types": ["reference"],
+    "subjects": [],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book2_singapore_yellow_2011_w02": {
+    "types": ["photographs", "production"],
+    "subjects": ["directing"],
+    "films": ["Yi Yi", "That Day, on the Beach"],
+    "voices": ["editors"],
+    "scans": [
+      {"frame": 1975, "title": "Two film sets, with Sylvia Chang in the lower photograph", "types": ["photographs", "production"]}
+    ]
+  },
+  "book2_singapore_yellow_2011_w03": {
+    "types": ["program", "preface"],
+    "subjects": ["newwave", "history"],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book2_singapore_yellow_2011_w04": {
+    "types": ["reference"],
+    "subjects": [],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book2_singapore_yellow_2011_w05": {
+    "types": ["reference"],
+    "subjects": [],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book2_singapore_yellow_2011_w06": {
+    "types": ["interview", "photographs", "art"],
+    "subjects": ["relationships", "family", "directing", "memory"],
+    "films": ["Yi Yi", "The Wind"],
+    "voices": ["collaborators"],
+    "scans": [
+      {"frame": 1983, "title": "Animation still and Yang with Jackie Chan, 2002–05", "types": ["photographs", "art"], "film": "The Wind"}
+    ]
+  },
+  "book2_singapore_yellow_2011_w08": {
+    "types": ["interview", "photographs", "production"],
+    "subjects": ["sound", "technology", "directing", "newwave"],
+    "films": ["In Our Time", "The Winter of 1905", "A Brighter Summer Day"],
+    "voices": ["collaborators"],
+    "scans": [
+      {"frame": 1991, "title": "Yang with Du Tuu-chih and a photograph from the set", "types": ["photographs", "production"], "film": "A Brighter Summer Day"}
+    ]
+  },
+  "book2_singapore_yellow_2011_w10": {
+    "types": ["interview", "photographs", "production"],
+    "subjects": ["editing", "directing", "industry", "animation"],
+    "films": ["A Brighter Summer Day", "Yi Yi", "A Confucian Confusion", "Mahjong", "The Wind"],
+    "voices": ["collaborators"],
+    "scans": [
+      {"frame": 2009, "title": "Yang directing Lisa Yang and Chang Chen", "types": ["photographs", "production"], "film": "A Brighter Summer Day"}
+    ]
+  },
+  "book2_singapore_yellow_2011_w12": {
+    "types": ["interview", "photographs", "production"],
+    "subjects": ["camera", "directing", "memory"],
+    "films": ["A Brighter Summer Day"],
+    "voices": ["collaborators"],
+    "scans": [
+      {"frame": 2028, "title": "Yang at the monitor and on set with Lisa Yang", "types": ["photographs", "production"], "film": "A Brighter Summer Day"}
+    ]
+  },
+  "book2_singapore_yellow_2011_w14": {
+    "types": ["interview", "photographs"],
+    "subjects": ["directing", "acting", "camera"],
+    "films": ["Mahjong"],
+    "voices": ["collaborators"],
+    "scans": [
+      {"frame": 2038, "title": "Two black-and-white film stills", "types": ["photographs"], "film": "Mahjong"}
+    ]
+  },
+  "book2_singapore_yellow_2011_w16": {
+    "types": ["interview", "photographs"],
+    "subjects": ["directing", "acting", "industry", "animation"],
+    "films": ["A Confucian Confusion", "Yi Yi"],
+    "voices": ["collaborators"],
+    "scans": [
+      {"frame": 2050, "title": "Yang visits Chen Yi-wen in 1998, with a film still below", "types": ["photographs"], "film": "Yi Yi"}
+    ]
+  },
+  "book2_singapore_yellow_2011_w18": {
+    "types": ["interview", "photographs", "production"],
+    "subjects": ["acting", "directing", "writing"],
+    "films": ["A Brighter Summer Day", "A Confucian Confusion", "Yi Yi"],
+    "voices": ["collaborators"],
+    "scans": [
+      {"frame": 2060, "title": "Chiang Hsiu-chiung and Yang on two film sets", "types": ["photographs", "production"]}
+    ]
+  },
+  "book2_singapore_yellow_2011_w20": {
+    "types": ["program"],
+    "subjects": [],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book2_singapore_yellow_2011_w21": {
+    "types": ["filmguide"],
+    "subjects": ["history", "writing"],
+    "films": ["The Winter of 1905"],
+    "voices": ["editors"]
+  },
+  "book2_singapore_yellow_2011_w22": {
+    "types": ["filmguide"],
+    "subjects": ["newwave", "youth", "family", "relationships"],
+    "films": ["In Our Time", "That Day, on the Beach"],
+    "voices": ["editors"]
+  },
+  "book2_singapore_yellow_2011_w23": {
+    "types": ["filmguide"],
+    "subjects": ["city", "memory", "relationships"],
+    "films": ["Taipei Story"],
+    "voices": ["editors"]
+  },
+  "book2_singapore_yellow_2011_w25": {
+    "types": ["filmguide"],
+    "subjects": ["city", "society", "relationships"],
+    "films": ["The Terrorizers"],
+    "voices": ["editors"]
+  },
+  "book2_singapore_yellow_2011_w26": {
+    "types": ["filmguide"],
+    "subjects": ["youth", "family", "history", "society"],
+    "films": ["A Brighter Summer Day"],
+    "voices": ["editors"]
+  },
+  "book2_singapore_yellow_2011_w27": {
+    "types": ["filmguide"],
+    "subjects": ["city", "society", "relationships", "art"],
+    "films": ["A Confucian Confusion"],
+    "voices": ["editors"]
+  },
+  "book2_singapore_yellow_2011_w28": {
+    "types": ["filmguide"],
+    "subjects": ["memory", "newwave"],
+    "films": ["Farewell, Edward Yang"],
+    "voices": ["editors"]
+  },
+  "book2_singapore_yellow_2011_w30": {
+    "types": ["filmguide"],
+    "subjects": ["animation", "art"],
+    "films": ["The Wind"],
+    "voices": ["editors"]
+  },
+  "book2_singapore_yellow_2011_w32": {
+    "types": ["filmguide", "memoir"],
+    "subjects": ["memory", "directing"],
+    "films": ["Yi Yi: One on One with Edward Yang", "Yi Yi"],
+    "voices": ["collaborators", "editors"],
+    "targets": {"memoir": "IMG_2097_S_b00"}
+  },
+  "book2_singapore_yellow_2011_w34": {
+    "types": ["program"],
+    "subjects": ["memory", "relationships"],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book2_singapore_yellow_2011_w35": {
+    "types": ["memoir", "photographs", "production"],
+    "subjects": ["newwave", "industry", "memory", "directing"],
+    "films": ["In Our Time", "The Terrorizers", "A Brighter Summer Day", "That Day, on the Beach"],
+    "voices": ["collaborators"],
+    "scans": [
+      {"frame": 2111, "title": "Singapore interview and Yang on set with Christopher Doyle", "types": ["photographs", "production"], "film": "That Day, on the Beach"}
+    ]
+  },
+  "book2_singapore_yellow_2011_w38": {
+    "types": ["review", "photographs"],
+    "subjects": ["youth", "family", "relationships"],
+    "films": ["In Our Time", "A Brighter Summer Day", "Yi Yi"],
+    "voices": ["critics"],
+    "scans": [
+      {"frame": 2125, "title": "Paired stills from In Our Time and A Brighter Summer Day", "types": ["photographs"]}
+    ]
+  },
+  "book2_singapore_yellow_2011_w40": {
+    "types": ["review", "photographs"],
+    "subjects": ["city", "society", "camera", "design", "family"],
+    "films": ["The Terrorizers", "Yi Yi"],
+    "voices": ["critics"],
+    "scans": [
+      {"frame": 2135, "title": "Window views in Yi Yi and The Terrorizers", "types": ["photographs"]}
+    ]
+  },
+  "book2_singapore_yellow_2011_w42": {
+    "types": ["review", "photographs"],
+    "subjects": ["relationships", "family", "society"],
+    "films": ["That Day, on the Beach", "In Our Time", "A Brighter Summer Day", "Yi Yi"],
+    "voices": ["critics"],
+    "scans": [
+      {"frame": 2146, "title": "Paired stills from In Our Time and That Day, on the Beach", "types": ["photographs"]}
+    ]
+  },
+  "book2_singapore_yellow_2011_w44": {
+    "types": ["review", "photographs"],
+    "subjects": ["society", "relationships", "youth"],
+    "films": ["A Brighter Summer Day", "That Day, on the Beach", "Taipei Story", "The Terrorizers", "A Confucian Confusion", "Mahjong", "Yi Yi"],
+    "voices": ["critics"],
+    "scans": [
+      {"frame": 2158, "title": "A confrontation at school and a walk by the sea", "types": ["photographs"]}
+    ]
+  },
+  "book2_singapore_yellow_2011_w46": {
+    "types": ["reference"],
+    "subjects": [],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book3_hkiff_one_and_only_w01": {
+    "types": ["reference"],
+    "subjects": [],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book3_hkiff_one_and_only_w02": {
+    "types": ["reference", "art"],
+    "subjects": [],
+    "films": [],
+    "voices": ["editors"],
+    "scans": [
+      {"frame": 2168, "title": "Title page with a cartoon and gift inscription", "types": ["art", "reference"]}
+    ]
+  },
+  "book3_hkiff_one_and_only_w03": {
+    "types": ["reference"],
+    "subjects": [],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book3_hkiff_one_and_only_w04": {
+    "types": ["reference"],
+    "subjects": [],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book3_hkiff_one_and_only_w05": {
+    "types": ["preface"],
+    "subjects": ["memory", "newwave", "history"],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book3_hkiff_one_and_only_w08": {
+    "types": ["memoir"],
+    "subjects": ["memory"],
+    "films": ["Taipei Story", "A Brighter Summer Day", "Yi Yi"],
+    "voices": ["critics"]
+  },
+  "book3_hkiff_one_and_only_w09": {
+    "types": ["review"],
+    "subjects": ["city", "society", "design", "youth", "newwave"],
+    "films": ["In Our Time", "That Day, on the Beach", "Taipei Story", "The Terrorizers", "A Brighter Summer Day", "A Confucian Confusion", "Mahjong", "Yi Yi"],
+    "voices": ["critics"]
+  },
+  "book3_hkiff_one_and_only_w13": {
+    "types": ["interview", "memoir", "photographs"],
+    "subjects": ["directing", "writing", "industry", "newwave", "youth", "memory"],
+    "films": ["The Winter of 1905", "Eleven Women: Floating Weeds", "In Our Time", "That Day, on the Beach", "Taipei Story", "The Terrorizers", "A Brighter Summer Day", "A Confucian Confusion", "Mahjong", "Yi Yi"],
+    "voices": ["yang", "collaborators"],
+    "targets": {"memoir": "IMG_2208_S_b12"},
+    "scans": [
+      {"frame": 2206, "title": "Yang as a child", "types": ["photographs"]},
+      {"frame": 2209, "title": "First day of shooting", "types": ["photographs"], "film": "A Brighter Summer Day"},
+      {"frame": 2213, "title": "Yang on set", "types": ["photographs"]},
+      {"frame": 2215, "title": "A portrait on the wall", "types": ["photographs"], "film": "Taipei Story"},
+      {"frame": 2220, "title": "At the pool table", "types": ["photographs"], "film": "A Brighter Summer Day"}
+    ]
+  },
+  "book3_hkiff_one_and_only_w14": {
+    "types": ["preface"],
+    "subjects": ["writing", "industry"],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book3_hkiff_one_and_only_w15": {
+    "types": ["essay"],
+    "subjects": ["industry", "newwave"],
+    "films": ["In Our Time"],
+    "voices": ["yang"]
+  },
+  "book3_hkiff_one_and_only_w16": {
+    "types": ["essay", "memoir"],
+    "subjects": ["writing", "relationships", "memory"],
+    "films": ["Mahjong"],
+    "voices": ["yang"]
+  },
+  "book3_hkiff_one_and_only_w17": {
+    "types": ["essay", "art", "production", "storyboard"],
+    "subjects": ["city", "society", "history", "design"],
+    "films": ["Yi Yi"],
+    "voices": ["yang"],
+    "targets": {
+      "art": "IMG_2230_S_b02",
+      "production": "IMG_2230_S_b02",
+      "essay": "IMG_2230_S_b04"
+    },
+    "scans": [
+      {"frame": 2230, "title": "Yang’s hand-drawn storyboard", "types": ["storyboard", "art"], "film": "Yi Yi"},
+      {"frame": 2231, "title": "Storyboard panels 4–8", "types": ["storyboard", "art"], "film": "Yi Yi"},
+      {"frame": 2232, "title": "Caricature in round glasses", "types": ["art"]}
+    ]
+  },
+  "book3_hkiff_one_and_only_w18": {
+    "types": ["essay"],
+    "subjects": ["industry", "society"],
+    "films": [],
+    "voices": ["yang"]
+  },
+  "book3_hkiff_one_and_only_w21": {
+    "types": ["memoir"],
+    "subjects": ["memory", "directing"],
+    "films": ["Yi Yi"],
+    "voices": ["collaborators"]
+  },
+  "book3_hkiff_one_and_only_w22": {
+    "types": ["memoir"],
+    "subjects": ["memory", "directing"],
+    "films": [],
+    "voices": ["collaborators"]
+  },
+  "book3_hkiff_one_and_only_w23": {
+    "types": ["memoir", "interview"],
+    "subjects": ["acting", "directing", "writing", "memory"],
+    "films": ["A Brighter Summer Day"],
+    "voices": ["collaborators"],
+    "targets": {"interview": "IMG_2237_S_b07"}
+  },
+  "book3_hkiff_one_and_only_w24": {
+    "types": ["memoir", "reference"],
+    "subjects": ["memory", "relationships"],
+    "films": ["Taipei Story", "A Brighter Summer Day", "The Terrorizers"],
+    "voices": ["collaborators", "editors"],
+    "targets": {"reference": "IMG_2242_S_b02"}
+  },
+  "book3_hkiff_one_and_only_w25": {
+    "types": ["review", "photographs"],
+    "subjects": ["city", "camera", "design", "youth", "society"],
+    "films": ["The Terrorizers", "Taipei Story", "A Brighter Summer Day", "A Confucian Confusion", "Yi Yi"],
+    "voices": ["critics"],
+    "scans": [
+      {"frame": 2243, "title": "A still of the couple in bed", "types": ["photographs"], "film": "The Terrorizers"}
+    ]
+  },
+  "book4_revisited_red_w01": {
+    "types": ["reference"],
+    "subjects": [],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book4_revisited_red_w02": {
+    "types": ["photographs"],
+    "subjects": ["directing"],
+    "films": ["A Brighter Summer Day"],
+    "voices": ["collaborators"],
+    "scans": [
+      {"frame": 2249, "title": "Yang directing on the stairs", "types": ["photographs"], "film": "A Brighter Summer Day"},
+      {"frame": 2250, "title": "Portrait beneath a painted face", "types": ["photographs"]}
+    ]
+  },
+  "book4_revisited_red_w03": {
+    "types": ["photographs"],
+    "subjects": ["youth"],
+    "films": ["Yi Yi"],
+    "voices": ["editors"],
+    "scans": [
+      {"frame": 2251, "title": "Yang-Yang with a glass ball", "types": ["photographs"], "film": "Yi Yi"}
+    ]
+  },
+  "book4_revisited_red_w04": {
+    "types": ["photographs"],
+    "subjects": ["sound"],
+    "films": ["Yi Yi"],
+    "voices": ["editors"],
+    "scans": [
+      {"frame": 2253, "title": "Yang at the piano", "types": ["photographs"], "film": "Yi Yi"},
+      {"frame": 2254, "title": "Kaili Peng on cello", "types": ["photographs"], "film": "Yi Yi"}
+    ]
+  },
+  "book4_revisited_red_w05": {
+    "types": ["preface", "memoir"],
+    "subjects": ["newwave", "directing", "memory"],
+    "films": [],
+    "voices": ["collaborators"]
+  },
+  "book4_revisited_red_w06": {
+    "types": ["preface"],
+    "subjects": ["memory", "history"],
+    "films": [],
+    "voices": ["critics"]
+  },
+  "book4_revisited_red_w07": {
+    "types": ["preface", "memoir"],
+    "subjects": ["memory"],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book4_revisited_red_w08": {
+    "types": ["reference"],
+    "subjects": [],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book4_revisited_red_w09": {
+    "types": ["reference"],
+    "subjects": [],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book4_revisited_red_w10": {
+    "types": ["preface"],
+    "subjects": ["memory", "history"],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book4_revisited_red_w11": {
+    "types": ["interview", "letter", "manuscript", "production", "photographs"],
+    "subjects": ["newwave", "industry", "writing", "city"],
+    "films": ["In Our Time", "That Day, on the Beach", "The Terrorizers"],
+    "voices": ["collaborators", "yang"],
+    "targets": {"letter": "IMG_2288_S_b04"},
+    "scans": [
+      {"frame": 2288, "title": "Handwritten correspondence with Hsiao Yeh", "types": ["letter", "manuscript"], "film": "The Terrorizers"},
+      {"frame": 2292, "title": "Yang adjusting an actor’s costume", "types": ["production", "photographs"], "film": "The Terrorizers"},
+      {"frame": 2295, "title": "Best film and screenplay awards", "types": ["photographs"], "film": "The Terrorizers"}
+    ]
+  },
+  "book4_revisited_red_w12": {
+    "types": ["interview", "production", "photographs"],
+    "subjects": ["writing", "acting", "newwave", "directing"],
+    "films": ["That Day, on the Beach", "Taipei Story", "Yi Yi"],
+    "voices": ["collaborators"],
+    "scans": [
+      {"frame": 2300, "title": "NJ at the bedside and the crew on set", "types": ["production", "photographs"], "film": "Yi Yi"}
+    ]
+  },
+  "book4_revisited_red_w13": {
+    "types": ["interview", "photographs"],
+    "subjects": ["newwave", "directing", "acting", "memory"],
+    "films": ["In Our Time", "That Day, on the Beach", "Taipei Story"],
+    "voices": ["collaborators"],
+    "scans": [
+      {"frame": 2330, "title": "The four directors with Wu Nien-jen", "types": ["photographs"], "film": "In Our Time"}
+    ]
+  },
+  "book4_revisited_red_w15": {
+    "types": ["interview", "art", "production", "photographs"],
+    "subjects": ["industry", "design", "animation"],
+    "films": ["The Winter of 1905", "A Brighter Summer Day", "A Confucian Confusion", "Mahjong", "Yi Yi", "The Wind"],
+    "voices": ["collaborators"],
+    "targets": {"art": "IMG_2369_S_b07"},
+    "scans": [
+      {"frame": 2348, "title": "Yang and producer Yu Wei-yen on set", "types": ["production", "photographs"], "film": "A Brighter Summer Day"},
+      {"frame": 2361, "title": "The reconstructed book stalls in Pingtung", "types": ["production", "photographs"], "film": "A Brighter Summer Day"},
+      {"frame": 2362, "title": "A bicycle by the book stalls", "types": ["photographs"], "film": "A Brighter Summer Day"},
+      {"frame": 2364, "title": "Behind the scenes on set", "types": ["production", "photographs"], "film": "Mahjong"},
+      {"frame": 2370, "title": "Animation paintings of a courtyard and interior", "types": ["art"], "film": "The Wind"},
+      {"frame": 2369, "title": "Concept art at the page edge", "types": ["art"], "film": "The Wind"}
+    ]
+  },
+  "book4_revisited_red_w16": {
+    "types": ["interview", "clipping", "poster", "production", "photographs"],
+    "subjects": ["industry", "newwave", "city"],
+    "films": ["A Brighter Summer Day", "A Confucian Confusion"],
+    "voices": ["collaborators", "critics"],
+    "targets": {"clipping": "IMG_2380_S_b00"},
+    "scans": [
+      {"frame": 2372, "title": "Theatrical release artwork", "types": ["poster"], "film": "A Brighter Summer Day"},
+      {"frame": 2376, "title": "Jan Hung-tze’s 1983 newspaper article", "types": ["clipping"]},
+      {"frame": 2380, "title": "Taiwan Cinema Manifesto in the China Times", "types": ["clipping"]},
+      {"frame": 2385, "title": "Opening ceremony at Tamkang High School", "types": ["production", "photographs"], "film": "A Brighter Summer Day"},
+      {"frame": 2389, "title": "Yang directing Little Elvis", "types": ["production", "photographs"], "film": "A Brighter Summer Day"},
+      {"frame": 2392, "title": "Four promotional postcards", "types": ["poster"], "film": "A Brighter Summer Day"}
+    ]
+  },
+  "book4_revisited_red_w17": {
+    "types": ["interview", "location", "photographs"],
+    "subjects": ["history", "city", "memory"],
+    "films": ["A Brighter Summer Day", "Mahjong", "Yi Yi"],
+    "voices": ["collaborators"],
+    "scans": [
+      {"frame": 2406, "title": "Yang’s former home on Jinan Road", "types": ["location", "photographs"]},
+      {"frame": 2411, "title": "Shu Kuo-chih’s apartment on screen", "types": ["location", "photographs"], "film": "Mahjong"}
+    ]
+  },
+  "book4_revisited_red_w19": {
+    "types": ["interview", "production", "photographs"],
+    "subjects": ["sound", "editing", "technology"],
+    "films": ["The Winter of 1905", "In Our Time", "That Day, on the Beach", "The Terrorizers", "A Brighter Summer Day", "Yi Yi"],
+    "voices": ["collaborators"],
+    "scans": [
+      {"frame": 2437, "title": "Tu Duu-chih’s first location recorder", "types": ["production", "photographs"]},
+      {"frame": 2441, "title": "Recording sound on set", "types": ["production", "photographs"], "film": "Yi Yi"}
+    ]
+  },
+  "book4_revisited_red_w20": {
+    "types": ["interview", "photographs"],
+    "subjects": ["editing", "directing", "newwave"],
+    "films": ["That Day, on the Beach", "The Terrorizers"],
+    "voices": ["collaborators"],
+    "scans": [
+      {"frame": 2458, "title": "Sylvia Chang as Jiali", "types": ["photographs"], "film": "That Day, on the Beach"}
+    ]
+  },
+  "book4_revisited_red_w21": {
+    "types": ["interview", "production", "photographs", "poster"],
+    "subjects": ["editing", "sound", "directing"],
+    "films": ["A Brighter Summer Day", "A Confucian Confusion", "Mahjong", "Yi Yi"],
+    "voices": ["collaborators"],
+    "scans": [
+      {"frame": 2471, "title": "Chen Po-wen at the Steenbeck editing table", "types": ["production", "photographs"]},
+      {"frame": 2484, "title": "Cannes festival poster", "types": ["poster"], "film": "Yi Yi"}
+    ]
+  },
+  "book4_revisited_red_w22": {
+    "types": ["interview", "production", "photographs"],
+    "subjects": ["camera", "directing"],
+    "films": ["That Day, on the Beach", "A Brighter Summer Day"],
+    "voices": ["collaborators"],
+    "scans": [
+      {"frame": 2493, "title": "Behind the camera at Jianguo High School", "types": ["production", "photographs"], "film": "A Brighter Summer Day"},
+      {"frame": 2505, "title": "Night fight without added lighting", "types": ["photographs"], "film": "A Brighter Summer Day"}
+    ]
+  },
+  "book4_revisited_red_w24": {
+    "types": ["interview", "production", "photographs"],
+    "subjects": ["writing", "directing", "acting"],
+    "films": ["The Terrorizers", "A Brighter Summer Day", "A Confucian Confusion"],
+    "voices": ["collaborators"],
+    "scans": [
+      {"frame": 2513, "title": "Slating a take for sync sound", "types": ["production", "photographs"], "film": "A Brighter Summer Day"},
+      {"frame": 2532, "title": "Theatre stage with a dragon backdrop", "types": ["photographs"], "film": "A Confucian Confusion"}
+    ]
+  },
+  "book4_revisited_red_w25": {
+    "types": ["interview", "production", "photographs"],
+    "subjects": ["directing", "acting", "industry"],
+    "films": ["A Brighter Summer Day", "A Confucian Confusion", "Mahjong"],
+    "voices": ["collaborators"],
+    "scans": [
+      {"frame": 2539, "title": "Yang with Teng An-ning and Chen Yi-wen", "types": ["production", "photographs"], "film": "A Brighter Summer Day"}
+    ]
+  },
+  "book4_revisited_red_w26": {
+    "types": ["program", "interview"],
+    "subjects": ["art", "directing", "society"],
+    "films": [],
+    "voices": ["editors", "collaborators"],
+    "targets": {"program": "IMG_2556_S_b00", "interview": "IMG_2557_S_b00"},
+    "scans": [
+      {"frame": 2556, "title": "Journey to the East ’97 festival programme", "types": ["program"]}
+    ]
+  },
+  "book4_revisited_red_w27": {
+    "types": ["interview", "art", "production", "photographs"],
+    "subjects": ["directing", "acting", "animation", "city"],
+    "films": ["A Brighter Summer Day", "A Confucian Confusion", "Mahjong", "Yi Yi", "The Wind"],
+    "voices": ["collaborators"],
+    "targets": {"art": "IMG_2572_S_b03"},
+    "scans": [
+      {"frame": 2571, "title": "Character cartoons with dialogue", "types": ["art"], "film": "A Confucian Confusion"},
+      {"frame": 2572, "title": "Yang’s hand-drawn character portraits", "types": ["art"], "film": "A Confucian Confusion"},
+      {"frame": 2579, "title": "Yang adding sound effects in the studio", "types": ["production", "photographs"], "film": "The Wind"},
+      {"frame": 2580, "title": "Architectural references for the animation", "types": ["production", "photographs"], "film": "The Wind"},
+      {"frame": 2583, "title": "Miluku Family web animation frames", "types": ["art"]},
+      {"frame": 2590, "title": "Three color studies of night exteriors", "types": ["art"], "film": "The Wind"}
+    ]
+  },
+  "book4_revisited_red_w29": {
+    "types": ["interview", "photographs"],
+    "subjects": ["acting", "directing", "family"],
+    "films": ["A Brighter Summer Day", "Yi Yi"],
+    "voices": ["collaborators"],
+    "scans": [
+      {"frame": 2605, "title": "Min-Min confides in NJ", "types": ["photographs"], "film": "Yi Yi"}
+    ]
+  },
+  "book4_revisited_red_w30": {
+    "types": ["interview", "script", "manuscript", "letter", "production", "photographs"],
+    "subjects": ["acting", "directing", "youth", "memory"],
+    "films": ["A Brighter Summer Day", "Mahjong", "A Confucian Confusion", "Yi Yi", "Thinking of You"],
+    "voices": ["collaborators", "yang"],
+    "targets": {"script": "IMG_2629_R_b05", "manuscript": "IMG_2631_R_b00"},
+    "scans": [
+      {"frame": 2629, "title": "Screenplay by Chen Ho-ping, Hung Hung and Yang", "types": ["script", "manuscript"], "film": "Thinking of You"},
+      {"frame": 2631, "title": "Yang’s handwritten message to Chen Shiang-chyi", "types": ["manuscript", "letter"]},
+      {"frame": 2632, "title": "Costume test for Qiqi", "types": ["production", "photographs"], "film": "A Confucian Confusion"},
+      {"frame": 2636, "title": "Cast rehearsal at Yang’s home", "types": ["production", "photographs"], "film": "A Confucian Confusion"},
+      {"frame": 2637, "title": "A camera pointed at the viewer", "types": ["photographs"]}
+    ]
+  },
+  "book4_revisited_red_w32": {
+    "types": ["essay", "location"],
+    "subjects": ["city", "society", "history", "newwave"],
+    "films": ["Taipei Story", "The Terrorizers"],
+    "voices": ["editors"]
+  },
+  "book4_revisited_red_w35": {
+    "types": ["location", "photographs"],
+    "subjects": ["city", "history"],
+    "films": ["A Brighter Summer Day"],
+    "voices": ["editors"],
+    "scans": [
+      {"frame": 2640, "title": "Walking map of Guling Street and nearby locations", "types": ["location", "photographs"], "film": "A Brighter Summer Day"}
+    ]
+  },
+  "book4_revisited_red_w36": {
+    "types": ["location", "photographs"],
+    "subjects": ["city", "memory"],
+    "films": ["Yi Yi"],
+    "voices": ["editors"],
+    "scans": [
+      {"frame": 2641, "title": "Walking map with the Grand Hotel and Long’an School", "types": ["location", "photographs"], "film": "Yi Yi"}
+    ]
+  },
+  "book4_revisited_red_w37": {
+    "types": ["timeline", "art"],
+    "subjects": ["history"],
+    "films": ["Little Friend"],
+    "voices": ["editors"],
+    "targets": {"art": "IMG_2643_L_b00"},
+    "scans": [
+      {"frame": 2643, "title": "Character sketches signed by Yang", "types": ["art"], "film": "Little Friend"}
+    ]
+  },
+  "book4_revisited_red_w38": {
+    "types": ["letter", "manuscript"],
+    "subjects": ["memory"],
+    "films": [],
+    "voices": ["editors"],
+    "targets": {"letter": "IMG_2647_S_b00", "manuscript": "IMG_2647_S_b00"},
+    "scans": [
+      {"frame": 2647, "title": "Wang Yun-yen’s handwritten jacket letter", "types": ["letter", "manuscript"]}
+    ]
+  },
+  "book5_cinedossier_w01": {
+    "types": ["reference"],
+    "subjects": [],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book5_cinedossier_w02": {
+    "types": ["photographs"],
+    "subjects": ["family"],
+    "films": [],
+    "voices": ["yang"]
+  },
+  "book5_cinedossier_w03": {
+    "types": ["reference"],
+    "subjects": [],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "book5_cinedossier_w04": {
+    "types": ["interview", "preface", "timeline", "art", "photographs"],
+    "subjects": ["directing", "writing", "history", "industry", "art"],
+    "films": ["A Brighter Summer Day"],
+    "voices": ["yang", "editors"],
+    "targets": {
+      "preface": "IMG_2650_L_b00",
+      "timeline": "IMG_2651_L_b00",
+      "interview": "IMG_2652_L_b00",
+      "art": "IMG_2652_L_b01"
+    },
+    "scans": [
+      {"frame": 2651, "title": "Photographs from Yang’s early years", "types": ["photographs"]},
+      {"frame": 2652, "title": "Sketch of a boy carrying a bag", "types": ["art"]},
+      {"frame": 2655, "title": "Profile sketch of a girl with a bob", "types": ["art"]}
+    ]
+  },
+  "book5_cinedossier_w06": {
+    "types": ["filmguide", "poster", "photographs"],
+    "subjects": ["youth", "relationships", "newwave"],
+    "films": ["In Our Time"],
+    "voices": ["editors"],
+    "scans": [
+      {"frame": 2657, "title": "Anthology poster and a still from Expectations", "types": ["poster", "photographs"], "film": "In Our Time"}
+    ]
+  },
+  "book5_cinedossier_w07": {
+    "types": ["filmguide", "photographs"],
+    "subjects": ["family", "relationships", "newwave"],
+    "films": ["That Day, on the Beach"],
+    "voices": ["editors"],
+    "scans": [
+      {"frame": 2658, "title": "Two interior stills", "types": ["photographs"], "film": "That Day, on the Beach"}
+    ]
+  },
+  "book5_cinedossier_w08": {
+    "types": ["filmguide", "poster", "photographs"],
+    "subjects": ["city", "relationships", "society"],
+    "films": ["Taipei Story"],
+    "voices": ["editors"],
+    "scans": [
+      {"frame": 2659, "title": "Landscape poster and apartment still", "types": ["poster", "photographs"], "film": "Taipei Story"}
+    ]
+  },
+  "book5_cinedossier_w09": {
+    "types": ["filmguide", "poster", "photographs"],
+    "subjects": ["city", "writing", "society"],
+    "films": ["The Terrorizers"],
+    "voices": ["editors"],
+    "scans": [
+      {"frame": 2660, "title": "Paired poster designs and a portrait still", "types": ["poster", "photographs"], "film": "The Terrorizers"}
+    ]
+  },
+  "book5_cinedossier_w10": {
+    "types": ["filmguide", "poster", "photographs"],
+    "subjects": ["youth", "history", "society"],
+    "films": ["A Brighter Summer Day"],
+    "voices": ["editors"],
+    "scans": [
+      {"frame": 2661, "title": "Poster with a grid of fifteen film stills", "types": ["poster", "photographs"], "film": "A Brighter Summer Day"}
+    ]
+  },
+  "book5_cinedossier_w12": {
+    "types": ["memoir", "essay", "photographs"],
+    "subjects": ["directing", "industry", "design"],
+    "films": ["A Brighter Summer Day"],
+    "voices": ["collaborators"],
+    "scans": [
+      {"frame": 2663, "title": "A crowd of young faces", "types": ["photographs"], "film": "A Brighter Summer Day"}
+    ]
+  },
+  "book5_cinedossier_w13": {
+    "types": ["essay", "memoir", "photographs"],
+    "subjects": ["writing", "directing", "history"],
+    "films": ["A Brighter Summer Day", "Thinking of You"],
+    "voices": ["collaborators"],
+    "scans": [
+      {"frame": 2664, "title": "Ming in her school uniform", "types": ["photographs"], "film": "A Brighter Summer Day"}
+    ]
+  },
+  "book5_cinedossier_w14": {
+    "types": ["memoir", "essay"],
+    "subjects": ["acting", "directing"],
+    "films": ["A Brighter Summer Day"],
+    "voices": ["collaborators"]
+  },
+  "book5_cinedossier_w15": {
+    "types": ["review"],
+    "subjects": ["society", "youth", "history"],
+    "films": ["A Brighter Summer Day"],
+    "voices": ["critics"]
+  },
+  "book5_cinedossier_w16": {
+    "types": ["roundtable", "review"],
+    "subjects": ["society", "youth", "family", "history"],
+    "films": ["A Brighter Summer Day"],
+    "voices": ["critics", "collaborators"]
+  },
+  "book5_cinedossier_w17": {
+    "types": ["roundtable", "review"],
+    "subjects": ["memory", "history", "society", "relationships"],
+    "films": ["A Brighter Summer Day"],
+    "voices": ["critics", "collaborators"]
+  },
+  "book5_cinedossier_w19": {
+    "types": ["reference"],
+    "subjects": [],
+    "films": [],
+    "voices": ["editors"]
+  },
+  "tfai_brochure_or_sketch_w01": {
+    "types": ["program", "manuscript", "art", "production"],
+    "subjects": ["art", "writing", "design"],
+    "films": [],
+    "voices": ["yang", "editors"],
+    "targets": {
+      "program": "IMG_1742_S",
+      "manuscript": "IMG_1742_S_b07",
+      "art": "IMG_1744_S"
+    },
+    "scans": [
+      {"frame": 1742, "title": "Exhibition brochure with Yang’s thoughts on writing", "types": ["program", "manuscript"]},
+      {"frame": 1744, "title": "Handwritten schedule and a sketch of a man in glasses", "types": ["art", "manuscript", "production"]},
+      {"frame": 1745, "title": "Pencil portrait and notes on repetition", "types": ["art", "manuscript"]}
+    ]
+  }
+}
