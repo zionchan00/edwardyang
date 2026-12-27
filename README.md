@@ -2,12 +2,13 @@
 
 **[Open the Edward Yang Archive](https://zionchan00.github.io/edwardyang/)** · [Download the offline reader](https://github.com/zionchan00/edwardyang/archive/refs/heads/gh-pages.zip)
 
-Explore seven cinema publications from Taiwan, Hong Kong and Singapore about **Edward Yang (楊德昌, 1947–2007)**. Compare Chinese and English against the photographed pages, follow a film through interviews and criticism, or search across 144 readings. The photographs were taken at the Taiwan Film and Audiovisual Institute (TFAI).
+Explore seven cinema publications from Taiwan, Hong Kong and Singapore about **Edward Yang (楊德昌, 1947–2007)**. Compare Chinese and English against the photographed pages, follow a film through interviews and criticism, or search across 127 readings. The photographs were taken at the Taiwan Film and Audiovisual Institute (TFAI).
 
 ## Start reading
 
 - **On the web** open the [bookshelf](https://zionchan00.github.io/edwardyang/#books). Start with [a selected passage](https://zionchan00.github.io/edwardyang/#read/yang-1) or [connections around *Yi Yi*](https://zionchan00.github.io/edwardyang/#connections/film/Yi%20Yi).
 - **Offline** use the download above (about 500 MB). Extract the full folder, open `edwardyang-gh-pages/index.html` and keep the adjacent folders in place. This edition needs no installer, Git or Python. GitHub generates the download from the `gh-pages` branch. The default `main` branch contains the development project.
+- **Source versions** open [The Green Ray](https://zionchan00.github.io/edwardyang/#work/book1b_selected_writings_w05) to read the published essay straight through. Choose **Manuscript · p. 13** under the title to see the handwritten draft. In bilingual volumes, separate printings share a contents entry.
 - **Reading settings** open **Aa** to change the type, size, spacing or background. Choose **Show transcription marks** to see original line endings, deletions and uncertain text.
 - **Checking translations** use **Parallel** to read both languages. Select **Review** beside a passage to compare it with the scan. Edits stay in the current browser. Use **Review → History & export → Export review log** to back up or share them. Export suggestions on the selected readings separately. The website, downloaded copy and local workshop each keep their own data.
 

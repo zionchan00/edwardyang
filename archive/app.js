@@ -1,6 +1,6 @@
 'use strict'
 const $ = selector => document.querySelector(selector)
-const {rows,books,pictures,offline,portable,landmarks,links,titles,deltas,corrections,baseAngles,crosswalk,highlights} = JSON.parse($('#config').textContent)
+const {rows,books,pictures,offline,portable,landmarks,links,titles,readingOrder,deltas,corrections,baseAngles,crosswalk,highlights} = JSON.parse($('#config').textContent)
 const hosted = portable && ['https:', 'http:'].includes(location.protocol)
 const scanError = hosted ? 'The scan could not load. Check your connection and try again.' : 'Extract the entire ZIP and keep the pages folder beside index.html.'
 const dbKey = 'yang-archive-reviews-1'
@@ -387,7 +387,7 @@ function render(){
   document.title=(main.querySelector('h1')?.textContent||'Reader')+' · Edward Yang Archive'
   reflow()
   window.scrollTo(0,0)
-  if(area===1){restoreGrid();bindDividers(divider?record.work_id:null)}
+  if(area===1){restoreGrid();bindDividers(divider?readingId(record.work_id):null)}
   const node=$('#longform')||$('#proof')
   if(node){
     const loaded=full?readFull(node,full,value,+unit):openProof(node,key,value,unit)

@@ -126,7 +126,8 @@
   "book1b_selected_writings_w05": {
     "en": "The Green Ray — The Dazzling and Pure Magic of Éric Rohmer",
     "zh": "綠光——洪麥閃亮而又純樸的魔力",
-    "by": "Edward Yang"
+    "by": "Edward Yang",
+    "year": "ca. 1987"
   },
   "book1b_selected_writings_w06": {
     "en": "Ending the Nanny Policy in Culture and Education",
@@ -143,12 +144,14 @@
   "book1b_selected_writings_w08": {
     "en": "Competitiveness of Taiwanese Cinema in the International Market",
     "zh": "臺灣電影在國際市場之競爭實力",
-    "by": "Edward Yang"
+    "by": "Edward Yang",
+    "year": "1989"
   },
   "book1b_selected_writings_w09": {
     "en": "Color Elixir and Identical Potion",
     "zh": "顏色藥水和一樣藥",
-    "by": "Edward Yang"
+    "by": "Edward Yang",
+    "year": "1989"
   },
   "book1b_selected_writings_w10": {
     "en": "The Development Philosophy of “Edward Yang’s Films”",
@@ -171,17 +174,20 @@
   "book1b_selected_writings_w13": {
     "en": "Film & Architecture, and Others",
     "zh": "電影與建築及其他",
-    "by": "Edward Yang"
+    "by": "Edward Yang",
+    "year": "ca. 1991–1993"
   },
   "book1b_selected_writings_w14": {
     "en": "Thoughts on Likely Consequence",
     "zh": "「如果」：演出雜感",
-    "by": "Edward Yang"
+    "by": "Edward Yang",
+    "year": "1992"
   },
   "book1b_selected_writings_w15": {
-    "en": "Discussing “Creativity” Through Osamu Tezuka’s Manga",
+    "en": "Discussing “Creativity” Through Osamu Tezuka’s Manga — Fundamental Expression of Respecting Life",
     "zh": "從手塚先生的漫畫談「創作」——尊重生命的基本表現",
-    "by": "Edward Yang"
+    "by": "Edward Yang",
+    "year": "1993"
   },
   "book1b_selected_writings_w16": {
     "en": "Written Before the Shooting of A Confucian Confusion",
@@ -192,7 +198,8 @@
   "book1b_selected_writings_w17": {
     "en": "Written Before the Shooting of A Confucian Confusion",
     "zh": "寫在「獨立時代」開拍之前",
-    "by": "Edward Yang"
+    "by": "Edward Yang",
+    "year": "1993"
   },
   "book1b_selected_writings_w18": {
     "en": "Films, Directors and Actors",
@@ -209,12 +216,14 @@
   "book1b_selected_writings_w20": {
     "en": "The New Way of Writing",
     "zh": "新的書寫方式",
-    "by": "Edward Yang"
+    "by": "Edward Yang",
+    "year": "1994"
   },
   "book1b_selected_writings_w21": {
     "en": "Regarding the Comic Representation of “Taiwanese Spirit”",
     "zh": "關於「臺灣精神」漫畫形象",
-    "by": "Edward Yang"
+    "by": "Edward Yang",
+    "year": "1996"
   },
   "book1b_selected_writings_w22": {
     "en": "“I Don’t Dare Tell You”",
@@ -254,28 +263,32 @@
     "by": "Li Cheuk-to"
   },
   "book3_hkiff_one_and_only_w06": {
-    "en": "Five Passages of Time, Five Expectations · Chinese",
+    "en": "Five Passages of Time, Five Expectations",
     "zh": "五段光陰，五段指望",
     "by": "Bryan Chang",
-    "pair": "book3_hkiff_one_and_only_w08"
+    "pair": "book3_hkiff_one_and_only_w08",
+    "printing": "Chinese"
   },
   "book3_hkiff_one_and_only_w07": {
-    "en": "The Urban Observer in a Modernizing World · Chinese",
+    "en": "The Urban Observer in a Modernizing World",
     "zh": "現代化下的城市觀察家",
     "by": "Edmond K.Y. Wong",
-    "pair": "book3_hkiff_one_and_only_w09"
+    "pair": "book3_hkiff_one_and_only_w09",
+    "printing": "Chinese"
   },
   "book3_hkiff_one_and_only_w08": {
-    "en": "Great Expectations in Our Time · English",
+    "en": "Great Expectations in Our Time",
     "zh": "",
     "by": "Bryan Chang · Translated by King-fai Tam",
-    "pair": "book3_hkiff_one_and_only_w06"
+    "pair": "book3_hkiff_one_and_only_w06",
+    "printing": "English"
   },
   "book3_hkiff_one_and_only_w09": {
-    "en": "Edward Yang: the Urban Observer in the Modernizing World · English",
+    "en": "Edward Yang: the Urban Observer in the Modernizing World",
     "zh": "",
     "by": "Edmond K.Y. Wong",
-    "pair": "book3_hkiff_one_and_only_w07"
+    "pair": "book3_hkiff_one_and_only_w07",
+    "printing": "English"
   },
   "book3_hkiff_one_and_only_w10": {
     "en": "Interviews and His Short Stories",
@@ -290,16 +303,18 @@
     "divider": true
   },
   "book3_hkiff_one_and_only_w12": {
-    "en": "Yang on Yang · Chinese",
+    "en": "Yang on Yang",
     "zh": "楊德昌說楊德昌",
     "by": "Interviews with Edward Yang",
-    "pair": "book3_hkiff_one_and_only_w13"
+    "pair": "book3_hkiff_one_and_only_w13",
+    "printing": "Chinese"
   },
   "book3_hkiff_one_and_only_w13": {
-    "en": "Yang on Yang · English",
+    "en": "Yang on Yang",
     "zh": "",
     "by": "Interviews with Edward Yang · Translated by King-fai Tam and Jacob Wong",
-    "pair": "book3_hkiff_one_and_only_w12"
+    "pair": "book3_hkiff_one_and_only_w12",
+    "printing": "English"
   },
   "book3_hkiff_one_and_only_w14": {
     "en": "The Written World of Edward Yang",
@@ -505,88 +520,102 @@
     "by": ""
   },
   "book2_singapore_yellow_2011_w06": {
-    "en": "Interview with Leong Po-chih · English",
+    "en": "Interview with Leong Po-chih",
     "zh": "",
     "by": "",
-    "pair": "book2_singapore_yellow_2011_w07"
+    "pair": "book2_singapore_yellow_2011_w07",
+    "printing": "English"
   },
   "book2_singapore_yellow_2011_w07": {
-    "en": "Interview with Leong Po-chih · Chinese",
+    "en": "Interview with Leong Po-chih",
     "zh": "梁普智访谈",
     "by": "Translated by Zhang Yinghao",
-    "pair": "book2_singapore_yellow_2011_w06"
+    "pair": "book2_singapore_yellow_2011_w06",
+    "printing": "Chinese"
   },
   "book2_singapore_yellow_2011_w08": {
-    "en": "Interview with Du Tuu-chih · English",
+    "en": "Interview with Du Tuu-chih",
     "zh": "",
     "by": "Translated by Tan Di Ya Lydia",
-    "pair": "book2_singapore_yellow_2011_w09"
+    "pair": "book2_singapore_yellow_2011_w09",
+    "printing": "English"
   },
   "book2_singapore_yellow_2011_w09": {
-    "en": "Interview with Du Tuu-chih · Chinese",
+    "en": "Interview with Du Tuu-chih",
     "zh": "杜笃之访谈",
     "by": "",
-    "pair": "book2_singapore_yellow_2011_w08"
+    "pair": "book2_singapore_yellow_2011_w08",
+    "printing": "Chinese"
   },
   "book2_singapore_yellow_2011_w10": {
-    "en": "Interview with Chen Po-wen · English",
+    "en": "Interview with Chen Po-wen",
     "zh": "",
     "by": "",
-    "pair": "book2_singapore_yellow_2011_w11"
+    "pair": "book2_singapore_yellow_2011_w11",
+    "printing": "English"
   },
   "book2_singapore_yellow_2011_w11": {
-    "en": "Interview with Chen Po-wen · Chinese",
+    "en": "Interview with Chen Po-wen",
     "zh": "陈博文访谈",
     "by": "",
-    "pair": "book2_singapore_yellow_2011_w10"
+    "pair": "book2_singapore_yellow_2011_w10",
+    "printing": "Chinese"
   },
   "book2_singapore_yellow_2011_w12": {
-    "en": "Interview with Angelika Wang · English",
+    "en": "Interview with Angelika Wang",
     "zh": "",
     "by": "",
-    "pair": "book2_singapore_yellow_2011_w13"
+    "pair": "book2_singapore_yellow_2011_w13",
+    "printing": "English"
   },
   "book2_singapore_yellow_2011_w13": {
-    "en": "Interview with Angelika Wang · Chinese",
+    "en": "Interview with Angelika Wang",
     "zh": "王耿瑜访谈",
     "by": "Translated by Zhang Yinghao",
-    "pair": "book2_singapore_yellow_2011_w12"
+    "pair": "book2_singapore_yellow_2011_w12",
+    "printing": "Chinese"
   },
   "book2_singapore_yellow_2011_w14": {
-    "en": "Interview with Wei Te-sheng · English",
+    "en": "Interview with Wei Te-sheng",
     "zh": "",
     "by": "",
-    "pair": "book2_singapore_yellow_2011_w15"
+    "pair": "book2_singapore_yellow_2011_w15",
+    "printing": "English"
   },
   "book2_singapore_yellow_2011_w15": {
-    "en": "Interview with Wei Te-sheng · Chinese",
+    "en": "Interview with Wei Te-sheng",
     "zh": "魏德圣访谈",
     "by": "Translated by Zhuo Shini",
-    "pair": "book2_singapore_yellow_2011_w14"
+    "pair": "book2_singapore_yellow_2011_w14",
+    "printing": "Chinese"
   },
   "book2_singapore_yellow_2011_w16": {
-    "en": "Interview with Chen Yi-wen · English",
+    "en": "Interview with Chen Yi-wen",
     "zh": "",
     "by": "",
-    "pair": "book2_singapore_yellow_2011_w17"
+    "pair": "book2_singapore_yellow_2011_w17",
+    "printing": "English"
   },
   "book2_singapore_yellow_2011_w17": {
-    "en": "Interview with Chen Yi-wen · Chinese",
+    "en": "Interview with Chen Yi-wen",
     "zh": "陈以文访谈",
     "by": "Translated by Yang Chia-ying",
-    "pair": "book2_singapore_yellow_2011_w16"
+    "pair": "book2_singapore_yellow_2011_w16",
+    "printing": "Chinese"
   },
   "book2_singapore_yellow_2011_w18": {
-    "en": "Interview with Chiang Hsiu-chiung · English",
+    "en": "Interview with Chiang Hsiu-chiung",
     "zh": "",
     "by": "",
-    "pair": "book2_singapore_yellow_2011_w19"
+    "pair": "book2_singapore_yellow_2011_w19",
+    "printing": "English"
   },
   "book2_singapore_yellow_2011_w19": {
-    "en": "Interview with Chiang Hsiu-chiung · Chinese",
+    "en": "Interview with Chiang Hsiu-chiung",
     "zh": "姜秀琼访谈",
     "by": "Translated by Zhang Yinghao",
-    "pair": "book2_singapore_yellow_2011_w18"
+    "pair": "book2_singapore_yellow_2011_w18",
+    "printing": "Chinese"
   },
   "book2_singapore_yellow_2011_w20": {
     "en": "Films, Documentaries and Dialogue Sessions",
@@ -669,69 +698,80 @@
     "by": ""
   },
   "book2_singapore_yellow_2011_w35": {
-    "en": "Fast-Hand Ed · English",
+    "en": "Fast-Hand Ed",
     "zh": "",
     "by": "Hsiao Yeh · Translated by Samantha Liew Suyi",
-    "pair": "book2_singapore_yellow_2011_w36"
+    "pair": "book2_singapore_yellow_2011_w36",
+    "printing": "English"
   },
   "book2_singapore_yellow_2011_w36": {
-    "en": "Fast-Hand Ed · Chinese",
+    "en": "Fast-Hand Ed",
     "zh": "快手阿德",
     "by": "Hsiao Yeh",
-    "pair": "book2_singapore_yellow_2011_w35"
+    "pair": "book2_singapore_yellow_2011_w35",
+    "printing": "Chinese"
   },
   "book2_singapore_yellow_2011_w37": {
     "en": "The Blood of Youth · Opening pages in English",
     "zh": "",
-    "by": "Wen Tian-hsiang"
+    "by": "Wen Tian-hsiang",
+    "alternateOf": "book2_singapore_yellow_2011_w38"
   },
   "book2_singapore_yellow_2011_w38": {
-    "en": "The Blood of Youth · English",
+    "en": "The Blood of Youth",
     "zh": "",
     "by": "Wen Tian-hsiang · Translated by Samantha Liew Suyi",
-    "pair": "book2_singapore_yellow_2011_w39"
+    "pair": "book2_singapore_yellow_2011_w39",
+    "printing": "English"
   },
   "book2_singapore_yellow_2011_w39": {
-    "en": "The Blood of Youth · Chinese",
+    "en": "The Blood of Youth",
     "zh": "青春之血",
     "by": "Wen Tian-hsiang",
-    "pair": "book2_singapore_yellow_2011_w38"
+    "pair": "book2_singapore_yellow_2011_w38",
+    "printing": "Chinese"
   },
   "book2_singapore_yellow_2011_w40": {
-    "en": "Is Everyone a Terrorizer? · English",
+    "en": "Is Everyone a Terrorizer?",
     "zh": "",
     "by": "Roan Ching-yue · Translated by Vel Ng",
-    "pair": "book2_singapore_yellow_2011_w41"
+    "pair": "book2_singapore_yellow_2011_w41",
+    "printing": "English"
   },
   "book2_singapore_yellow_2011_w41": {
-    "en": "Is Everyone a Terrorizer? · Chinese",
+    "en": "Is Everyone a Terrorizer?",
     "zh": "人人都是恐怖份子？",
     "by": "Roan Ching-yue",
-    "pair": "book2_singapore_yellow_2011_w40"
+    "pair": "book2_singapore_yellow_2011_w40",
+    "printing": "Chinese"
   },
   "book2_singapore_yellow_2011_w42": {
-    "en": "Unmasking the Falsity of Human Nature · English",
+    "en": "Unmasking the Falsity of Human Nature",
     "zh": "",
     "by": "Chang Jinn-pei · Translated by Rebecca Toh",
-    "pair": "book2_singapore_yellow_2011_w43"
+    "pair": "book2_singapore_yellow_2011_w43",
+    "printing": "English"
   },
   "book2_singapore_yellow_2011_w43": {
-    "en": "Unmasking the Falsity of Human Nature · Chinese",
+    "en": "Unmasking the Falsity of Human Nature",
     "zh": "揭开人性的假面",
     "by": "Chang Jinn-pei",
-    "pair": "book2_singapore_yellow_2011_w42"
+    "pair": "book2_singapore_yellow_2011_w42",
+    "printing": "Chinese"
   },
   "book2_singapore_yellow_2011_w44": {
-    "en": "The Martyrdom of an Idealist: Death in the Films of Edward Yang · English",
+    "en": "The Martyrdom of an Idealist: Death in the Films of Edward Yang",
     "zh": "",
     "by": "Ryan Cheng · Translated by Samantha Liew Suyi",
-    "pair": "book2_singapore_yellow_2011_w45"
+    "pair": "book2_singapore_yellow_2011_w45",
+    "printing": "English"
   },
   "book2_singapore_yellow_2011_w45": {
-    "en": "The Martyrdom of an Idealist: Death in the Films of Edward Yang · Chinese",
+    "en": "The Martyrdom of an Idealist: Death in the Films of Edward Yang",
     "zh": "一种理想主义者的殉道状态：关于杨德昌电影中的死亡",
     "by": "Ryan Cheng",
-    "pair": "book2_singapore_yellow_2011_w44"
+    "pair": "book2_singapore_yellow_2011_w44",
+    "printing": "Chinese"
   },
   "book2_singapore_yellow_2011_w46": {
     "en": "Back cover",
@@ -907,12 +947,14 @@
     "en": "Edward Yang’s Taipei",
     "zh": "電影場景散步地圖",
     "by": "",
-    "divider": true
+    "divider": true,
+    "alternateOf": "book4_revisited_red_w31"
   },
   "book4_revisited_red_w34": {
     "en": "Taipei Story · Film locations, second scan",
     "zh": "台北故事",
-    "by": ""
+    "by": "",
+    "alternateOf": "book4_revisited_red_w32"
   },
   "book4_revisited_red_w35": {
     "en": "Walking the Locations of A Brighter Summer Day",

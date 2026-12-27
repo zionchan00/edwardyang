@@ -7,9 +7,9 @@ from http.server import ThreadingHTTPServer
 from urllib.parse import urlparse
 from pathlib import Path
 if __package__:
-    from .library import LOCAL, BY_ID, build, scan, thumbnail, write_portable, write_site, leaf
+    from .library import LOCAL, BY_ID, DATA, corpus, build, scan, thumbnail, write_portable, write_site, leaf
 else:
-    from library import LOCAL, BY_ID, build, scan, thumbnail, write_portable, write_site, leaf
+    from library import LOCAL, BY_ID, DATA, corpus, build, scan, thumbnail, write_portable, write_site, leaf
 from start_offline import OfflineArchiveHandler
 
 
@@ -107,6 +107,10 @@ class Handler(OfflineArchiveHandler):
         path=urlparse(self.path).path
         if path=='/':
             return self.reply(build().encode(),'text/html; charset=utf-8')
+        if path=='/api/continuations':
+            rows = corpus.continuation_rows(corpus.read(DATA / 'reading-order.json'))
+            self._send_json(list(rows))
+            return
         if path.startswith(('/api/', '/media/')):
             return super().do_GET()
         if path in ('/classic', '/classic/'):

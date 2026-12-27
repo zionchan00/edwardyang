@@ -51,6 +51,23 @@ def contents():
     return info
 
 
+def search_row(wid, u):
+    p = u['provenance'][0]
+    return [wid,u['unit_id'],p['page_id'],p.get('folio'),u['zh_text'],u['en_text']]
+
+
+def continuation_rows(plan):
+    """Supplement the workshop's passage search with the ends of split sentences."""
+    for wid, item in plan.items():
+        if 'joins' not in item:
+            continue
+        ids = {uid for pair in item['joins'] for uid in pair}
+        work = read(STATIC / 'works' / (wid + '.json'))
+        for u in work['units']:
+            if u['unit_id'] in ids:
+                yield search_row(wid, u)
+
+
 def portable_shards(write_text):
     """Classic scripts load under file:// without fetch, a service worker or a local server."""
     def write(key, obj):
@@ -68,8 +85,7 @@ def portable_shards(write_text):
             for u in full['units']:
                 if u['role']=='archive_hiatus':
                     continue
-                p = u['provenance'][0]
-                search.append([w['work_id'],u['unit_id'],p['page_id'],p.get('folio'),u['zh_text'],u['en_text']])
+                search.append(search_row(w['work_id'],u))
         for pid,_ in book['pages']:
             write('rapid_page/' + pid, read(STATIC / 'rapid_pages' / (pid + '.json')))
     write('search', search)

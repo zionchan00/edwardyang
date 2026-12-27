@@ -3,11 +3,23 @@
 // The import stores bilingual titles separately. Keep its IDs for review and old links,
 // but navigate the volume using essays and non-numbered section dividers.
 const canonicalId=id=>titles[id]?.headingFor||id
+// A reading has one place in the book. A physical printing still has its own
+// address, translations, credits and review history.
+function readingId(id){
+  const key=canonicalId(id),ref=titles[key]
+  return ref?.alternateOf||(ref?.printing==='Chinese'?ref.pair:key)
+}
+function preferredId(id){
+  const key=readingId(id)
+  return session.mode==='zh'&&titles[key]?.pair?titles[key].pair:key
+}
 const workById=new Map()
 for(const book of books){
-  book.contents=book.works.filter(w=>!titles[w.work_id]?.headingFor)
+  book.printings=book.works.filter(w=>!titles[w.work_id]?.headingFor)
+  for(const w of book.printings)workById.set(w.work_id,w)
+  const ids=new Set(book.printings.map(w=>readingId(w.work_id)))
+  book.contents=Array.from(ids,id=>workById.get(id))
   book.readings=book.contents.filter(w=>!titles[w.work_id]?.divider)
-  for(const w of book.contents)workById.set(w.work_id,w)
   for(const w of book.works){
     const id=canonicalId(w.work_id)
     if(id===w.work_id)continue
@@ -23,7 +35,7 @@ const bookFor=w=>books.find(b=>b.corpus===w?.book_id)
 const workTitle=id=>titles[canonicalId(id)]?.en||workById.get(id)?.title||'Untitled'
 const frameOf=pid=>Number(pid?.slice(4,8))
 const workPath=(id,unit='')=>'work/'+canonicalId(id)+(unit?'/'+unit:'')
-const workOn=i=>byPhoto(i)?.contents.filter(w=>w.pages.some(p=>frameOf(p)===i))||[]
+const workOn=i=>byPhoto(i)?.printings.filter(w=>w.pages.some(p=>frameOf(p)===i))||[]
 const pageName=pid=>pid?.replace('_S','').replace('_L',' · left').replace('_R',' · right')
 const platePage=(pid,fast=false)=>fast?(portable?'quick/'+pid+'.webp':'/quick/'+pid):
   pid.endsWith('_S')?url(frameOf(pid)):portable?'pages/'+pid+'.jpg':'/leaf/'+pid
@@ -126,7 +138,7 @@ async function edition(key){
   }
   return data
 }
-const workLink=(w,uid='',label='')=>link(workPath(w.work_id,uid),esc(label||workTitle(w.work_id))+' '+icon('right',15))
+const workLink=(w,uid='',label='')=>link(workPath(preferredId(w.work_id),uid),esc(label||workTitle(w.work_id))+' '+icon('right',15))
 function sourceLinks(ids){
   const found=new Map()
   for(const i of ids)for(const w of workOn(i)){
@@ -156,10 +168,11 @@ function contentsList(book){
     const t=titles[w.work_id]||{}
     if(t.divider)return `<details class="tocDivider" data-divider="${w.work_id}">
       <summary>${esc(t.en)} <span lang="zh">${esc(t.zh)}</span></summary><div></div></details>`
-    const numbers=w.folio_span.filter(Boolean)
-    return link(workPath(w.work_id),`<span class="micro">${fmt(++ordinal)}</span><div>
+    const id=preferredId(w.work_id)
+    const numbers=workById.get(id).folio_span.filter(Boolean)
+    return link(workPath(id),`<span class="micro">${fmt(++ordinal)}</span><div>
         <h3>${esc(workTitle(w.work_id))}</h3>
-        <span class="fine">${[t.by,t.year,t.zh].filter(Boolean).map(esc).join(' · ')}</span></div>
+        <span class="fine">${[t.by,t.year,t.zh||titles[t.pair]?.zh].filter(Boolean).map(esc).join(' · ')}</span></div>
         <span class="folio">${numbers.length?'p. '+esc(numbers[0]):icon('up',15)}</span>`,'tocItem')
   }).join('')+'</div>'
 }
@@ -183,13 +196,15 @@ function bindDividers(requested){
   }
 }
 function formattedProse(u,lang,original){
+  if(u.sides)return u.sides[lang].map(part=>formattedProse(part,lang,false)).join('')
   const text=u[lang+'_text']||''
   const cls='prose '+(lang==='en'?'english':'chinese')
   const locale=lang==='zh'?(u.lang==='zh_simp'?'zh-Hans':'zh-Hant'):'en'
   if(original)return `<p lang="${locale}" class="${cls}">${esc(text).replace(/&lt;(\/?del)&gt;/g,'<$1>')}</p>`
-  const parts=readingParagraphs(text,lang,u.role,u.unit_id)
+  const parts=readingRuns(u,lang)
   if(!parts.length)return `<p class="${cls} unclear" lang="${locale}">${lang==='en'?'Text unclear · see scan':'字跡不清，請參閱原頁'}</p>`
-  return parts.map(s=>`<p lang="${locale}" class="${cls}">${esc(s)}</p>`).join('')
+  return parts.map(runs=>`<p lang="${locale}" class="${cls}">${runs.map(({text,id})=>
+    `<span data-from="${esc(id)}">${esc(text)}</span>`).join('')}</p>`).join('')
 }
 function unitStatus(u){
   if(u.role==='archive_hiatus')return 'Folio gap'
@@ -204,9 +219,9 @@ function gapNote(u){
 function unitCard(w,u,previous,original){
   if(u.role==='archive_hiatus')return gapNote(u)
   const p=u.provenance[0]
-  const matches=Object.keys(crosswalk).filter(k=>crosswalk[k][1]===u.unit_id)
+  const matches=Object.keys(crosswalk).filter(k=>u.provenance.some(pr=>(pr.uid||u.unit_id)===crosswalk[k][1]))
   const label=String(u.role).replaceAll('_',' ')
-  const first=p.page_id!==previous?.provenance[0]?.page_id
+  const first=p.page_id!==previous?.provenance.at(-1)?.page_id
   const folio=p.folio?'p. '+esc(p.folio):pageName(p.page_id)
   const metadata=original?`<div class="between unitHead"><span class="micro">${folio} · ${esc(label)}</span><small>${unitStatus(u)}</small></div>`:''
   return `<section class="unit role-${esc(u.role)}" tabindex="0" data-unit="${esc(u.unit_id)}" aria-label="${folio}">
@@ -215,7 +230,7 @@ function unitCard(w,u,previous,original){
       ${formattedProse(u,'en',original)}${formattedProse(u,'zh',original)}
       <div class="unitEnd${matches.length?' related':''}">${link(routeProof(w,p.page_id,u.unit_id),icon('pen',14)+' Review')}
       ${button('scan:'+frameOf(p.page_id),icon('expand',14)+' Scan','inline')}
-      ${matches.length?button('matches:'+u.unit_id,matches.length>1?'Compare '+matches.length+' selections':'Compare selected draft','inline'):''}</div>
+      ${matches.length?button('matches:'+crosswalk[matches[0]][1],matches.length>1?'Compare '+matches.length+' selections':'Compare selected draft','inline'):''}</div>
     </section>`
 }
 function cropFigure(f){
@@ -244,9 +259,30 @@ function workConnections(w){
 }
 function heading(w){
   const ref=titles[w.work_id]
+  const zh=ref?.zh||titles[ref?.pair]?.zh
   const credits=[ref?.by,ref?.year].filter(Boolean).map(esc).join(' · ')
   const title=workTitle(w.work_id).replace(/\b(in|to|of|the|a|an|at|on|and|for) (?=\w)/gi,'$1\u00a0')
-  return `<h1>${esc(title)}</h1><div class="by">${credits} ${ref?.zh?`<span lang="zh">${esc(ref.zh)}</span>`:''}</div>`
+  return `<h1>${esc(title)}</h1><div class="by">${credits} ${zh?`<span lang="zh">${esc(zh)}</span>`:''}</div>`
+}
+function versionLinks(w,plan,variant){
+  const id=readingId(w.work_id)
+  const choices=[]
+  if(plan.variant){
+    const uid=plan.variant[0],page=w.units.find(u=>u.unit_id===uid).provenance[0].folio
+    const [first,second]=plan.versions||['Published text','Manuscript · p. '+page]
+    choices.push([workPath(id),first,!variant],[workPath(id,uid),second,variant])
+  }else{
+    const printings=bookFor(w).printings.filter(item=>readingId(item.work_id)===id)
+      .sort((a,b)=>Number(!!titles[a.work_id].alternateOf)-Number(!!titles[b.work_id].alternateOf))
+    if(printings.length<2)return ''
+    for(const item of printings){
+      const key=item.work_id,source=titles[key]
+      const name=source.printing?source.printing+' printing':source.alternateOf?'Alternate scan':'First scan'
+      choices.push([workPath(key),name,key===w.work_id])
+    }
+  }
+  return `<nav aria-label="Source version" class="versions${plan.variant?' variants':''}">${choices.map(([path,label,active])=>
+    `<a href="#${esc(path)}"${active?' aria-current="page"':''}>${esc(label)}</a>`).join('')}</nav>`
 }
 function readingOptions(original){
   return `<details class="typeMenu">
@@ -268,7 +304,7 @@ function readingOptions(original){
         <button data-paper="light">Light</button><button data-paper="dark">Dark</button>
       </div></div>
       <label><input type="checkbox" data-original ${original?'checked':''}> Show transcription marks</label>
-      <p>See original line breaks, crossed-out words and uncertain readings.</p>
+      <p>See all versions in scan order, with original line breaks, deletions and uncertain readings.</p>
     </div>
   </details>`
 }
@@ -296,23 +332,29 @@ async function readFull(node,summary,target,scan){
   const w=await readRecord(summary)
   if(!node.isConnected)return
   activeWork=w
-  const b=bookFor(w),idx=b.readings.indexOf(summary),ref=titles[w.work_id]
+  const b=bookFor(w),idx=b.readings.indexOf(workById.get(readingId(w.work_id))),ref=titles[w.work_id]
   const tour=dir=>{
     const next=b.readings[idx+dir]
-    return next?`<a class="circle" href="#${workPath(next.work_id)}" aria-label="${dir<0?'Previous':'Next'} · ${esc(workTitle(next.work_id))}">${icon(dir<0?'left':'right')}</a>`:''
+    return next?`<a class="circle" href="#${workPath(preferredId(next.work_id))}" aria-label="${dir<0?'Previous':'Next'} · ${esc(workTitle(next.work_id))}">${icon(dir<0?'left':'right')}</a>`:''
   }
   const units=w.units.filter(u=>u.role!=='archive_hiatus')
-  const find=id=>units.find(u=>u.unit_id===id)
-  // The display title replaces the leading variants in the reading copy. Leave
-  // distinct source titles intact and honor a direct link to any title unit.
+  const raw=id=>units.find(u=>u.unit_id===id)
+  const plan=readingOrder[w.work_id]||{}
+  const requested=raw(target)||units.find(u=>u.provenance.some(p=>p.page_id===target))
+  const variant=!!plan.variant?.includes(requested?.unit_id)
+  // Links to a repeated source passage open the original without changing the
+  // reader's preference for the next work.
+  let original=!!session.original||!!plan.repeats?.includes(requested?.unit_id)
   const opener=units[0]
   const key=s=>(s||'').toLowerCase().replace(/[^\p{Letter}\p{Number}]/gu,'')
   const repeated=opener&&['essay_title','part_title'].includes(opener.role)&&
     (key(opener.en_text)===key(ref?.en)||ref?.zh&&key(opener.zh_text)===key(ref.zh))
   const titleCount=w.titleCount||(repeated&&units.length>1?1:0)
-  let original=!!session.original
-  const visible=()=>original?units:units.slice(titleCount)
-  const start=visible().find(u=>u.unit_id===target)||visible().find(u=>u.provenance.some(p=>p.page_id===target))||visible()[0]
+  const reading=composeReading(w.units.slice(titleCount),plan,variant)
+  const body=()=>original?w.units:reading
+  const find=id=>id&&body().find(u=>u.unit_id===id||u.provenance.some(p=>p.uid===id))
+  const first=()=>body().find(u=>u.role!=='archive_hiatus')
+  const start=(requested&&find(requested.unit_id))||first()
   const modes={en:'English',zh:'中文',both:'Parallel'}
   const mode=Object.hasOwn(modes,session.mode)?session.mode:'en'
   const textOnly=!!units.length&&(session.textOnly??matchMedia('(max-width: 600px)').matches)
@@ -325,9 +367,7 @@ async function readFull(node,summary,target,scan){
         ${units.length?`<div class="between modeLine"><div class="switchMode">${Object.entries(modes).map(([v,s])=>`<button data-modebtn="${v}" aria-pressed="${v===mode}">${s}</button>`).join('')}</div>
           <div class="readActions">${readingOptions(original)}
           <button data-text-only aria-pressed="${!!textOnly}">${textOnly?'Show scan':'Text only'} ${icon('book',16)}</button></div></div>`:''}
-        <div class="workHeading">${heading(w)}
-          ${ref?.pair?link(workPath(ref.pair),(workTitle(ref.pair).includes('English')?'Open the English printing':'Open the Chinese printing')+' '+icon('up',14)):''}
-        </div>
+        <div class="workHeading">${heading(w)}${versionLinks(w,plan,variant)}</div>
         <div class="passages"></div>
         ${!units.length?'<p class="spaced">This section contains images only.</p>':''}
         ${w.figures.length?`<details class="figures" ${units.length?'':'open'}><summary>${w.figures.length} illustration${w.figures.length>1?'s':''} · Open original scans</summary><div>${w.figures.map(cropFigure).join('')}</div></details>`:''}
@@ -340,20 +380,38 @@ async function readFull(node,summary,target,scan){
   const source=node.querySelector('.workSource'), stream=node.querySelector('.workText')
   const menu=stream.querySelector('.typeMenu')
   function typeset(){
-    const body=original?w.units:w.units.slice(titleCount)
+    const cards=body()
     stream.classList.toggle('transcription',original)
-    stream.querySelector('.passages').innerHTML=body.map((u,i)=>unitCard(w,u,body[i-1],original)).join('')
+    stream.querySelector('.passages').innerHTML=cards.map((u,i)=>unitCard(w,u,cards[i-1],original)).join('')
     applyType(stream)
   }
   typeset()
   let oldCard,detail=false,lockedUntil=0
-  function spotlight(u,part=0){
+  function sourcePages(ps,part){
+    const pages=new Map()
+    ps.forEach((p,i)=>{if(!pages.has(p.page_id))pages.set(p.page_id,i)})
+    if(pages.size<2)return ''
+    return `<div class="joined">Pages ${Array.from(pages,([pid,k])=>
+      `<button data-pr="${k}" aria-pressed="${ps[part].page_id===pid}">${esc(ps[k].folio||pageName(pid))}</button>`).join('')}</div>`
+  }
+  function sourceIndex(u,uid){
+    if(!u)return 0
+    const requested=u.provenance.findIndex(p=>p.uid===uid)
+    if(requested>=0)return requested
+    return Math.max(0,u.provenance.findIndex(p=>p.side===stream.dataset.mode))
+  }
+  function spotlight(u,part=sourceIndex(u)){
     const ps=u?.provenance||[{page_id:w.source_pages[0]}]
-    const p=ps[part],pid=p.page_id
+    const p=ps[part],pid=p.page_id,uid=p.uid||u?.unit_id
+    const proof=routeProof(w,pid,uid)
     const i=frameOf(pid)
     oldCard?.classList.remove('chosen')
     oldCard=node.querySelector('[data-unit="'+u?.unit_id+'"]')
     oldCard?.classList.add('chosen')
+    if(oldCard){
+      oldCard.querySelector('.unitEnd a').href='#'+proof
+      oldCard.querySelector('.unitEnd button[data-action^="scan:"]').dataset.action='scan:'+i
+    }
     const box=p.bbox_1000
     const [y,x,t,r]=box||[0,0,1000,1000]
     const change=source.querySelector('.scan')?.dataset.pid!==pid
@@ -380,11 +438,11 @@ async function readFull(node,summary,target,scan){
       <div class="between"><span class="micro">${p.folio?'p. '+esc(p.folio)+' · ':''}${pageName(pid)}</span>
         <div class="flex">${box?`<button data-detail>${icon(detail?'minus':'plus',15)} ${detail?'Full page':'Detail'}</button>`:''}
         ${button('scan:'+i,'Browse '+icon('right',14))}</div></div>
-      ${ps.length>1?`<div class="joined">Continued across ${ps.length} pages ${ps.map((pr,k)=>`<button data-pr="${k}" aria-pressed="${k===part}">${esc(pr.folio||k+1)}</button>`).join('')}</div>`:''}
-      <div class="between">${link(routeProof(w,pid,u?.unit_id),icon('pen',15)+' Review passage')}
-      <small>${u?unitStatus(u):''}</small>
+      ${sourcePages(ps,part)}
+      <div class="between">${link(proof,icon('pen',15)+' Review passage')}
+      <small>${uid?unitStatus(raw(uid)):''}</small>
       ${button('bookmarkWork',(saved(i)?'Saved':'Save scan')+icon(saved(i)?'marked':'bookmark',16))}</div>`
-    session.reading={work:w.work_id,unit:u?.unit_id}
+    session.reading={work:w.work_id,unit:uid}
     session.positions[b.id]=i
     session.last=i
     remember()
@@ -397,7 +455,7 @@ async function readFull(node,summary,target,scan){
     for(const partLink of source.querySelectorAll('[data-pr]'))partLink.onclick=()=>spotlight(u,+partLink.dataset.pr)
     source.reposition=position
     const reviewer=$('nav a[href^="#proof"]')
-    if(reviewer)reviewer.href='#'+routeProof(w,pid,u?.unit_id)
+    if(reviewer)reviewer.href='#'+proof
   }
   // Anchor the paragraph under the toolbar while resizing or changing columns.
   function reflowReading(change){
@@ -418,17 +476,19 @@ async function readFull(node,summary,target,scan){
     remember()
   }
   function changeTranscription(value){
-    const current=find(oldCard?.dataset.unit)
+    const uid=session.reading?.unit
     original=session.original=value
     menu.querySelector('input').checked=original
     typeset()
-    spotlight(visible().includes(current)?current:visible()[0])
+    const card=find(uid)||first()
+    spotlight(card,sourceIndex(card,uid))
   }
   function choose(event){
     const el=event.target.closest('[data-unit]')
     if(el){
       lockedUntil=performance.now()+550
-      if(el!==oldCard)spotlight(find(el.dataset.unit))
+      const card=find(el.dataset.unit),uid=event.target.closest('[data-from]')?.dataset.from
+      if(el!==oldCard||uid&&uid!==session.reading?.unit)spotlight(card,sourceIndex(card,uid))
       return
     }
     const control=event.target.closest('button')
@@ -455,6 +515,8 @@ async function readFull(node,summary,target,scan){
     }else if('modebtn' in key){
       reflowReading(()=>{
         stream.dataset.mode=session.mode=key.modebtn
+        const selected=find(oldCard?.dataset.unit)
+        if(selected?.sides)spotlight(selected)
         for(const m of stream.querySelectorAll('[data-modebtn]'))m.setAttribute('aria-pressed',String(m===control))
       })
     }
@@ -476,9 +538,19 @@ async function readFull(node,summary,target,scan){
   }
   const resize=new ResizeObserver(placeScan)
   resize.observe(source)
-  spotlight(start,Math.max(0,start?.provenance.findIndex(p=>p.page_id===target||frameOf(p.page_id)===scan)??0))
+  const part=start?.provenance.findIndex(p=>p.page_id===target||frameOf(p.page_id)===scan)
+  spotlight(start,part>=0?part:sourceIndex(start,requested?.unit_id))
   placeScan()
-  if(target&&oldCard&&(start!==visible()[0]||original)){oldCard.scrollIntoView({block:'start'});lockedUntil=performance.now()+400}
+  if(target&&oldCard&&(start!==first()||original)){
+    // Wait for the embedded face to settle before measuring the paragraphs
+    // above a deep link. Keep the article in view if navigation has moved on.
+    const anchor=oldCard
+    document.fonts.ready.then(()=>{
+      if(!anchor.isConnected||anchor!==oldCard)return
+      lockedUntil=performance.now()+400
+      anchor.scrollIntoView({block:'start'})
+    })
+  }
   let scheduled=false
   const follow=()=>{
     if(scheduled||!node.isConnected||performance.now()<lockedUntil||dialog.open)return
@@ -508,12 +580,43 @@ function snippet(s,q){
   const n=i+125
   return (i?'…':'')+s.slice(i,n)+(s.length>n?'…':'')
 }
+// The source index has one row per physical passage. Include matches that
+// cross an editorial join, while preserving direct searches for source IDs.
+let continuationIndex
+async function acrossPages(q,book){
+  if(!continuationIndex){
+    const rows=portable?await localShard('search'):await fromApi('continuations')
+    continuationIndex=new Map(rows.map(row=>[row[1],row]))
+  }
+  const out=[]
+  for(const [wid,plan] of Object.entries(readingOrder)){
+    const w=workById.get(wid)
+    if(book!=='all'&&w.book_id!==book)continue
+    for(const [id,next] of plan.joins||[]){
+      const a=continuationIndex.get(id),b=continuationIndex.get(next)
+      if(!a||!b)continue
+      const joinField=(lang,index)=>{
+        const value=row=>cleanReadingText(humanEdits['trans:'+row[1]]?.[lang+'_text']||row[index])
+        const left=value(a),right=value(b)
+        if(left.toLowerCase().includes(q)||right.toLowerCase().includes(q))return ''
+        return joinReading(left,right,lang,id)
+      }
+      const en=joinField('en',5),zh=joinField('zh',4)
+      if(en.toLowerCase().includes(q)||zh.toLowerCase().includes(q)){
+        out.push({work_id:wid,unit_id:id,book_id:w.book_id,folio:a[3],page_id:a[2],
+          zh_snippet:snippet(zh,q),en_snippet:snippet(en,q)})
+      }
+    }
+  }
+  return out
+}
 async function lookup(q,book='all',limit=60){
+  const out=q.length>1?await acrossPages(q,book):[]
   if(!portable){
     const params=new URLSearchParams({q,book,limit})
-    return (await fromApi('search?'+params)).results
+    return out.concat((await fromApi('search?'+params)).results).slice(0,limit)
   }
-  const all=await localShard('search'),out=[]
+  const all=await localShard('search')
   for(const [wid,id,pid,page,zh,en] of all){
     const w=workById.get(wid)
     if(book!=='all'&&w.book_id!==book)continue
@@ -521,7 +624,7 @@ async function lookup(q,book='all',limit=60){
     const cn=cleanReadingText(revised?.zh_text||zh),eng=cleanReadingText(revised?.en_text||en)
     if(![cn,eng,pid].join(' ').toLowerCase().includes(q)&&String(page)!==q)continue
     out.push({work_id:wid,unit_id:id,book_id:w.book_id,folio:page,page_id:pid,zh_snippet:snippet(cn,q),en_snippet:snippet(eng,q)})
-    if(out.length===limit)break
+    if(out.length>=limit)break
   }
   return out
 }
@@ -533,21 +636,44 @@ function resultLink(item,q){
     <strong>${esc(workTitle(item.work_id))}</strong>
     <p>${mark(item.en_snippet)}</p>${item.zh_snippet?.includes(q)?'<p class="chinese">'+mark(item.zh_snippet)+'</p>':''}`,'workResult')
 }
+function groupedResults(hits,q){
+  const groups=new Map()
+  for(const h of hits){
+    const id=readingId(h.work_id)
+    if(!groups.has(id))groups.set(id,[])
+    groups.get(id).push(h)
+  }
+  const rank=h=>{
+    const plan=readingOrder[h.work_id]
+    if(plan?.repeats?.includes(h.unit_id)||titles[h.work_id]?.alternateOf)return 3
+    if(plan?.variant?.includes(h.unit_id))return 2
+    return preferredId(h.work_id)===h.work_id?0:1
+  }
+  return Array.from(groups.values(),items=>{
+    const [top,...rest]=items.sort((a,b)=>rank(a)-rank(b))
+    return resultLink(top,q)+(rest.length?`<details class="otherHits"><summary>${rest.length} more ${rest.length===1?'match':'matches'} in this reading</summary>
+      ${rest.map(h=>resultLink(h,q)).join('')}</details>`:'')
+  }).join('')
+}
 let pendingSearch
 function searchEdition(q){
   clearTimeout(pendingSearch)
   const pane=$('#fullResults')
   if(!pane||!q)return
   const book=$('#searchBook')?.value||'all'
-  const titlesFound=works.filter(w=>(book==='all'||w.book_id===book)&&[w.title,workTitle(w.work_id),titles[w.work_id]?.by,titles[w.work_id]?.zh,titles[w.headingId]?.en,titles[w.headingId]?.zh].join(' ').toLowerCase().includes(q))
-  const matching=titlesFound.map(w=>link(workPath(w.work_id),esc(workTitle(w.work_id))+' ↗','workLabel')).join('')
+  const titlesFound=works.filter(w=>{
+    if(book!=='all'&&w.book_id!==book)return false
+    const ref=titles[w.work_id],pair=titles[ref?.pair],lead=titles[w.headingId]
+    return [w.title,ref?.en,ref?.by,ref?.zh,pair?.zh,pair?.en,pair?.by,lead?.en,lead?.zh].join(' ').toLowerCase().includes(q)
+  })
+  const matching=titlesFound.map(w=>link(workPath(preferredId(w.work_id)),esc(workTitle(w.work_id))+' ↗','workLabel')).join('')
   pane.innerHTML=(matching?'<div class="titleMatches">'+matching+'</div>':'')+'<p class="fine">Searching the books…</p>'
   pendingSearch=setTimeout(async()=>{
     try{
       const hits=await lookup(q,book)
       if(!pane.isConnected)return
       pane.innerHTML=(matching?'<div class="titleMatches">'+matching+'</div>':'')+
-        `<p class="micro rule">${hits.length===60?'First 60':hits.length} text results</p>`+hits.map(h=>resultLink(h,q)).join('')
+        `<p class="micro rule">${hits.length===60?'First 60':hits.length} text results</p>`+groupedResults(hits,q)
     }catch(e){pane.textContent=e.message}
   },120)
 }
@@ -562,7 +688,7 @@ async function moreConnections(box,kind,key){
     if(!box.isConnected)return
     const grouped=new Map()
     for(const h of hits){
-      const id=canonicalId(h.work_id)
+      const id=readingId(h.work_id)
       if(!grouped.has(id))grouped.set(id,h)
     }
     const related=[...grouped.values()]

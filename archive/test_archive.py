@@ -118,7 +118,7 @@ class ArchiveTest(unittest.TestCase):
                 self.assertNotIn('/*BOOKS*/', page)
                 self.assertIn('data:font/woff2;base64,',page)
                 self.assertNotIn('FONT_DATA',page)
-                for name in ('reading.js','fonts/source-serif-4.woff2','fonts/OFL.txt'):
+                for name in ('reading.js','data/reading-order.json','fonts/source-serif-4.woff2','fonts/OFL.txt'):
                     self.assertIn('Yang Archive/workshop/archive/'+name, z.namelist())
 
     def test_public_site(self):
@@ -152,6 +152,12 @@ class ArchiveTest(unittest.TestCase):
         self.assertEqual(len(works),174)
         readings = [wid for wid,t in titles.items() if not t.get('headingFor') and not t.get('divider')]
         self.assertEqual(len(readings),144)
+        numbered = [wid for wid in readings if 'alternateOf' not in titles[wid]
+                    and titles[wid].get('printing') != 'Chinese']
+        self.assertEqual(len(numbered),127)
+        plan = corpus.read(library.DATA/'reading-order.json')
+        expected = {(wid,uid) for wid,d in plan.items() for pair in d.get('joins',[]) for uid in pair}
+        self.assertEqual({(r[0],r[1]) for r in corpus.continuation_rows(plan)},expected)
         diary = 'book1b_selected_writings_w04'
         self.assertEqual(titles['book1b_selected_writings_w03']['headingFor'],diary)
         self.assertEqual(works[diary]['units'][1]['unit_id'],'IMG_1970_S_b03')
@@ -169,7 +175,15 @@ class ArchiveTest(unittest.TestCase):
                 self.assertIn(works[dest]['units'][0]['role'],('essay_title','part_title'))
                 self.assertTrue(titles[dest].get('divider') or len(works[dest]['units'])>1)
             if 'pair' in t:
-                self.assertEqual(titles[t['pair']]['pair'],wid)
+                other = titles[t['pair']]
+                self.assertEqual(other['pair'],wid)
+                self.assertEqual({t['printing'],other['printing']},{'English','Chinese'})
+                self.assertEqual(works[wid]['book_id'],works[t['pair']]['book_id'])
+            if 'alternateOf' in t:
+                dest = t['alternateOf']
+                self.assertNotIn('alternateOf',titles[dest])
+                self.assertEqual(bool(t.get('divider')),bool(titles[dest].get('divider')))
+                self.assertEqual(works[wid]['book_id'],works[dest]['book_id'])
             for u in works[wid]['units']:
                 self.assertTrue(all(p['page_id'] in library.PAPER for p in u['provenance']))
         for rid,(wid,uid) in crosswalk.items():

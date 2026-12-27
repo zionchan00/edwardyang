@@ -167,7 +167,7 @@ def build(standalone=False, *, portable=False, public=False):
         corrections = {k: {f:v for f,v in entry.items() if f in fields}
                        for k,entry in corrections.items()}
     config = dict(rows=ROWS, titles=corpus.read(titles) if titles.exists() else {},
-                  corrections=corrections,
+                  readingOrder=corpus.read(DATA/"reading-order.json"), corrections=corrections,
                   deltas=DELTAS, baseAngles={i:v%360 for i,v in ROTATE.items() if i in SHELF},
                   highlights=corpus.read(DATA/'highlights.json'), crosswalk=corpus.read(DATA/'crosswalk.json'),books=books,pictures=pictures,offline=standalone or portable,
                   portable=portable, landmarks=INDEX['landmarks'], links=INDEX['links'])

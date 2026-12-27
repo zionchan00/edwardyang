@@ -11,6 +11,8 @@
 .workResult p{font:19px/1.4 var(--type);margin:5px 0;overflow-wrap:anywhere}
 .workResult .micro{color:var(--mute);font-size:11px}
 .workResult .chinese{font-size:16px}
+.otherHits{padding:9px 6px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.otherHits .workResult{margin-left:12px}
 .titleMatches{display:flex;flex-wrap:wrap;gap:6px}
 .workLabel{font-size:14px;padding:6px 10px;border:1px solid var(--line)}
 .workLabel:hover{background:var(--gold)}
@@ -36,7 +38,7 @@
 .workTools .micro{font-size:11px}
 .workTools button:hover{text-decoration:underline}
 .workTools small{font-size:12px}
-.joined{font-size:13px;display:flex;align-items:center;gap:9px;margin:0 0 13px}
+.joined{font-size:13px;display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0 0 13px}
 .joined button{border:1px solid var(--line);padding:5px}
 .joined button[aria-pressed=true]{background:var(--gold)}
 .workText{
@@ -55,7 +57,10 @@
 .workHeading .by:empty{display:none}
 .workHeading .by span{letter-spacing:.075em}
 .workHeading .by span:not(:first-child){margin-left:.2em}
-.workHeading>.inline{margin-top:7px}
+.versions{justify-content:flex-start;gap:6px 21px;flex-wrap:wrap;margin:12px 0 0}
+.versions a{padding:5px 0;color:var(--mute);font-size:14px;border-bottom:2px solid transparent}
+.versions a[aria-current]{border-color:var(--gold);color:var(--ink);font-weight:600}
+.transcription .variants{display:none}
 .modeLine{
   position:sticky;top:0;z-index:5;flex-wrap:nowrap;background:var(--paper);
   border-bottom:1px solid var(--line);padding:6px 0 11px;gap:6px

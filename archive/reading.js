@@ -1,5 +1,5 @@
 // Plain text for reading only. Review and exports use the original transcription.
-const {cleanReadingText, readingParagraphs} = (() => {
+const {cleanReadingText, readingParagraphs, composeReading, readingRuns, joinReading} = (() => {
   const prose = new Set(['paragraph', 'qa_answer', 'qa_question', 'manuscript_diplomatic', 'quote_block', 'footnote'])
   const verse = new Set(['IMG_1815_S_b03', 'IMG_2242_S_b00'])
   const segmenters = new Map()
@@ -105,5 +105,76 @@ const {cleanReadingText, readingParagraphs} = (() => {
     })
   }
 
-  return {cleanReadingText, readingParagraphs}
+  // The two ends of a verified page break. Only remove a hyphen when the
+  // photographed word was split here. Ordinary line breaks still use join().
+  function joinReading(first, second, lang, id, boundary = '') {
+    let a = (first || '').trimEnd(), b = (second || '').trimStart()
+    // A repeat capture of folio 56 was stitched into the answer on 57.
+    // Match both edges so a corrected transcription passes through intact.
+    if (id === 'IMG_2015_S_b04') {
+      const [end,start] = lang === 'en'
+        ? [' major stage, time moves fast,', 'The original concept was ']
+        : ['大的阶段，时间很快，', '原先的构想是以']
+      if (a.includes(end) && b.includes(start)) {
+        a = a.slice(0,a.indexOf(end))
+        b = b.slice(b.indexOf(start)+start.length)
+      }
+    }
+    if (lang === 'en') {
+      if (/\b(?:re|War|some|Confu|intro|Tai|pres)-$/.test(a) && /^-?[a-z]/.test(b)) {
+        return a.slice(0, -1) + boundary + b.replace(/^-/, '')
+      }
+      if (a.endsWith('make it hea—') && b.startsWith('...healthy')) a = a.slice(0, -5)
+      b = b.replace(/^\.\.\.(?=[a-z])/, '')
+    }
+    const line = join(a,b)
+    return line.slice(0, line.length - b.length) + boundary + b
+  }
+
+  // Group only documented sources. Apply the plan after review edits, without
+  // changing any unit, credit, page reference or gap in the underlying record.
+  function composeReading(units, plan = {}, variant = false) {
+    const excluded = new Set([...(plan.titles || []), ...(plan.repeats || [])])
+    const selected = units.filter(u => !excluded.has(u.unit_id) &&
+      Boolean(plan.variant?.includes(u.unit_id)) === variant)
+    const slots = new Map(selected.map((u,i) => [u.unit_id,i]))
+    function group(ids, merge) {
+      const positions = ids.map(id => slots.get(id))
+      if (!positions.every(i => selected[i])) return
+      const card = merge(positions.map(i => selected[i]))
+      for (const i of positions) selected[i] = null
+      selected[Math.min(...positions)] = card
+    }
+    const sources = (u,side) => u.provenance.map(p => ({uid:u.unit_id, ...p, side}))
+    for (const ids of plan.joins || []) {
+      group(ids, ([a,b]) => {
+        const pages = [...sources(a), ...sources(b)]
+        const provenance = a.unit_id === 'IMG_2015_S_b04' ? pages.filter(p => p.page_id !== 'IMG_2016_S') : pages
+        return {...a, continuation:b, provenance}
+      })
+    }
+    for (const [en,zh] of plan.pairs || []) {
+      group([...en,...zh], parts => {
+        const sides = {en:parts.slice(0,en.length),zh:parts.slice(en.length)}
+        return {...parts[0], sides, provenance:parts.flatMap((u,i) => sources(u,i < en.length ? 'en' : 'zh'))}
+      })
+    }
+    return selected.filter(Boolean)
+  }
+
+  // Carry a page boundary through reflow so either half of the same sentence
+  // can be selected for review. The temporary separator never enters the DOM.
+  function readingRuns(u, lang) {
+    const field = lang + '_text', next = u.continuation
+    const boundary = '\uFDD0'
+    const text = next ? joinReading(u[field], next[field], lang, u.unit_id, boundary) : u[field]
+    let id = u.unit_id
+    return readingParagraphs(text, lang, u.role, id).map(line =>
+      line.split(boundary).map((text,i) => {
+        if (i && next) id = next.unit_id
+        return {id,text}
+      }))
+  }
+
+  return {cleanReadingText, readingParagraphs, composeReading, readingRuns, joinReading}
 })()
